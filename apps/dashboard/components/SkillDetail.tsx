@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import type { Skill, Run, Secret, SkillKeyRef, SkillMcpRef, McpServers } from '../lib/types'
 import { modelsForHarness, pickerOptions, keyProvidedByHarness } from '../lib/constants'
 import { MCP_BY_SLUG } from '../lib/mcp-catalog'
@@ -497,6 +498,7 @@ export function SkillDetail({
             </span>
           </button>
         )}
+        {skill.name === 'last30' && <Last30Settings />}
       </Section>
 
       <Section label="Capability level">
@@ -612,6 +614,95 @@ export function SkillDetail({
           </ActionButton>
         </div>
       </Section>
+    </div>
+  )
+}
+
+type Last30Config = { provider: string; maxPosts: number; monthlyBudgetCents: number }
+const LAST30_SETTINGS_URL = '/api/skills/last30/settings'
+
+function Last30Settings() {
+  const [settings, setSettings] = useState<Last30Config>()
+  const [saving, setSaving] = useState(false)
+  const [status, setStatus] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(LAST30_SETTINGS_URL, { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Settings could not be loaded.')
+        setSettings(await response.json())
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setStatus('Last30 settings could not be loaded.')
+      })
+    return () => controller.abort()
+  }, [])
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    setSaving(true)
+    setStatus('')
+    try {
+      const response = await fetch(LAST30_SETTINGS_URL, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          provider: data.get('provider'),
+          maxPosts: Number(data.get('maxPosts')),
+          monthlyBudgetCents: Math.round(Number(data.get('monthlyBudget')) * 100),
+        }),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'Settings could not be saved.')
+      setStatus(result.synced ? 'Settings saved.' : 'Saved locally. Sync to GitHub is pending.')
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Settings could not be saved.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="mt-5">
+      {settings && (
+        <form onSubmit={save} className="flex flex-wrap items-end gap-3">
+          <Select label="X provider" name="provider" defaultValue={settings.provider}>
+            <option value="twitterapi">TwitterAPI.io</option>
+            <option value="xquik">Xquik</option>
+            <option value="twexapi">TwexAPI</option>
+            <option value="web">WebSearch</option>
+          </Select>
+          <Field
+            label="X posts per report"
+            name="maxPosts"
+            type="number"
+            min={1}
+            max={200}
+            required
+            defaultValue={settings.maxPosts}
+            className="w-40"
+          />
+          <Field
+            label="Monthly X budget (USD)"
+            name="monthlyBudget"
+            type="number"
+            min={0}
+            max={1000}
+            step="0.01"
+            required
+            defaultValue={(settings.monthlyBudgetCents / 100).toFixed(2)}
+            className="w-52"
+          />
+          <PrimaryButton type="submit" disabled={saving} className="h-12 px-5">
+            {saving ? 'Saving…' : 'Save limits'}
+          </PrimaryButton>
+        </form>
+      )}
+      <p role="status" className="mt-2 text-sm text-muted-foreground">
+        {status}
+      </p>
     </div>
   )
 }

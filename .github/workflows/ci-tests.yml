@@ -67,6 +67,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install deps
         run: pip install pyyaml==6.0.2
+      - name: Test Last30 research without API keys
+        run: python3 -ESB skills/last30/test_research.py
       # The run-harness sandbox-gate test has a LIVE half that only runs where bwrap
       # can create a user namespace. Same setup as aeon.yml's "Install bubblewrap
       # (read-only sandbox)" step: install it, lift Ubuntu 24.04's AppArmor userns

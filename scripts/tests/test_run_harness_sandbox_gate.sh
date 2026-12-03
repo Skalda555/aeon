@@ -62,6 +62,10 @@ echo "$out" | grep -q "unknown harness" \
   && pass "an unregistered harness name fails at the existence check, not the sandbox gate" \
   || bad "unregistered harness name should fail with 'unknown harness' (got: $out)"
 
+out=$(echo "prompt" | AEON_LAST30_ANALYSIS=1 bash "$RH" codex --mode read-only --no-sandbox 2>&1 >/dev/null)
+echo "$out" | grep -q "Last30 analysis requires the read-only OS sandbox" \
+  && pass "Last30 refuses an explicit sandbox bypass" || bad "Last30 accepted a sandbox bypass ($out)"
+
 # --- sandbox_prefix (Linux/bwrap argv) -----------------------------------------
 # The read-only bwrap prefix must lock the paths a run could use to poison LATER
 # workflow steps (runner file-command dir, global git config, _actions) and drop
@@ -206,6 +210,22 @@ if [ "$(uname -s)" = Linux ] && command -v bwrap >/dev/null 2>&1 \
   out=$(cd "$RW" && GITHUB_ENV="$FC/set_env_x" "${live[@]}" sh -c 'echo "[${GITHUB_ENV:-unset}]"' 2>&1)
   [ "$out" = "[unset]" ] && pass "live bwrap: GITHUB_ENV unset inside sandbox" \
     || bad "live bwrap: GITHUB_ENV visible inside sandbox ($out)"
+
+  standard_live=("${live[@]}")
+  live=()
+  mkdir -p "$RT/last30-pending"
+  printf '%s\n' '{"mcpServers":{"fixture":{}}}' > "$RW/.mcp.json"
+  while IFS= read -r tok; do live+=("$tok"); done < <(
+    cd "$RW" && . "$OLDPWD/harness-adapter/lib/sandbox.sh" \
+      && HOME="$SBX/home" AEON_LAST30_ANALYSIS=1 RUNNER_TEMP="$RT" \
+         AEON_PENDING_DIR="$RT/last30-pending" sandbox_prefix "$TMP")
+  denied "Last30 memory/" "$RW/memory/last30-probe"
+  denied "Last30 output/" "$RW/output/last30-probe"
+  denied "Last30 notification queue" "$RT/last30-pending/last30-probe"
+  out=$(cd "$RW" && "${live[@]}" cat .mcp.json 2>&1)
+  [ "$out" = '{"mcpServers":{}}' ] && pass "live bwrap: Last30 MCP config masked" \
+    || bad "live bwrap: Last30 can see the configured project MCP"
+  live=("${standard_live[@]}")
 
   # --- parent-rename sandbox-escape probes ---------------------------------------
   # A ro-bind only pins the exact path it names. If the whole host fs is writable
