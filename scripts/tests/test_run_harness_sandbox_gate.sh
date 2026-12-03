@@ -62,6 +62,10 @@ echo "$out" | grep -q "unknown harness" \
   && pass "an unregistered harness name fails at the existence check, not the sandbox gate" \
   || bad "unregistered harness name should fail with 'unknown harness' (got: $out)"
 
+out=$(echo "prompt" | AEON_LAST30_ANALYSIS=1 bash "$RH" codex --mode read-only --no-sandbox 2>&1 >/dev/null)
+echo "$out" | grep -q "Last30 analysis requires the read-only OS sandbox" \
+  && pass "Last30 refuses an explicit sandbox bypass" || bad "Last30 accepted a sandbox bypass ($out)"
+
 # --- sandbox_prefix (Linux/bwrap argv) -----------------------------------------
 # The read-only bwrap prefix must lock the paths a run could use to poison LATER
 # workflow steps (runner file-command dir, global git config, _actions) and drop

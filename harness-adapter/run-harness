@@ -163,6 +163,10 @@ fi
 # NOTE grok: its own --sandbox read-only is silently ignored on 0.2.101 (writes
 # still land); vibe/kimi ship no FS sandbox at all — so all of them
 # rely on the wrapper for read-only.
+if [ "${AEON_LAST30_ANALYSIS:-}" = "1" ] && { [ "$MODE" != "read-only" ] || [ "$SANDBOX" != "auto" ]; }; then
+  echo "error: Last30 analysis requires the read-only OS sandbox" >&2
+  exit 1
+fi
 if [ "$MODE" = "read-only" ] && [ "$SANDBOX" = "auto" ]; then
   case "$HARNESS" in
     claude | grok | codex | fx | pi | vibe | kimi | cursor | hermes | droid)
@@ -172,6 +176,9 @@ if [ "$MODE" = "read-only" ] && [ "$SANDBOX" = "auto" ]; then
         while IFS= read -r tok; do SB+=("$tok"); done <<<"$PREFIX"
         CMD=("${SB[@]}" "${CMD[@]}")
         echo "read-only: workspace write-locked via ${SB[0]}" >&2
+      elif [ "${AEON_LAST30_ANALYSIS:-}" = "1" ]; then
+        echo "error: Last30 analysis cannot run without an OS sandbox" >&2
+        exit 1
       else
         echo "warning: no OS sandbox available — read-only is advisory for $HARNESS on this machine" >&2
       fi

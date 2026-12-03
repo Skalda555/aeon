@@ -58,6 +58,8 @@ EOF
       if [ "${AEON_LAST30_ANALYSIS:-}" != "1" ]; then
         printf '%s\n' "(allow file-write* (subpath \"$ws/memory\"))" \
           "(allow file-write* (subpath \"$ws/output\"))" >> "$profile"
+      else
+        printf '%s\n' "(deny file-read* (literal \"$ws/.mcp.json\"))" >> "$profile"
       fi
       printf '%s\n' sandbox-exec -f "$profile"
       ;;
@@ -102,7 +104,7 @@ EOF
         [ -d "$ws/memory" ] && rw_bind "$ws/memory"
         [ -d "$ws/output" ] && rw_bind "$ws/output"
       else
-        printf '%s\n' --ro-bind "$ws" "$ws"
+        printf '%s\n' --unshare-pid --ro-bind "$ws" "$ws"
         if [ -n "${AEON_PENDING_DIR:-}" ] && [ -d "$AEON_PENDING_DIR" ]; then
           printf '%s\n' --ro-bind "$AEON_PENDING_DIR" "$AEON_PENDING_DIR"
         fi
