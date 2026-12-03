@@ -36,6 +36,8 @@ That single command:
 7. Adds catalog rows to `skills.json`
 8. Inserts entries into `aeon.yml` (disabled by default — operator must enable explicitly)
 
+An install never replaces a skill that came from somewhere else. If `skills/<slug>` already exists, the installer goes ahead only when `skills.lock` records that skill as installed from the same repo (an update of your own install). A first-party skill, a skill from another pack, or a directory `skills.lock` knows nothing about is refused, and `--force` does not change that: it accepts a scan finding, it does not authorise deleting another skill. To replace one on purpose, remove the directory first. `bin/add-skill` follows the same rule.
+
 Run `bin/install-skill-pack --help` for the full flag list.
 
 ---
@@ -292,3 +294,5 @@ Community skill packs live in their own repos and install as one bundle. The aut
 | [YUSA Pack](https://github.com/yusasecurity/yusa) | 1 | Scan installed skills for instructions hidden from you: Unicode TAG smuggling, zero-width, look-alike letters. |
 | [Bowmark Pack](https://github.com/bowmark-ai/skill/tree/main/aeon) (`--path aeon`) | 1 | Scheduled reads of live websites through Bowmark: watch any page and get told what changed. |
 | [PhantomOperator Aeon Skill Pack](https://github.com/normancomics/phantomoperator-aeon-pack) | 1 | Authorized privacy and public-exposure checks through PhantomOperator, with documented Base x402 spend limits. |
+| [SpecStream Pack](https://github.com/specstream/search-web-skill/tree/main/aeon) (`--path aeon`) | 1 | Live web search through the SpecStream Search API: a short answer with the page it was read from, then ranked sources. Needs a paid SpecStream API key (new accounts start with $10 of credit). |
+| [Orric, by Breakra](https://github.com/danbuildss/orric-aeon) | 3 | API-contract checks: watch OpenAPI specs, PR comments on spec changes in your own repos, and breaking changes shipped as patch/minor releases, with deterministic Breakra verdicts. |

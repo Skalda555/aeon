@@ -1,7 +1,8 @@
 # Aeon operator console (plugin)
 
-The operator-facing skill for [Aeon](https://github.com/aeonfun/aeon), an autonomous
-agent framework that runs your own skills on a schedule in GitHub Actions. This
+> Multiply yourself ⭐ Give every idea its own swarm, 24/7. Outwork any company.
+
+The operator-facing skill for [Aeon](https://github.com/aeonfun/aeon). This
 plugin ships that skill so you can drive an Aeon instance straight from your
 coding agent: get started from scratch, turn skills on or off, schedule or
 reschedule what runs, edit what a skill does, debug a skill that will not fire,
@@ -18,7 +19,7 @@ the unattended framework catalog. Full setup guide:
 
 ```
 /plugin marketplace add aeonfun/aeon
-/plugin install aeon@aeon
+/plugin install aeon-agent@aeon
 ```
 
 **Codex**
@@ -67,8 +68,8 @@ checks the connection, says what setup is missing, and runs a first skill with y
 - The [GitHub CLI](https://cli.github.com/) (`gh`) authenticated - the skill drives
   everything through `gh`, the same way the dashboard does.
 - An Aeon instance repo to operate on. No instance yet? Create one in the browser
-  with [Aeon Connect](https://www.aeon.fun/connect), or from the
-  [template](https://github.com/aeonfun/aeon) with `./aeon init`.
+  with [Aeon Connect](https://www.aeon.fun/connect), or follow the
+  [setup guide](https://github.com/aeonfun/aeon/blob/main/docs/aeon-setup.md).
 
 Everything the skill does is plain `gh` + `./aeon` commands, so nothing about it is
 tied to one coding agent beyond where the skill file is loaded from.
