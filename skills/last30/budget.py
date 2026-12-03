@@ -36,6 +36,9 @@ def reserve(repo, token, commit, provider, cost, limit):
             except SourceError as exists:
                 if exists.code not in (409, 422):
                     raise
+                # Another run may be writing the first record. Only the run
+                # that created the ref can initialize an empty ledger.
+                continue
             sha = None
             state = {"month": month, "reserved": {}, "requests": {}}
         except (KeyError, ValueError, TypeError, binascii.Error, RecursionError):

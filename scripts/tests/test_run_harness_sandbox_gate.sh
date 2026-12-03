@@ -207,6 +207,22 @@ if [ "$(uname -s)" = Linux ] && command -v bwrap >/dev/null 2>&1 \
   [ "$out" = "[unset]" ] && pass "live bwrap: GITHUB_ENV unset inside sandbox" \
     || bad "live bwrap: GITHUB_ENV visible inside sandbox ($out)"
 
+  standard_live=("${live[@]}")
+  live=()
+  mkdir -p "$RT/last30-pending"
+  printf '%s\n' '{"mcpServers":{"fixture":{}}}' > "$RW/.mcp.json"
+  while IFS= read -r tok; do live+=("$tok"); done < <(
+    cd "$RW" && . "$OLDPWD/harness-adapter/lib/sandbox.sh" \
+      && HOME="$SBX/home" AEON_LAST30_ANALYSIS=1 RUNNER_TEMP="$RT" \
+         AEON_PENDING_DIR="$RT/last30-pending" sandbox_prefix "$TMP")
+  denied "Last30 memory/" "$RW/memory/last30-probe"
+  denied "Last30 output/" "$RW/output/last30-probe"
+  denied "Last30 notification queue" "$RT/last30-pending/last30-probe"
+  out=$(cd "$RW" && "${live[@]}" cat .mcp.json 2>&1)
+  [ "$out" = '{"mcpServers":{}}' ] && pass "live bwrap: Last30 MCP config masked" \
+    || bad "live bwrap: Last30 can see the configured project MCP"
+  live=("${standard_live[@]}")
+
   # --- parent-rename sandbox-escape probes ---------------------------------------
   # A ro-bind only pins the exact path it names. If the whole host fs is writable
   # (the old --dev-bind / /), a sandboxed run can rename the PARENT of a protected

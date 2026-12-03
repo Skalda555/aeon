@@ -79,6 +79,7 @@ skills:
   digest: { enabled: true, schedule: "0 6 * * *" }
   after-solo: { enabled: true, schedule: "0 6 * * *" }
   solo: { enabled: true, schedule: "0 6 * * *" }
+  last30: { enabled: true, schedule: "0 6 * * *", var: "stock --days=14 --quick" }
   feature: { enabled: false, schedule: "workflow_dispatch" }
   skill-repair: { enabled: false, schedule: "reactive" }
   fixer: { enabled: true, schedule: "reactive" }
@@ -168,6 +169,8 @@ dispatched "workflow run chain-runner.yml -f chain=morning" && ok "scheduled cha
 grep -q 'chain=dev-loop' "$TMP/gh.log" && bad "commented schedule leaked into dev-loop" || ok "dev-loop (workflow_dispatch) not dispatched"
 grep -q 'skill=digest' "$TMP/gh.log" && bad "chain-covered digest also dispatched standalone" || ok "chain-covered skill not dispatched standalone"
 dispatched "workflow run aeon.yml -f skill=solo -f trigger=cron" && ok "solo dispatched (commented chain does not cover it)" || bad "solo not dispatched"
+dispatched "workflow run aeon.yml -f skill=last30 -f var=stock --days=14 --quick -f trigger=cron" &&
+  ok "Last30 cron dispatch preserves the topic and flags" || bad "Last30 cron dispatch lost its topic or flags"
 SOLO_AT=$(grep -nxF "workflow run aeon.yml -f skill=solo -f trigger=cron" "$TMP/gh.log" | cut -d: -f1)
 AFTER_AT=$(grep -nxF "workflow run aeon.yml -f skill=after-solo -f trigger=cron" "$TMP/gh.log" | cut -d: -f1)
 [ -n "$SOLO_AT" ] && [ -n "$AFTER_AT" ] && [ "$SOLO_AT" -lt "$AFTER_AT" ] \
@@ -199,7 +202,7 @@ NOW=2026-07-07T06:05:00Z
 # --- tick 2: five minutes later, nothing is owed --------------------------------
 git -C "$TMP/work" pull -q origin main 2>/dev/null
 if run_tick 2026-07-07T06:10:00Z; then ok "tick 2 exits 0"; else bad "tick 2 failed: $(tail -5 "$TMP/tick.out")"; fi
-grep -qE 'skill=(digest|solo)|chain=morning' "$TMP/gh.log" && bad "tick 2 re-dispatched: $(cat "$TMP/gh.log")" || ok "tick 2 dispatches nothing already paid"
+grep -qE 'skill=(digest|solo|last30)|chain=morning' "$TMP/gh.log" && bad "tick 2 re-dispatched: $(cat "$TMP/gh.log")" || ok "tick 2 dispatches nothing already paid"
 
 # --- tick 3: breaker off, a long failure streak is not retried every 30 min ------
 # broken-a/b and weekly-down are 3+ failures deep and past the 30-min mark, but

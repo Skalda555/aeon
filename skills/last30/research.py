@@ -12,12 +12,12 @@ from pathlib import Path
 
 import budget
 import sources
-from http_client import SourceError
+from http_client import COLLECTOR_KEYS, SourceError, redact
 from vendor import cjk, dates, relevance
 
 ROOT = Path(__file__).resolve().parents[2]
 SETTINGS = Path(__file__).with_name("settings.json")
-EVIDENCE = ROOT / "output" / ".last30-evidence.json"
+EVIDENCE = SETTINGS.with_name(".evidence.json")
 PLATFORMS = {
     "Reddit": sources.reddit, "Hacker News": sources.hn, "GitHub": sources.github,
     "Polymarket": sources.polymarket, "arXiv": sources.arxiv, "Yahoo Finance": sources.yahoo,
@@ -25,6 +25,8 @@ PLATFORMS = {
 }
 POSITIVE = {"buy", "bullish", "growth", "improved", "upgrade", "success", "optimistic", "růst", "úspěch"}
 NEGATIVE = {"sell", "bearish", "loss", "failure", "risk", "broken", "pessimistic", "pokles", "riziko"}
+MAX_X_PAGES = 20
+X_DEADLINE_SECONDS = 120
 
 
 def parse_topic(value):
@@ -57,7 +59,7 @@ def read_settings():
     settings = json.loads(SETTINGS.read_text(encoding="utf-8"))
     if (not isinstance(settings, dict) or set(settings) != {"provider", "maxPosts", "monthlyBudgetCents"}
             or settings["provider"] not in (*sources.KEYS, "web")
-            or type(settings["maxPosts"]) is not int or not 1 <= settings["maxPosts"] <= 20
+            or type(settings["maxPosts"]) is not int or not 1 <= settings["maxPosts"] <= 200
             or type(settings["monthlyBudgetCents"]) is not int or not 0 <= settings["monthlyBudgetCents"] <= 100_000):
         raise ValueError("Neplatné nastavení poskytovatele nebo limitů Last30.")
     return settings
@@ -75,7 +77,8 @@ def source_result(call):
 def x_result(settings, topic, start, end, env, cache):
     provider, limit = settings["provider"], settings["maxPosts"]
     cap = settings["monthlyBudgetCents"] * 10_000
-    usage = {"provider": provider, "postLimit": limit, "requests": 0, "postsFetched": 0, "reservedMicroUsd": 0,
+    usage = {"provider": provider, "postLimit": limit, "requests": 0, "pages": 0, "postsFetched": 0,
+             "reservedMicroUsd": 0, "estimatedMicroUsd": 0,
              "monthReservedMicroUsd": None, "monthlyLimitMicroUsd": cap, "cache": False}
     if provider == "web":
         return "Zvolen WebSearch", [], usage
@@ -93,35 +96,60 @@ def x_result(settings, topic, start, end, env, cache):
         return "Chybí volitelný klíč vybraného poskytovatele", [], usage
     if cap == 0:
         return "Placené vyhledávání vypnuto rozpočtem", [], usage
-    # One page only. TwitterAPI.io and TwexAPI bill by returned row, including overfetch.
-    cost = {"twitterapi": 20 * 150, "xquik": limit * 150, "twexapi": 20 * 100}[provider]
-    try:
-        reserved, total = budget.reserve(env.get("GITHUB_REPOSITORY", ""), env.get("LAST30_LEDGER_TOKEN", ""),
-                                         env.get("GITHUB_SHA", ""), provider, cost, cap)
-    except SourceError as error:
-        return f"Rozpočtová evidence blokuje volání ({error})", [], usage
-    usage["monthReservedMicroUsd"] = total
-    if reserved is None:
-        return "Měsíční rozpočet vyčerpán", [], usage
-    usage.update(requests=1, reservedMicroUsd=reserved)
-    status, payload = source_result(lambda: sources.x_search(provider, key, topic, start, end, limit))
-    if status != "Dostupný":
-        return status, [], usage
-    rows, fetched = payload
-    usage["postsFetched"] = fetched
+    page_size = min(sources.PAGE_SIZE, limit) if provider == "xquik" else sources.PAGE_SIZE
+    # Keep Xquik's limit fixed throughout its cursor chain. TwexAPI's credit packs
+    # vary in price, so reserve 100 µUSD per row against its advertised 50 µUSD.
+    cost = page_size * (100 if provider == "twexapi" else 150)
+    deadline = time.monotonic() + X_DEADLINE_SECONDS
+    cursor, seen_cursors = "", {""}
     unique = {}
-    for row in rows:
-        if row:
-            unique.setdefault(row["url"], row)
+    status = "Dosažen bezpečnostní limit stránek X"
+    for _ in range(MAX_X_PAGES):
+        if time.monotonic() >= deadline:
+            status = "Dosažen časový limit X"
+            break
+        try:
+            reserved, total = budget.reserve(env.get("GITHUB_REPOSITORY", ""), env.get("LAST30_LEDGER_TOKEN", ""),
+                                             env.get("GITHUB_SHA", ""), provider, cost, cap)
+        except SourceError as error:
+            status = f"Rozpočtová evidence blokuje volání ({error})"
+            break
+        usage["monthReservedMicroUsd"] = total
+        if reserved is None:
+            status = "Měsíční rozpočet vyčerpán"
+            break
+        usage["reservedMicroUsd"] += reserved
+        if time.monotonic() >= deadline:
+            status = "Dosažen časový limit X po rezervaci"
+            break
+        usage["requests"] += 1
+        status, payload = source_result(lambda: sources.x_search(provider, key, topic, start, end, page_size, cursor))
+        if status != "Dostupný":
+            break
+        rows, fetched, next_cursor = payload
+        usage["pages"] += 1
+        usage["postsFetched"] += fetched
+        billed_rows = max(1, fetched) if provider == "twitterapi" else fetched
+        usage["estimatedMicroUsd"] += billed_rows * (50 if provider == "twexapi" else 150)
+        for row in rows:
+            if row and start <= row["date"] <= end:
+                unique.setdefault(row["url"], row)
+        if len(unique) >= limit or next_cursor is None or (provider == "twexapi" and not fetched):
+            break
+        if next_cursor in seen_cursors:
+            status = "Stránkování zastaveno kvůli neplatnému nebo opakovanému kurzoru"
+            break
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
+        status = "Dosažen bezpečnostní limit stránek X"
     rows = list(unique.values())[:limit]
-    for row in rows:
-        for field in ("title", "text"):
-            row[field] = row[field].replace(key, "[skryto]")
-    cache[cache_id] = (time.time(), rows)
+    rows = redact(rows, [env[name] for name in COLLECTOR_KEYS if env.get(name)])
+    if status == "Dostupný":
+        cache[cache_id] = (time.time(), rows)
     return status, rows, usage
 
 
-def rank(topic, start, end, days, collected, limit):
+def rank(topic, start, end, days, collected, limit, x_limit=0):
     query = relevance.PreparedQuery(topic)
     ranked = []
     for row in collected:
@@ -145,7 +173,12 @@ def rank(topic, start, end, days, collected, limit):
     ranked.sort(key=lambda row: (-row["relevance"], row["url"]))
     seen_urls, seen_text = set(), set()
     kept = []
+    caps = {"X": x_limit, "Reddit (webový index)": 10, "ostatní": limit}
+    counts = dict.fromkeys(caps, 0)
     for row in ranked:
+        source = row["source"] if row["source"] in caps else "ostatní"
+        if counts[source] >= caps[source]:
+            continue
         url = row["url"].rstrip("/")
         text = " ".join(cjk.segment(row["title"] + " " + row["text"]))
         if url in seen_urls or (len(text) >= 25 and text in seen_text):
@@ -153,8 +186,7 @@ def rank(topic, start, end, days, collected, limit):
         seen_urls.add(url)
         seen_text.add(text)
         kept.append(row)
-        if len(kept) >= limit:
-            break
+        counts[source] += 1
     groups = []
     for index, row in enumerate(kept, 1):
         row["id"] = index
@@ -169,6 +201,9 @@ def rank(topic, start, end, days, collected, limit):
 
 
 def research(value, env, cache):
+    secrets = [env[name] for name in COLLECTOR_KEYS if env.get(name)]
+    if any(secret in value for secret in secrets):
+        raise ValueError("Téma obsahuje tajnou hodnotu.")
     topic, slug, days, quick = parse_topic(value)
     start, end = dates.get_date_range(days)
     settings = read_settings()
@@ -182,18 +217,20 @@ def research(value, env, cache):
             state, rows = future.result()
             status[name] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
             gathered.extend(rows)
+        if status.get("Reddit", {}).get("stav") == "HTTP 403":
+            state, rows = source_result(lambda: sources.reddit_index(topic, start, end))
+            status["Reddit (webový index)"] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
+            gathered.extend(rows)
         state, rows, usage = x_task.result()
         status["X"] = {"stav": state, "normalizované": len(rows)}
         gathered.extend(rows)
-    for row in gathered:
-        if row and row["source"] == "YouTube" and env.get("YOUTUBE_API_KEY"):
-            for field in ("title", "text"):
-                row[field] = row[field].replace(env["YOUTUBE_API_KEY"], "[skryto]")
-    items, groups = rank(topic, start, end, days, gathered, 15 if quick else 40)
+    items, groups = rank(topic, start, end, days, redact(gathered, secrets),
+                         15 if quick else 40, settings["maxPosts"])
     for name in status:
         status[name]["vybrané"] = sum(row["source"] == name for row in items)
     return {"topic": topic, "slug": slug, "start": start, "end": end, "quick": quick,
             "youtubeRequests": int(bool(env.get("YOUTUBE_API_KEY"))),
+            "redditIndexRequests": int("Reddit (webový index)" in status),
             "sources": status, "api": usage, "evidence": items, "clusters": groups}
 
 
@@ -229,8 +266,16 @@ def main():
                      and isinstance(value[0], (float, int)) and 0 <= time.time() - value[0] <= 21600}
             if fresh:
                 target = cache_path.with_suffix(".tmp")
+                entries = sorted(fresh.items(), key=lambda entry: entry[1][0], reverse=True)[:40]
+                chosen = {}
+                remaining = 495_000
+                for key, entry in entries:
+                    remaining -= len(json.dumps({key: entry}))
+                    if remaining <= 0:
+                        break
+                    chosen[key] = entry
                 with target.open("x", encoding="utf-8") as output:
-                    json.dump(dict(list(fresh.items())[-40:]), output)
+                    json.dump(chosen, output)
                 target.replace(cache_path)
                 with Path(env["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
                     output.write("cache_ready=true\n")

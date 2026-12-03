@@ -1,6 +1,6 @@
 # Last 30 Days v Aeonu
 
-V Aeon HQ otevřete **Last30 → Skill settings**. Vyberte zdroj pro X, limit 1–20 příspěvků v reportu a měsíční rozpočet v USD. S rozpočtem 0 USD fungují veřejné zdroje, cache a omezený WebSearch, pokud ho harness nabízí. Identifikátor `last30`, téma, přepínače `--quick` a `--days=N`, plánování a výstupní adresáře jsou stejné jako dříve.
+V Aeon HQ otevřete **Last30 → Skill settings**. Vyberte zdroj pro X, limit 1–200 příspěvků a měsíční rozpočet v USD. S rozpočtem 0 USD fungují veřejné zdroje, cache a omezený WebSearch, pokud ho harness nabízí. Identifikátor `last30`, téma, přepínače `--quick` a `--days=N`, plánování a výstupní adresáře jsou stejné jako dříve. `--quick` snižuje počet dalších zdrojů a délku reportu, X má samostatný limit.
 
 ## Konfigurace TwitterAPI.io
 
@@ -13,10 +13,18 @@ Pro Xquik použijte `XQUIK_API_KEY`, pro TwexAPI `TWEXAPI_KEY`. Pro přímé vyh
 
 ## Rozpočet a data
 
-- Rozpočet vynucuje společná měsíční evidence v UTC na větvi `aeon-last30-usage`. Běh před placeným dotazem rezervuje částku v `usage.json` pomocí kontroly SHA. Větev při prvním použití založí existující GitHub token workflow. Evidence ukládá měsíc, součet rezervací a počet pokusů podle poskytovatele. Větev chraňte proti smazání a přepsání historie a ponechte povolené aktualizace workflow tokenem. Ztráta větve by při příštím použití vynulovala rozpočet.
-- Rezervace na jednu stránku činí 0,003 USD pro TwitterAPI.io, nejvýše 0,003 USD pro Xquik a 0,002 USD pro TwexAPI. Zohledňuje maximální dokumentovaný počet stažených položek a u TwexAPI ponechává prostor pro rozdíly v ceně kreditů. TwitterAPI.io a TwexAPI mohou vrátit až 20 položek i při nižším limitu reportu. Rezervace po chybě nebo přerušení zůstává započítaná. Při chybě zápisu, nulovém rozpočtu nebo vyčerpání limitu pokračují veřejné zdroje. Přepnutí na jiné placené API je ruční.
+- Rozpočet vynucuje společná měsíční evidence v UTC na větvi `aeon-last30-usage`. Běh před **každým** požadavkem rezervuje částku v `usage.json` pomocí kontroly SHA. Větev při prvním použití založí existující GitHub token workflow. Evidence ukládá měsíc rezervace, její výši a počet rezervací podle poskytovatele. Při chybě nebo přerušení se rezervace nevrací. Chybějící evidence na existující větvi blokuje volání. Větev chraňte proti smazání a přepsání historie a ponechte povolené aktualizace workflow tokenem. Smazání celé větve by při příštím použití vynulovalo rozpočet.
+- Sběr pokračuje dokumentovaným kurzorem s nezměněným dotazem. Zastaví se po získání požadovaného počtu unikátních příspěvků v časovém okně, při skončení výsledků, při neplatném nebo opakovaném kurzoru, při chybě či vyčerpání rozpočtu nebo nejvýše po 20 požadavcích a při dosažení časového limitu. Částečné výsledky zůstávají v reportu. Přepnutí na jiné placené API je ruční.
 - Při změně podmínek poskytovatele může jeho faktura překročit model nákladů Aeonu. Sledujte fakturaci ve službě a její vlastní limity. Rozpočet zahrnuje volání X z tohoto workflow. Spotřeba stejného klíče mimo workflow, kvóty YouTube a modelové náklady harnessu se účtují zvlášť. [TwitterAPI.io](https://docs.twitterapi.io/pricing), [Xquik](https://xquik.com/en/pricing), [TwexAPI](https://docs.twexapi.io/guides/pricing)
 - Cache v GitHub Actions uchovává omezený výběr normalizovaných veřejných příspěvků. Výsledek se znovu použije nejvýše šest hodin. Identita dotazu se ukládá jako hash, s rozlišením poskytovatele, okna a limitu. GitHub může starší snímky cache ponechat déle. Do tématu patří pouze veřejné informace. Posílá se zdrojům, které pro ně vyhledávají, a zpracovává ho vybraný harness. Výsledný report podléhá stávajícímu nastavení repozitáře a notifikací Aeonu.
+
+| Poskytovatel | Dokumentované účtování | Rezervace Last30 za požadavek |
+|---|---|---|
+| [TwitterAPI.io](https://docs.twitterapi.io/pricing) | 15 kreditů za položku, tedy 0,00015 USD. Totéž minimum platí pro úspěšnou prázdnou stránku. | 0,003 USD pro až 20 položek. |
+| [Xquik](https://docs.xquik.com/api-reference/x/search-tweets) | 1 kredit za vrácenou položku. Jednorázové dobití vychází na 0,00015 USD za kredit. | 0,00015 USD × limit stránky, nejvýše 0,003 USD. Limit se v rámci kurzoru nemění. |
+| [TwexAPI](https://docs.twexapi.io/api-reference/search-endpoints/get-data-page-twitter-advanced-search-page-post) | Endpoint uvádí 0,05 USD za 1 000 položek. Ceník používá typicky pět kreditů za položku a jejich cena závisí na balíčku. | 0,002 USD pro až 20 položek. Rezervace 0,00010 USD za položku je konzervativní vůči zveřejněným balíčkům. |
+
+Odhad v reportu vychází z úspěšně načtených stránek včetně duplicit a položek mimo časové okno. Nezapočítává možné fakturované odpovědi, které se nedoručily. Rozpočtová evidence počítá i jejich rezervace.
 
 ## Bezpečnostní audit převzetí
 
@@ -28,8 +36,8 @@ Staticky prohlédnutý upstream [mvanhorn/last30days-skill na `f9dadcaf`](https:
 | `.claude-plugin/hooks.json`, `hook_installer`, `capture_brief_hook`, instalátory a CLI adaptéry | Vynechány. Zahrnují trvalé hooky, spouštění podprocesů nebo instalace. |
 | Upstream HTTP, proxy, MCP a síťové adaptéry | Nahrazeny explicitními HTTPS trasami s omezením velikosti a času. Bez přesměrování, systémových proxy, stahování výkonného kódu či následování URL z výsledků. Klíče jsou oddělené podle serveru a dostupné jen při sběru. |
 | xAI `x_search` | Vynecháno. API účtuje i načtené položky a před voláním nedokumentuje pevný strop jejich počtu pro jednu invokaci. Počet invokací proto nestačí pro vynucení peněžního limitu. [Dokumentace xAI](https://docs.grok.com/developers/tools/x-search) |
-| Reddit, Yahoo Finance a StockTwits | Mohou vracet 403, 429 nebo změnit formát. Dostupnost se uvádí v reportu. StockTwits použije symbol ve tvaru `$TSLA` nebo samostatný ticker. |
-| Výstup harnessu | Podklady jsou omezená a normalizovaná data. Text zdroje pořád může obsahovat prompt injection. Pokyny reportu zakazují takové instrukce provádět. Je to ochrana na úrovni promptu v existujícím harnessu se zápisem. |
+| Reddit HTTP 403 | Jeden dotaz na keyless index You.com, s časovým oknem a omezením na kanonické odkazy vláken. Datum je údaj indexu. Při výpadku nebo prázdném výběru může harness zkusit jeden cílený WebSearch. Reddit RSS byl v listopadu 2026 ukončen. [Reddit](https://support.reddithelp.com/hc/en-us/articles/55472297340308-Changelog-November-10-2026), [You.com](https://about.you.com/resources/keyless-open-source-agent-integrations) |
+| Izolace klíčů a výstup harnessu | Klíče sběru jsou pouze v kroku sběru. Normalizace odstraňuje jejich hodnoty z odpovědí před zkrácením. Run vypíná repo MCP, nepřebírá checkout přihlašovací údaje a nepředává syrové téma nebo řetězový text jako instrukce. Linuxový sandbox zapisuje reporty a frontu notifikací až mimo analytický proces důvěryhodným krokem. Detekce podezřelých úryvků je heuristická. Veřejný obsah stále může ovlivnit formulaci reportu a podporovaný WebSearch zůstává dostupný. |
 
 Přímé API X používá [TwitterAPI.io Advanced Search](https://docs.twitterapi.io/api-reference/endpoint/tweet_advanced_search), [Xquik Search](https://xquik.com/ko/%ED%8A%B8%EC%9C%84%ED%84%B0-%EA%B3%A0%EA%B8%89-%EA%B2%80%EC%83%89) a [TwexAPI Advanced Search by Page](https://docs.twexapi.io/api-reference/search-endpoints/get-data-page-twitter-advanced-search-page-post). TwexAPI používá POST pro předání parametrů vyhledávání veřejných dat. Engine nepoužívá endpointy pro změny na účtu X.
 
@@ -37,4 +45,4 @@ Přímé API X používá [TwitterAPI.io Advanced Search](https://docs.twitterap
 
 Offline testy spustíte příkazem `python3 -ESB skills/last30/test_research.py`. Stejné testy běží v `ci-tests`. Kontrolují vstup, výsledky bez klíčů, formát odpovědí tří poskytovatelů, selhání zdroje, cache, relevanci, deduplikaci, časové okno, zákaz přesměrování a XML entit a odmítnutí placeného volání při konfliktu či vyčerpání rozpočtu.
 
-Při návratu zrušte upgrade revertem jeho commitu na nasazené větvi. Výchozí verze je dostupná v rodičovském commitu `9a0621d2`. Historické soubory v `memory/topics` a `output/articles` zůstávají čitelné. Rozpočtovou větev ponechte kvůli evidenci, zejména při opětovném nasazení ve stejném měsíci.
+Při návratu zrušte upgrade revertem změn z PR na nasazené větvi. Výchozí verze je dostupná v commitu `9a0621d2`. Historické soubory v `memory/topics` a `output/articles` zůstávají čitelné. Rozpočtovou větev ponechte kvůli evidenci, zejména při opětovném nasazení ve stejném měsíci.

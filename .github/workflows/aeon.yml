@@ -220,6 +220,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           token: ${{ secrets.GH_GLOBAL || secrets.GITHUB_TOKEN }}
+          persist-credentials: ${{ steps.skill.outputs.name != 'last30' }}
 
       - name: Configure git identity
         if: steps.work.outputs.mode != ''
@@ -797,7 +798,7 @@ jobs:
       - name: Collect Last30 evidence
         id: last30_collect
         if: steps.skill.outputs.name == 'last30'
-        timeout-minutes: 3
+        timeout-minutes: 4
         env:
           SKILL_VAR: ${{ inputs.var }}
           # Only the production ref may spend credits. The harness never receives these X keys.
@@ -1088,7 +1089,7 @@ jobs:
           # ${VAR}s are harness-agnostic and also feed grok, which reads .mcp.json
           # natively and expands them (the adapter adds --trust + MCPTool allows).
           MCP_FLAGS=()
-          if [ "$SHADOW_MODE" != "1" ] && [ -f .mcp.json ] && jq -e '.mcpServers' .mcp.json >/dev/null 2>&1; then
+          if [ "$SKILL_NAME" != "last30" ] && [ "$SHADOW_MODE" != "1" ] && [ -f .mcp.json ] && jq -e '.mcpServers' .mcp.json >/dev/null 2>&1; then
             # MCP OAuth (durable): mint a fresh access token from any captured refresh
             # token (MCP_<SLUG>_OAUTH secret) and export MCP_<SLUG>_TOKEN BEFORE the
             # ${VAR} loop, so its "already in env" check keeps the live token over the
@@ -1147,7 +1148,7 @@ jobs:
           SKILL_NAME="${{ steps.skill.outputs.name }}"
           VAR="$SKILL_VAR"
 
-          # Inject path-contained chain context when present. (GHSA-cqvj-gr78-24mc)
+          # Keep chain context under output/.chains/. (GHSA-cqvj-gr78-24mc)
           CHAIN_CTX="$INPUT_CHAIN_CTX"
           if [ -n "$CHAIN_CTX" ]; then
             case "$CHAIN_CTX" in
@@ -1158,7 +1159,9 @@ jobs:
               *) echo "::error::chain_context_file must be under output/.chains/"; exit 1 ;;
             esac
           fi
-          if [ -n "$CHAIN_CTX" ] && [ -f "$CHAIN_CTX" ]; then
+          if [ "$SKILL_NAME" = "last30" ]; then
+            source scripts/last30-analysis.sh
+          elif [ -n "$CHAIN_CTX" ] && [ -f "$CHAIN_CTX" ]; then
             CONTEXT=$(cat "$CHAIN_CTX")
             PROMPT="Today is $TODAY.
 
@@ -1170,7 +1173,7 @@ jobs:
           else
             PROMPT="Today is $TODAY. Read and execute the skill defined in skills/${SKILL_NAME}/SKILL.md"
           fi
-          if [ -n "$VAR" ]; then
+          if [ "$SKILL_NAME" != "last30" ] && [ -n "$VAR" ]; then
             PROMPT="$PROMPT
 
           Use this variable (override the default in the skill file):
@@ -1203,10 +1206,7 @@ jobs:
           # Tier notes (skill_mode.sh run-notes): notify, shell shape, keys set.
           RUN_NOTES=$(bash scripts/skill_mode.sh run-notes "$SKILL_MODE" "$SKILL_NAME")
           if [ -n "$RUN_NOTES" ]; then RH_ARGS+=(--append-system-prompt "$RUN_NOTES"); fi
-          # Pass --mcp-config only when the MCP preflight actually ENABLED MCP (every
-          # required ${VAR} resolved) — MCP_FLAGS is set to the flags in that case and
-          # left empty otherwise, so it doubles as the "MCP on" gate. run-harness does
-          # its own ${VAR} expansion + per-harness translation from the same file.
+          # An empty MCP_FLAGS array means preflight did not enable MCP.
           if [ "${#MCP_FLAGS[@]}" -gt 0 ]; then RH_ARGS+=(--mcp-config .mcp.json); fi
           if [ -n "${MCP_DENY:-}" ]; then RH_ARGS+=(--disallowed-tools "$MCP_DENY"); fi
 
@@ -1312,7 +1312,7 @@ jobs:
 
           # Extract and print the text result so logs still show skill output
           RESULT_TEXT=$(echo "$CLAUDE_OUTPUT" | jq -r '.result // empty')
-          echo "$RESULT_TEXT"
+          if [ "$SKILL_NAME" != "last30" ]; then echo "$RESULT_TEXT"; fi
           # Save result for output capture step
           echo "$RESULT_TEXT" > /tmp/skill-result.txt
 
@@ -1344,6 +1344,26 @@ jobs:
         env:
           AEON_GIT_TOKEN: ${{ secrets.GH_GLOBAL || secrets.GITHUB_TOKEN }}
         run: git show "$GITHUB_SHA:scripts/git-config-guard.sh" | bash
+
+      - name: Publish Last30 report
+        if: steps.skill.outputs.name == 'last30' && steps.run.outcome == 'success'
+        env:
+          LAST30_DISPATCH_ID: ${{ inputs.dispatch_id }}
+          SKILL_NAME: last30
+          JSONRENDER_ENABLED: ${{ vars.JSONRENDER_ENABLED || 'true' }}
+        run: |
+          set -euo pipefail
+          if REPORT=$(python3 -ESB skills/last30/publish.py < /tmp/skill-result.txt); then
+            if [ -n "$REPORT" ]; then
+              ./notify --title "Last30" -f "$REPORT"
+              cp "$REPORT" /tmp/skill-result.txt
+            else
+              jq -r '.error' skills/last30/.evidence.json > /tmp/skill-result.txt
+            fi
+          else
+            echo "::error::Last30 could not publish the report"
+            exit 1
+          fi
 
       # Egress hardening P2: publish the warn-mode audit log. always() so it lands
       # even if the run failed; the host list is the allowlist oracle P3 builds from.
@@ -1918,7 +1938,13 @@ jobs:
           # already asks for a {score,assessment,flags} object and the robust parse
           # below is tuned for that (composer/pi/vibe/kimi lack a native schema flag).
           RH="${GITHUB_WORKSPACE}/harness-adapter/run-harness"
-          SCORE_ARGS=(--mode read-only --no-sandbox --timeout 300)
+          SCORE_ARGS=(--mode read-only --timeout 300)
+          if [ "$SKILL" = "last30" ]; then
+            export AEON_LAST30_ANALYSIS=1
+            SCORE_ARGS+=(--allowed-tools "Read")
+          else
+            SCORE_ARGS+=(--no-sandbox)
+          fi
           SCORE_CWD="$GITHUB_WORKSPACE"
           case "$HARNESS" in
             claude)
@@ -1953,7 +1979,9 @@ jobs:
           # (claude harness only; every other harness already used its own model.)
           if [ "$HARNESS" = "claude" ] && [ -z "$ANALYSIS_TEXT" ] && [ -n "${MODEL:-}" ] && [ "$MODEL" != "$SCORE_MODEL" ]; then
             echo "::warning::Empty analysis result from ${SCORE_MODEL} — retrying with ${MODEL}. Raw: $(printf '%s' "$RAW" | head -c 800 | tr '\n' ' ')"
-            if RAW=$(echo "$ANALYSIS_PROMPT" | bash "$RH" claude --model "$MODEL" --mode read-only --no-sandbox --timeout 300 2>/dev/null); then
+            RETRY_SCORE_ARGS=(--mode read-only --timeout 300 --no-tools)
+            [ "$SKILL" = "last30" ] || RETRY_SCORE_ARGS+=(--no-sandbox)
+            if RAW=$(echo "$ANALYSIS_PROMPT" | bash "$RH" claude --model "$MODEL" "${RETRY_SCORE_ARGS[@]}" 2>/dev/null); then
               ANALYSIS_TEXT=$(echo "$RAW" | jq -r '.result // empty')
             fi
           fi

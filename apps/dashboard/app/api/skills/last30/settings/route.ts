@@ -23,7 +23,7 @@ export async function PATCH(request: Request) {
   const { provider, maxPosts, monthlyBudgetCents } = payload ?? {}
   if (
     !providers.includes(provider) ||
-    !isIntegerInRange(maxPosts, 1, 20) ||
+    !isIntegerInRange(maxPosts, 1, 200) ||
     !isIntegerInRange(monthlyBudgetCents, 0, 100000)
   ) {
     return NextResponse.json({ error: 'Invalid Last30 provider or usage limits' }, { status: 400 })

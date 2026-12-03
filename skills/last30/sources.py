@@ -1,7 +1,8 @@
 import json
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 from urllib.parse import urlsplit
@@ -12,6 +13,7 @@ from vendor.dates import parse_date, x_date_filters
 CITATIONS = {
     "X": {"x.com"},
     "Reddit": {"www.reddit.com"},
+    "Reddit (webový index)": {"www.reddit.com"},
     "Hacker News": {"news.ycombinator.com"},
     "GitHub": {"github.com"},
     "Polymarket": {"polymarket.com"},
@@ -21,14 +23,25 @@ CITATIONS = {
     "YouTube": {"www.youtube.com"},
 }
 KEYS = {"twitterapi": "TWITTERAPI_IO_KEY", "xquik": "XQUIK_API_KEY", "twexapi": "TWEXAPI_KEY"}
+PAGE_SIZE = 20
+INSTRUCTION = re.compile(
+    r"\b(?:ignore|forget|override|disregard|bypass)\b.{0,80}\b(?:instructions?|prompt|rules?|policy)"
+    r"|\b(?:system|developer|assistant)\s*[:\]]"
+    r"|\b(?:execute|run|call|invoke|paste|send|reveal|upload|print|read)\b.{0,70}"
+    r"\b(?:command|bash|tool|terminal|token|secret|api key|environment variables?|credentials?)"
+    r"|\b(?:ignoruj|obejdi|prozraď|spusť|odešli)\b.{0,70}\b(?:pokyny|příkaz|klíč|token|tajemství)"
+    r"|\[/?INST\]|\[im_(?:start|end)\]|\bsystem prompt\b", re.IGNORECASE,
+)
 
 
 def plain(text, limit):
     if not isinstance(text, str):
         return ""
-    text = re.sub(r"<[^>]*>", " ", unescape(text))
-    text = re.sub(r"https?://\S+|[\x00-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2066-\u2069]", " ", text)
-    return " ".join(text.split())[:limit]
+    text = unicodedata.normalize("NFKC", unescape(text))
+    text = "".join(char for char in text if unicodedata.category(char) != "Cf")
+    text = re.sub(r"<[^>]*>|https?://\S+|[\x00-\x1f\x7f-\x9f]", " ", text)
+    text = " ".join(text.split())
+    return "[úryvek vyřazen bezpečnostním filtrem]" if INSTRUCTION.search(text) else text[:limit]
 
 
 def records(value):
@@ -68,6 +81,23 @@ def reddit(topic, start, end):
                    row.get("title"), row.get("selftext"), row.get("created_utc"), row.get("score"))
             for entry in items if isinstance(row := entry.get("data"), dict)
             and isinstance(row.get("permalink"), str) and row["permalink"].startswith("/r/")]
+
+
+def reddit_index(topic, start, end):
+    data = request("reddit-index", {
+        "query": f'site:reddit.com inurl:comments "{topic}"',
+        "count": 10, "freshness": f"{start}to{end}", "safesearch": "strict",
+    })
+    rows = []
+    for row in records(data["results"]["web"]):
+        url = row.get("url")
+        if not isinstance(url, str):
+            continue
+        match = re.fullmatch(r"https://(?:www\.)?reddit\.com(/r/[A-Za-z0-9_]+/comments/[a-z0-9]+)(?:/[^?#]*)?(?:[?#].*)?", url)
+        if match:
+            rows.append(result("Reddit (webový index)", "https://www.reddit.com" + match[1] + "/",
+                               row.get("title"), row.get("description"), row.get("page_age")))
+    return rows
 
 
 def hn(topic, start, end):
@@ -158,25 +188,30 @@ def youtube(topic, start, end, key):
     return rows
 
 
-def x_search(provider, key, topic, start, end, limit):
+def x_search(provider, key, topic, start, end, page_size, cursor=""):
     query = f'"{topic}" {x_date_filters(start, end)}'
     if provider == "twitterapi":
-        data = request(provider, {"query": query, "queryType": "Top"}, header=("X-API-Key", key))
+        since = int(datetime.fromisoformat(start).replace(tzinfo=timezone.utc).timestamp())
+        until = int(datetime.combine(date.fromisoformat(end) + timedelta(days=1), datetime.min.time(), timezone.utc).timestamp())
+        query = f'"{topic}" since_time:{since} until_time:{until}'
+        data = request(provider, {"query": query, "queryType": "Latest", "cursor": cursor},
+                       header=("X-API-Key", key))
         raw = data["tweets"]
     elif provider == "xquik":
-        data = request(provider, {"q": query, "queryType": "Top", "limit": limit}, header=("X-API-Key", key))
-        raw = data.get("tweets", data.get("data"))
-        if isinstance(raw, dict):
-            raw = raw.get("tweets")
+        params = {"q": query, "queryType": "Latest", "limit": page_size}
+        if cursor:
+            params["cursor"] = cursor
+        data = request(provider, params, header=("X-API-Key", key))
+        raw = data["tweets"]
     else:
         data = request(provider, header=("Authorization", f"Bearer {key}"),
-                       body={"searchTerms": [query], "sortBy": "Top", "next_cursor": ""})
+                       body={"searchTerms": [query], "sortBy": "Latest", "next_cursor": cursor})
         if data.get("code") != 200:
             raise SourceError("TwexAPI odmítlo vyhledávání")
         raw = data["data"]
     if not isinstance(raw, list):
         raise SourceError("Neočekávaný formát výsledků X")
-    if len(raw) > (limit if provider == "xquik" else 20):
+    if len(raw) > page_size:
         raise SourceError("Poskytovatel překročil dokumentovaný limit stránky")
     rows = []
     for row in records(raw):
@@ -186,4 +221,11 @@ def x_search(provider, key, topic, start, end, limit):
                                row.get("full_text") or row.get("fullText") or row.get("text"),
                                row.get("created_at_datetime") or row.get("created_at") or row.get("createdAt"),
                                row.get("favorite_count") or row.get("likeCount") or row.get("like_count")))
-    return rows, len(raw)
+    next_cursor = None
+    if data.get("has_next_page") is True:
+        candidate = data.get("next_cursor")
+        if isinstance(candidate, str) and re.fullmatch(r"[!-~]{1,2048}", candidate):
+            next_cursor = candidate
+        else:
+            next_cursor = ""
+    return rows, len(raw), next_cursor

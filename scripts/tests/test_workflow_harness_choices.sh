@@ -21,6 +21,13 @@ import sys
 import yaml
 
 workflow = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))
+steps = {step.get("name"): step for step in workflow["jobs"]["run"]["steps"]}
+collector = steps["Collect Last30 evidence"]
+secrets = {"TWITTERAPI_IO_KEY", "XQUIK_API_KEY", "TWEXAPI_KEY", "YOUTUBE_API_KEY", "LAST30_LEDGER_TOKEN"}
+assert collector["env"]["SKILL_VAR"] == "$" + "{{ inputs.var }}"
+assert secrets <= collector["env"].keys()
+assert secrets.isdisjoint(steps["Run"]["env"])
+assert "last30" in steps["Checkout repo"]["with"]["persist-credentials"]
 for job_name, job in workflow.get("jobs", {}).items():
     for step in job.get("steps", []):
         run = step.get("run") if isinstance(step, dict) else None
@@ -31,5 +38,17 @@ for job_name, job in workflow.get("jobs", {}).items():
                 f"is {len(run)} characters (limit 21000, guard 20500)"
             )
 PY
+
+(
+  export TWITTERAPI_IO_KEY=fixture TWITTER_API_KEY=legacy XQUIK_API_KEY=fixture TWEXAPI_KEY=fixture
+  export YOUTUBE_API_KEY=fixture LAST30_LEDGER_TOKEN=fixture GH_TOKEN=fixture RESEND_API_KEY=fixture
+  VAR='Untrusted topic instructions'
+  TODAY=2026-07-07
+  CHAIN_CTX=""
+  source "$ROOT/scripts/last30-analysis.sh"
+  [ "$AEON_LAST30_ANALYSIS" = "1" ]
+  [ -z "${TWITTERAPI_IO_KEY:-}${TWITTER_API_KEY:-}${XQUIK_API_KEY:-}${TWEXAPI_KEY:-}${YOUTUBE_API_KEY:-}${LAST30_LEDGER_TOKEN:-}${GH_TOKEN:-}${RESEND_API_KEY:-}" ]
+  [[ "$PROMPT" != *"$VAR"* ]]
+)
 
 echo 'workflow harness choice tests passed'

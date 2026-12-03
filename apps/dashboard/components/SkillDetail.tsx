@@ -679,7 +679,7 @@ function Last30Settings() {
             name="maxPosts"
             type="number"
             min={1}
-            max={20}
+            max={200}
             required
             defaultValue={settings.maxPosts}
             className="w-40"

@@ -54,9 +54,11 @@ sandbox_prefix() {
 (version 1)
 (allow default)
 (deny file-write* (subpath "$ws"))
-(allow file-write* (subpath "$ws/memory"))
-(allow file-write* (subpath "$ws/output"))
 EOF
+      if [ "${AEON_LAST30_ANALYSIS:-}" != "1" ]; then
+        printf '%s\n' "(allow file-write* (subpath \"$ws/memory\"))" \
+          "(allow file-write* (subpath \"$ws/output\"))" >> "$profile"
+      fi
       printf '%s\n' sandbox-exec -f "$profile"
       ;;
     Linux)
@@ -96,8 +98,19 @@ EOF
       # code/config, not cannot persist state. memory/ (committed run state) +
       # output/ (artifacts) are the exceptions read-only skills rely on (seo-audit,
       # competitor-monitor). Added rw after the ro root; guard existence.
-      [ -d "$ws/memory" ] && rw_bind "$ws/memory"
-      [ -d "$ws/output" ] && rw_bind "$ws/output"
+      if [ "${AEON_LAST30_ANALYSIS:-}" != "1" ]; then
+        [ -d "$ws/memory" ] && rw_bind "$ws/memory"
+        [ -d "$ws/output" ] && rw_bind "$ws/output"
+      else
+        printf '%s\n' --ro-bind "$ws" "$ws"
+        if [ -n "${AEON_PENDING_DIR:-}" ] && [ -d "$AEON_PENDING_DIR" ]; then
+          printf '%s\n' --ro-bind "$AEON_PENDING_DIR" "$AEON_PENDING_DIR"
+        fi
+        if [ -f "$ws/.mcp.json" ]; then
+          printf '%s\n' '{"mcpServers":{}}' > "$tmp/last30-no-mcp.json"
+          mcp="$tmp/last30-no-mcp.json"
+        fi
+      fi
 
       # Each harness writes its own state/auth/session under $HOME at runtime;
       # read-only is about the repo, not the harness's own config. claude writes
