@@ -25,14 +25,14 @@
   "last30": {
     "last_status": "failed",
     "last_success": "2026-11-24T14:45:43Z",
-    "total_runs": 9,
+    "total_runs": 10,
     "total_successes": 4,
-    "total_failures": 5,
-    "consecutive_failures": 4,
-    "success_rate": 0.44,
-    "last_error": "codex: codex exited 1: {\"type\":\"thread.started\",\"thread_id\":\"01a21199-0e65-7882-8811-0f291f88083b\"} {\"type\":\"turn.started\"} {\"type\":\"error\",\"messag",
+    "total_failures": 6,
+    "consecutive_failures": 5,
+    "success_rate": 0.4,
+    "last_error": "codex: codex exited 1: {\"type\":\"thread.started\",\"thread_id\":\"01a23dda-9f22-7793-bc67-857b539c300f\"} {\"type\":\"turn.started\"} {\"type\":\"error\",\"messag",
     "last_quality_score": 4,
-    "last_failed": "2026-11-25T07:26:27Z"
+    "last_failed": "2026-12-03T21:41:22Z"
   },
   "fleet-control": {
     "last_status": "failed",
