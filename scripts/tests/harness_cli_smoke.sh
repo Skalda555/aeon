@@ -356,11 +356,12 @@ case "$H" in
     AUTH_MODE=native-key OPENAI_API_KEY="$NATIVE_KEY" \
       bash "$ROOT/scripts/install-harness.sh" codex >"$WORK/native-install.log" 2>&1 \
       || die "could not stage Codex native auth: $(tail -c 1000 "$WORK/native-install.log")"
-    OPENAI_BASE_URL="$FAKE_URL/api/v1" run_harness --model gpt-5.4 > "$ENV_OUT"
+    printf 'openai_base_url = "%s/api/v1"\n' "$FAKE_URL" >> "$HOME/.codex/config.toml"
+    run_harness --model gpt-5.4 > "$ENV_OUT"
     check_envelope "$ENV_OUT" 1
     if [ "$RO_OK" = 1 ]; then
       : > "$FAKE_LOG"
-      AEON_LAST30_ANALYSIS=1 OPENAI_BASE_URL="$FAKE_URL/api/v1" run_harness_ro --model gpt-5.4
+      AEON_LAST30_ANALYSIS=1 run_harness_ro --model gpt-5.4
     fi
     jq -se --arg bearer "Bearer $NATIVE_KEY" \
       'map(select(.method == "POST" and (.path | endswith("/responses"))))
