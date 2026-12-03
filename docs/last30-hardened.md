@@ -1,6 +1,6 @@
 # Last 30 Days v Aeonu
 
-V Aeon HQ otevřete **Last 30 Days → Skill settings**. Vyberte zdroj pro X, limit 1–20 příspěvků v reportu a měsíční rozpočet v USD. S rozpočtem 0 USD fungují veřejné zdroje, cache a omezený WebSearch, pokud ho harness nabízí. Identifikátor `last30`, téma, přepínače `--quick` a `--days=N`, plánování a výstupní adresáře jsou stejné jako dříve.
+V Aeon HQ otevřete **Last30 → Skill settings**. Vyberte zdroj pro X, limit 1–20 příspěvků v reportu a měsíční rozpočet v USD. S rozpočtem 0 USD fungují veřejné zdroje, cache a omezený WebSearch, pokud ho harness nabízí. Identifikátor `last30`, téma, přepínače `--quick` a `--days=N`, plánování a výstupní adresáře jsou stejné jako dříve.
 
 ## Konfigurace TwitterAPI.io
 

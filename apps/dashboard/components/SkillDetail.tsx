@@ -674,16 +674,35 @@ function Last30Settings() {
             <option value="twexapi">TwexAPI</option>
             <option value="web">WebSearch</option>
           </Select>
-          <Field label="X posts per report" name="maxPosts" type="number" min={1} max={20} required
-            defaultValue={settings.maxPosts} className="w-40" />
-          <Field label="Monthly X budget (USD)" name="monthlyBudget" type="number" min={0} max={1000}
-            step="0.01" required defaultValue={(settings.monthlyBudgetCents / 100).toFixed(2)} className="w-52" />
+          <Field
+            label="X posts per report"
+            name="maxPosts"
+            type="number"
+            min={1}
+            max={20}
+            required
+            defaultValue={settings.maxPosts}
+            className="w-40"
+          />
+          <Field
+            label="Monthly X budget (USD)"
+            name="monthlyBudget"
+            type="number"
+            min={0}
+            max={1000}
+            step="0.01"
+            required
+            defaultValue={(settings.monthlyBudgetCents / 100).toFixed(2)}
+            className="w-52"
+          />
           <PrimaryButton type="submit" disabled={saving} className="h-12 px-5">
             {saving ? 'Saving…' : 'Save limits'}
           </PrimaryButton>
         </form>
       )}
-      <p role="status" className="mt-2 text-sm text-muted-foreground">{status}</p>
+      <p role="status" className="mt-2 text-sm text-muted-foreground">
+        {status}
+      </p>
     </div>
   )
 }

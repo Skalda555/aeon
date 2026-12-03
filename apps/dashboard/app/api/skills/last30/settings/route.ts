@@ -21,8 +21,11 @@ export async function GET() {
 export async function PATCH(request: Request) {
   const payload = await request.json().catch(() => null)
   const { provider, maxPosts, monthlyBudgetCents } = payload ?? {}
-  if (!providers.includes(provider) || !isIntegerInRange(maxPosts, 1, 20)
-      || !isIntegerInRange(monthlyBudgetCents, 0, 100000)) {
+  if (
+    !providers.includes(provider) ||
+    !isIntegerInRange(maxPosts, 1, 20) ||
+    !isIntegerInRange(monthlyBudgetCents, 0, 100000)
+  ) {
     return NextResponse.json({ error: 'Invalid Last30 provider or usage limits' }, { status: 400 })
   }
   try {
