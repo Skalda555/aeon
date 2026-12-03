@@ -1,0 +1,245 @@
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import budget
+import sources
+from http_client import SourceError
+from vendor import cjk, dates, relevance
+
+ROOT = Path(__file__).resolve().parents[2]
+SETTINGS = Path(__file__).with_name("settings.json")
+EVIDENCE = ROOT / "output" / ".last30-evidence.json"
+PLATFORMS = {
+    "Reddit": sources.reddit, "Hacker News": sources.hn, "GitHub": sources.github,
+    "Polymarket": sources.polymarket, "arXiv": sources.arxiv, "Yahoo Finance": sources.yahoo,
+    "StockTwits": sources.stocktwits,
+}
+POSITIVE = {"buy", "bullish", "growth", "improved", "upgrade", "success", "optimistic", "růst", "úspěch"}
+NEGATIVE = {"sell", "bearish", "loss", "failure", "risk", "broken", "pessimistic", "pokles", "riziko"}
+
+
+def parse_topic(value):
+    match = re.fullmatch(r"(.+?)(\s+--[^\r\n]*)?", value.strip())
+    if not match:
+        raise ValueError("Zadejte veřejné téma pro Last30.")
+    topic, flags = match.groups()
+    topic = " ".join(topic.split())
+    if (len(topic) > 160 or not re.fullmatch(r"[\w #$@+.,/&()'!?-]+", topic) or not re.search(r"[^\W_]", topic)
+            or re.search(r"\b(?:sk|ghp|xai|xq)[_-][\w-]{12,}|\b[A-Fa-f0-9]{32,}\b", topic)):
+        raise ValueError("Použijte krátké veřejné téma bez URL, klíčů nebo řídicích znaků.")
+    days, quick, seen_days = 30, False, False
+    for flag in (flags or "").split():
+        if flag == "--quick" and not quick:
+            quick = True
+        elif not seen_days and re.fullmatch(r"--days=[0-9]{1,3}", flag):
+            days = int(flag[7:])
+            seen_days = True
+        else:
+            raise ValueError("Podporované volby jsou --quick a --days=1 až --days=90.")
+    if not 1 <= days <= 90:
+        raise ValueError("Délka okna musí být od 1 do 90 dnů.")
+    slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
+    if not slug:
+        slug = hashlib.sha256(topic.encode()).hexdigest()[:16]
+    return topic, slug, days, quick
+
+
+def read_settings():
+    settings = json.loads(SETTINGS.read_text(encoding="utf-8"))
+    if (not isinstance(settings, dict) or set(settings) != {"provider", "maxPosts", "monthlyBudgetCents"}
+            or settings["provider"] not in (*sources.KEYS, "web")
+            or type(settings["maxPosts"]) is not int or not 1 <= settings["maxPosts"] <= 20
+            or type(settings["monthlyBudgetCents"]) is not int or not 0 <= settings["monthlyBudgetCents"] <= 100_000):
+        raise ValueError("Neplatné nastavení poskytovatele nebo limitů Last30.")
+    return settings
+
+
+def source_result(call):
+    try:
+        return "Dostupný", call()
+    except SourceError as error:
+        return str(error), []
+    except (KeyError, TypeError, ValueError, ET.ParseError, OverflowError):
+        return "Neočekávaný formát odpovědi", []
+
+
+def x_result(settings, topic, start, end, env, cache):
+    provider, limit = settings["provider"], settings["maxPosts"]
+    cap = settings["monthlyBudgetCents"] * 10_000
+    usage = {"provider": provider, "postLimit": limit, "requests": 0, "postsFetched": 0, "reservedMicroUsd": 0,
+             "monthReservedMicroUsd": None, "monthlyLimitMicroUsd": cap, "cache": False}
+    if provider == "web":
+        return "Zvolen WebSearch", [], usage
+    key = env.get(sources.KEYS[provider])
+    cache_id = hashlib.sha256(json.dumps([provider, topic, start, end, limit]).encode()).hexdigest()
+    if cache:
+        try:
+            age, rows = cache.get(cache_id, (0, []))
+            if 0 <= time.time() - age <= 21600 and isinstance(rows, list) and len(rows) <= limit:
+                usage["cache"] = True
+                return "Dostupný z cache", rows, usage
+        except (ValueError, TypeError):
+            pass
+    if not key:
+        return "Chybí volitelný klíč vybraného poskytovatele", [], usage
+    if cap == 0:
+        return "Placené vyhledávání vypnuto rozpočtem", [], usage
+    # One page only. TwitterAPI.io and TwexAPI bill by returned row, including overfetch.
+    cost = {"twitterapi": 20 * 150, "xquik": limit * 150, "twexapi": 20 * 100}[provider]
+    try:
+        reserved, total = budget.reserve(env.get("GITHUB_REPOSITORY", ""), env.get("LAST30_LEDGER_TOKEN", ""),
+                                         env.get("GITHUB_SHA", ""), provider, cost, cap)
+    except SourceError as error:
+        return f"Rozpočtová evidence blokuje volání ({error})", [], usage
+    usage["monthReservedMicroUsd"] = total
+    if reserved is None:
+        return "Měsíční rozpočet vyčerpán", [], usage
+    usage.update(requests=1, reservedMicroUsd=reserved)
+    status, payload = source_result(lambda: sources.x_search(provider, key, topic, start, end, limit))
+    if status != "Dostupný":
+        return status, [], usage
+    rows, fetched = payload
+    usage["postsFetched"] = fetched
+    unique = {}
+    for row in rows:
+        if row:
+            unique.setdefault(row["url"], row)
+    rows = list(unique.values())[:limit]
+    for row in rows:
+        for field in ("title", "text"):
+            row[field] = row[field].replace(key, "[skryto]")
+    cache[cache_id] = (time.time(), rows)
+    return status, rows, usage
+
+
+def rank(topic, start, end, days, collected, limit):
+    query = relevance.PreparedQuery(topic)
+    ranked = []
+    for row in collected:
+        if not isinstance(row, dict) or row.get("source") not in sources.CITATIONS:
+            continue
+        row = sources.result(row["source"], row.get("url"), row.get("title"), row.get("text"),
+                             row.get("date"), row.get("engagement"), context=row["source"] == "Polymarket")
+        if not row or (row["date"] and not start <= row["date"] <= end):
+            continue
+        text = f'{row["title"]} {row["text"]}'
+        match = relevance.token_overlap_relevance(query, text)
+        if match < relevance.RELEVANCE_FLOOR:
+            continue
+        tokens = set(cjk.segment(text))
+        signal = len(tokens & POSITIVE) - len(tokens & NEGATIVE)
+        row["sentiment"] = "kladný" if signal > 0 else "záporný" if signal < 0 else "neutrální / smíšený"
+        row["relevance"] = round(
+            0.8 * match + 0.15 * dates.recency_score(row["date"], days, end) / 100
+            + 0.05 * min(1, math.log1p(row["engagement"]) / 10), 3)
+        ranked.append(row)
+    ranked.sort(key=lambda row: (-row["relevance"], row["url"]))
+    seen_urls, seen_text = set(), set()
+    kept = []
+    for row in ranked:
+        url = row["url"].rstrip("/")
+        text = " ".join(cjk.segment(row["title"] + " " + row["text"]))
+        if url in seen_urls or (len(text) >= 25 and text in seen_text):
+            continue
+        seen_urls.add(url)
+        seen_text.add(text)
+        kept.append(row)
+        if len(kept) >= limit:
+            break
+    groups = []
+    for index, row in enumerate(kept, 1):
+        row["id"] = index
+        words = relevance.tokenize(row["title"] + " " + row["text"]) - query.q_tokens - relevance.LOW_SIGNAL_QUERY_TOKENS
+        for anchor, ids in groups:
+            if len(words & anchor) >= 2 and len(words & anchor) / len(words | anchor) >= 0.3:
+                ids.append(index)
+                break
+        else:
+            groups.append((words, [index]))
+    return kept, sorted((ids for _, ids in groups if len(ids) > 1), key=len, reverse=True)
+
+
+def research(value, env, cache):
+    topic, slug, days, quick = parse_topic(value)
+    start, end = dates.get_date_range(days)
+    settings = read_settings()
+    status, gathered = {}, []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        tasks = {name: pool.submit(source_result, lambda search=search: search(topic, start, end))
+                 for name, search in PLATFORMS.items()}
+        tasks["YouTube"] = pool.submit(source_result, lambda: sources.youtube(topic, start, end, env.get("YOUTUBE_API_KEY")))
+        x_task = pool.submit(x_result, settings, topic, start, end, env, cache)
+        for name, future in tasks.items():
+            state, rows = future.result()
+            status[name] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
+            gathered.extend(rows)
+        state, rows, usage = x_task.result()
+        status["X"] = {"stav": state, "normalizované": len(rows)}
+        gathered.extend(rows)
+    for row in gathered:
+        if row and row["source"] == "YouTube" and env.get("YOUTUBE_API_KEY"):
+            for field in ("title", "text"):
+                row[field] = row[field].replace(env["YOUTUBE_API_KEY"], "[skryto]")
+    items, groups = rank(topic, start, end, days, gathered, 15 if quick else 40)
+    for name in status:
+        status[name]["vybrané"] = sum(row["source"] == name for row in items)
+    return {"topic": topic, "slug": slug, "start": start, "end": end, "quick": quick,
+            "youtubeRequests": int(bool(env.get("YOUTUBE_API_KEY"))),
+            "sources": status, "api": usage, "evidence": items, "clusters": groups}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("topic", nargs="?")
+    parser.add_argument("--ci", action="store_true")
+    args = parser.parse_args()
+    cache = {}
+    env = {}
+    if args.ci:
+        env = os.environ
+        cache_path = Path(env["RUNNER_TEMP"]) / "aeon-last30-cache.json"
+        if cache_path.is_file() and not cache_path.is_symlink() and cache_path.stat().st_size <= 500_000:
+            try:
+                candidate = json.loads(cache_path.read_bytes())
+                if isinstance(candidate, dict):
+                    cache = candidate
+            except (ValueError, RecursionError):
+                print("::warning::Cache Last30 nelze načíst.", file=sys.stderr)
+    try:
+        data = research(env.get("SKILL_VAR", "") if args.ci else (args.topic or ""), env, cache)
+    except (ValueError, OSError) as error:
+        message = str(error) if isinstance(error, ValueError) and type(error) is ValueError else "Nastavení Last30 nelze načíst."
+        data = {"error": message}
+    content = json.dumps(data, ensure_ascii=False, indent=2)
+    if args.ci:
+        EVIDENCE.parent.mkdir(exist_ok=True)
+        with EVIDENCE.open("x", encoding="utf-8") as output:
+            output.write(content)
+        if cache:
+            fresh = {key: value for key, value in cache.items() if isinstance(value, (tuple, list)) and len(value) == 2
+                     and isinstance(value[0], (float, int)) and 0 <= time.time() - value[0] <= 21600}
+            if fresh:
+                target = cache_path.with_suffix(".tmp")
+                with target.open("x", encoding="utf-8") as output:
+                    json.dump(dict(list(fresh.items())[-40:]), output)
+                target.replace(cache_path)
+                with Path(env["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+                    output.write("cache_ready=true\n")
+        print("Last30: podklady připraveny.")
+        if data.get("api", {}).get("requests") and data["sources"]["X"]["stav"] != "Dostupný":
+            print(f'::warning::Last30 X: {data["sources"]["X"]["stav"]}')
+    else:
+        sys.stdout.buffer.write((content + "\n").encode("utf-8"))
+
+
+if __name__ == "__main__":
+    main()

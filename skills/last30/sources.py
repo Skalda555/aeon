@@ -1,0 +1,189 @@
+import json
+import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from html import unescape
+from urllib.parse import urlsplit
+
+from http_client import SourceError, request
+from vendor.dates import parse_date, x_date_filters
+
+CITATIONS = {
+    "X": {"x.com"},
+    "Reddit": {"www.reddit.com"},
+    "Hacker News": {"news.ycombinator.com"},
+    "GitHub": {"github.com"},
+    "Polymarket": {"polymarket.com"},
+    "arXiv": {"arxiv.org"},
+    "Yahoo Finance": {"finance.yahoo.com"},
+    "StockTwits": {"stocktwits.com"},
+    "YouTube": {"www.youtube.com"},
+}
+KEYS = {"twitterapi": "TWITTERAPI_IO_KEY", "xquik": "XQUIK_API_KEY", "twexapi": "TWEXAPI_KEY"}
+
+
+def plain(text, limit):
+    if not isinstance(text, str):
+        return ""
+    text = re.sub(r"<[^>]*>", " ", unescape(text))
+    text = re.sub(r"https?://\S+|[\x00-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2066-\u2069]", " ", text)
+    return " ".join(text.split())[:limit]
+
+
+def records(value):
+    if not isinstance(value, list):
+        raise SourceError("Neočekávaný formát výsledků")
+    return [row for row in value[:100] if isinstance(row, dict)]
+
+
+def result(source, url, title, text, published, engagement=0, context=False):
+    if not isinstance(url, str) or not re.fullmatch(r"https://[A-Za-z0-9._~/?=&%-]{1,400}", url):
+        return None
+    address = urlsplit(url)
+    if address.netloc not in CITATIONS[source]:
+        return None
+    dt = parse_date(published) if isinstance(published, (str, int, float)) else None
+    if dt is None and isinstance(published, str):
+        try:
+            dt = parsedate_to_datetime(published)
+        except (ValueError, TypeError, OverflowError):
+            pass
+    if dt is not None:
+        dt = (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+    title, text = plain(title, 230), plain(text, 550)
+    if not (title or text) or not (dt or context):
+        return None
+    return {
+        "source": source, "url": url, "title": title, "text": text,
+        "date": dt.date().isoformat() if dt else None,
+        "engagement": max(0, min(engagement, 10_000_000)) if type(engagement) is int else 0,
+    }
+
+
+def reddit(topic, start, end):
+    data = request("reddit", {"q": topic, "sort": "relevance", "limit": 20, "t": "year"})
+    items = records(data["data"]["children"])
+    return [result("Reddit", "https://www.reddit.com" + row["permalink"],
+                   row.get("title"), row.get("selftext"), row.get("created_utc"), row.get("score"))
+            for entry in items if isinstance(row := entry.get("data"), dict)
+            and isinstance(row.get("permalink"), str) and row["permalink"].startswith("/r/")]
+
+
+def hn(topic, start, end):
+    since = int(datetime.fromisoformat(start).replace(tzinfo=timezone.utc).timestamp())
+    data = request("hn", {"query": topic, "tags": "story", "numericFilters": f"created_at_i>={since}", "hitsPerPage": 20})
+    return [result("Hacker News", f"https://news.ycombinator.com/item?id={row['objectID']}",
+                   row.get("title"), row.get("story_text"), row.get("created_at"), row.get("points"))
+            for row in records(data["hits"]) if str(row.get("objectID", "")).isdigit()]
+
+
+def github(topic, start, end):
+    data = request("github", {"q": f'"{topic}" pushed:{start}..{end}', "sort": "updated", "per_page": 20})
+    return [result("GitHub", row.get("html_url"), row.get("full_name"), row.get("description"),
+                   row.get("pushed_at"), row.get("stargazers_count")) for row in records(data["items"])]
+
+
+def polymarket(topic, start, end):
+    data = request("polymarket", {"q": topic, "limit_per_type": 10, "search_tags": "false", "search_profiles": "false"})
+    rows = []
+    for row in records(data.get("events") or []):
+        if not re.fullmatch(r"[a-z0-9-]+", str(row.get("slug", ""))):
+            continue
+        prices = []
+        for market in records(row.get("markets") or [])[:3]:
+            if market.get("closed") is not False:
+                continue
+            outcomes, quote = market.get("outcomes"), market.get("outcomePrices")
+            try:
+                outcomes = json.loads(outcomes) if isinstance(outcomes, str) else outcomes
+                quote = json.loads(quote) if isinstance(quote, str) else quote
+                probability = float(quote[0])
+            except (TypeError, ValueError, IndexError, KeyError):
+                continue
+            if isinstance(outcomes, list) and outcomes and outcomes[0] == "Yes" and 0 <= probability <= 1:
+                prices.append(f'{plain(market.get("question"), 110)} (tržní cena Ano: {probability:.0%})')
+        summary = " ".join(prices) or plain(row.get("description"), 550)
+        published = row.get("creationDate") or row.get("createdAt")
+        observed = end if prices else published
+        if prices and published:
+            summary += f" Datum vytvoření události: {plain(published, 10)}."
+        rows.append(result("Polymarket", f"https://polymarket.com/event/{row['slug']}", row.get("title"),
+                           summary, observed, context=True))
+    return rows
+
+
+def arxiv(topic, start, end):
+    window = start.replace("-", "") + "0000 TO " + end.replace("-", "") + "2359"
+    data = request("arxiv", {"search_query": f'all:"{topic}" AND submittedDate:[{window}]',
+                             "sortBy": "submittedDate", "max_results": 15}, xml=True)
+    if b"\x00" in data or b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
+        raise SourceError("Zakázaná deklarace XML")
+    namespace = {"a": "http://www.w3.org/2005/Atom"}
+    return [result("arXiv", (row.findtext("a:id", "", namespace)).replace("http://arxiv.org/", "https://arxiv.org/", 1),
+                   row.findtext("a:title", "", namespace), row.findtext("a:summary", "", namespace),
+                   row.findtext("a:published", "", namespace))
+            for row in ET.fromstring(data).findall("a:entry", namespace)[:15]]
+
+
+def yahoo(topic, start, end):
+    data = request("yahoo", {"q": topic, "quotesCount": 0, "newsCount": 10})
+    return [result("Yahoo Finance", row.get("link"), row.get("title"), "", row.get("providerPublishTime"))
+            for row in records(data["news"])]
+
+
+def stocktwits(topic, start, end):
+    symbol = re.search(r"\$([A-Za-z]{1,5})(?!\w)", topic)
+    if not symbol and re.fullmatch(r"[A-Z]{1,5}", topic):
+        symbol = re.fullmatch(r"([A-Z]{1,5})", topic)
+    if not symbol:
+        raise SourceError("Pro přímé vyhledávání zadejte ticker $SYMBOL")
+    data = request("stocktwits", path_parts={"symbol": symbol[1].upper()})
+    return [result("StockTwits", f"https://stocktwits.com/message/{row['id']}", "", row.get("body"),
+                   row.get("created_at")) for row in records(data["messages"]) if str(row.get("id", "")).isdigit()]
+
+
+def youtube(topic, start, end, key):
+    if not key:
+        raise SourceError("Chybí volitelný klíč YouTube")
+    data = request("youtube", {"q": topic, "type": "video", "part": "snippet", "maxResults": 10,
+                               "publishedAfter": f"{start}T00:00:00Z", "publishedBefore": f"{end}T23:59:59Z"},
+                   header=("X-Goog-Api-Key", key))
+    rows = []
+    for row in records(data["items"]):
+        ident, snippet = row["id"]["videoId"], row["snippet"]
+        if isinstance(ident, str) and re.fullmatch(r"[A-Za-z0-9_-]{11}", ident):
+            rows.append(result("YouTube", f"https://www.youtube.com/watch?v={ident}", snippet.get("title"),
+                               snippet.get("description"), snippet.get("publishedAt")))
+    return rows
+
+
+def x_search(provider, key, topic, start, end, limit):
+    query = f'"{topic}" {x_date_filters(start, end)}'
+    if provider == "twitterapi":
+        data = request(provider, {"query": query, "queryType": "Top"}, header=("X-API-Key", key))
+        raw = data["tweets"]
+    elif provider == "xquik":
+        data = request(provider, {"q": query, "queryType": "Top", "limit": limit}, header=("X-API-Key", key))
+        raw = data.get("tweets", data.get("data"))
+        if isinstance(raw, dict):
+            raw = raw.get("tweets")
+    else:
+        data = request(provider, header=("Authorization", f"Bearer {key}"),
+                       body={"searchTerms": [query], "sortBy": "Top", "next_cursor": ""})
+        if data.get("code") != 200:
+            raise SourceError("TwexAPI odmítlo vyhledávání")
+        raw = data["data"]
+    if not isinstance(raw, list):
+        raise SourceError("Neočekávaný formát výsledků X")
+    if len(raw) > (limit if provider == "xquik" else 20):
+        raise SourceError("Poskytovatel překročil dokumentovaný limit stránky")
+    rows = []
+    for row in records(raw):
+        ident = str(row.get("tweet_id") or row.get("tweetId") or row.get("id") or "")
+        if re.fullmatch(r"[0-9]{1,20}", ident):
+            rows.append(result("X", f"https://x.com/i/status/{ident}", "",
+                               row.get("full_text") or row.get("fullText") or row.get("text"),
+                               row.get("created_at_datetime") or row.get("created_at") or row.get("createdAt"),
+                               row.get("favorite_count") or row.get("likeCount") or row.get("like_count")))
+    return rows, len(raw)
