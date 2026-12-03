@@ -1346,6 +1346,7 @@ jobs:
         run: git show "$GITHUB_SHA:scripts/git-config-guard.sh" | bash
 
       - name: Publish Last30 report
+        id: last30_publish
         if: steps.skill.outputs.name == 'last30' && steps.run.outcome == 'success'
         env:
           LAST30_DISPATCH_ID: ${{ inputs.dispatch_id }}
@@ -1357,11 +1358,13 @@ jobs:
             if [ -n "$REPORT" ]; then
               ./notify --title "Last30" -f "$REPORT"
               cp "$REPORT" /tmp/skill-result.txt
+              echo "report_written=true" >> "$GITHUB_OUTPUT"
             else
               jq -r '.error' skills/last30/.evidence.json > /tmp/skill-result.txt
             fi
           else
             echo "::error::Last30 could not publish the report"
+            echo "Last30 could not publish the report" > /tmp/skill-error.txt
             exit 1
           fi
 
@@ -2354,6 +2357,7 @@ jobs:
           LANGFUSE_TRACING: ${{ vars.LANGFUSE_TRACING }}
           RUN_HARNESS: ${{ steps.run.outputs.HARNESS }}
           IDLE_SKIP: ${{ steps.idle.outputs.skip }}
+          LAST30_REPORT_WRITTEN: ${{ steps.last30_publish.outputs.report_written }}
         run: |
           SKILL="${{ steps.skill.outputs.name }}"
           RUN_OUTCOME="${{ steps.run.outcome }}"
@@ -2362,7 +2366,9 @@ jobs:
           QUALITY_SCORE="${{ steps.analyze.outputs.QUALITY_SCORE }}"
 
           # Determine status from step outcome (an idle-gated skip counts as done)
-          if [ "$RUN_OUTCOME" = "success" ] || [ "${IDLE_SKIP:-}" = "true" ]; then
+          if [ "${IDLE_SKIP:-}" = "true" ]; then
+            CRON_STATUS="success"
+          elif [ "$RUN_OUTCOME" = "success" ] && { [ "$SKILL" != "last30" ] || [ "$LAST30_REPORT_WRITTEN" = "true" ]; }; then
             CRON_STATUS="success"
           else
             CRON_STATUS="failed"

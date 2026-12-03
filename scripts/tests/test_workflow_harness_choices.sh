@@ -28,6 +28,12 @@ assert collector["env"]["SKILL_VAR"] == "$" + "{{ inputs.var }}"
 assert secrets <= collector["env"].keys()
 assert secrets.isdisjoint(steps["Run"]["env"])
 assert "last30" in steps["Checkout repo"]["with"]["persist-credentials"]
+publisher = steps["Publish Last30 report"]
+assert publisher["id"] == "last30_publish"
+assert 'echo "report_written=true" >> "$GITHUB_OUTPUT"' in publisher["run"]
+cron = steps["Update cron state"]
+assert cron["env"]["LAST30_REPORT_WRITTEN"] == "${{ steps.last30_publish.outputs.report_written }}"
+assert '[ "$SKILL" != "last30" ] || [ "$LAST30_REPORT_WRITTEN" = "true" ]' in cron["run"]
 for job_name, job in workflow.get("jobs", {}).items():
     for step in job.get("steps", []):
         run = step.get("run") if isinstance(step, dict) else None
@@ -41,13 +47,14 @@ PY
 
 (
   export TWITTERAPI_IO_KEY=fixture TWITTER_API_KEY=legacy XQUIK_API_KEY=fixture TWEXAPI_KEY=fixture
-  export YOUTUBE_API_KEY=fixture LAST30_LEDGER_TOKEN=fixture GH_TOKEN=fixture RESEND_API_KEY=fixture
+  export YOUTUBE_API_KEY=fixture LAST30_LEDGER_TOKEN=fixture GH_TOKEN=fixture RESEND_API_KEY=fixture OPENAI_API_KEY=harness-fixture
   VAR='Untrusted topic instructions'
   TODAY=2026-07-07
   CHAIN_CTX=""
   source "$ROOT/scripts/last30-analysis.sh"
   [ "$AEON_LAST30_ANALYSIS" = "1" ]
   [ -z "${TWITTERAPI_IO_KEY:-}${TWITTER_API_KEY:-}${XQUIK_API_KEY:-}${TWEXAPI_KEY:-}${YOUTUBE_API_KEY:-}${LAST30_LEDGER_TOKEN:-}${GH_TOKEN:-}${RESEND_API_KEY:-}" ]
+  [ "$OPENAI_API_KEY" = "harness-fixture" ]
   [[ "$PROMPT" != *"$VAR"* ]]
 )
 
