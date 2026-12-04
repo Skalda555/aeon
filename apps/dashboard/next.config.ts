@@ -7,6 +7,7 @@ import { resolve } from 'path'
 const repoRoot = resolve(__dirname, '..', '..')
 
 const nextConfig: NextConfig = {
+  ...(process.env.AEON_DASHBOARD_STANDALONE === '1' ? { output: 'standalone' } : {}),
   turbopack: { root: repoRoot },
   outputFileTracingRoot: repoRoot,
   // Next 16.3 writes AGENTS.md and CLAUDE.md into this folder on every

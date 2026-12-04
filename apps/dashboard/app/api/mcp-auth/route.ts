@@ -35,7 +35,10 @@ export async function POST(request: Request) {
     const disc = await discover(url)
 
     // 2. redirect_uri is this dashboard's own callback (local-first origin).
-    const redirectUri = `${new URL(request.url).origin}/api/mcp-auth/callback`
+    // Proxy-gated browser POSTs carry the public origin even when Next uses
+    // its internal listen address in request.url.
+    const origin = new URL(request.headers.get('origin') || request.url).origin
+    const redirectUri = `${origin}/api/mcp-auth/callback`
 
     // 3. Client: a provided client_id (for servers without DCR) wins; else register.
     let clientId = (body.clientId || '').trim()

@@ -7,7 +7,7 @@ import { errorResponse } from '@/lib/http'
 import { isRecord } from '@/lib/utils'
 import type { SkillOutput } from '@/lib/types'
 
-const OUTPUTS_DIR = join(process.cwd(), 'outputs')
+const OUTPUTS_DIR = join(REPO_ROOT, 'apps', 'dashboard', 'outputs')
 
 // A json-render spec must at least name a root element and carry an elements
 // map. Element props are intentionally loose (SpecNode coerces per-field

@@ -30,6 +30,8 @@ npm run build            # next build (production)
 npm run test             # node --test over lib/**/*.test.{ts,mjs}
 ```
 
+For a Synology NAS with Container Manager, see the [Docker installation and update guide](../../deploy/synology/README.md).
+
 ### Requirements
 
 - **Node.js 20+** and npm — Next.js 16 requires it.
