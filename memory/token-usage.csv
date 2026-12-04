@@ -17,3 +17,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-04,last30,claude-opus-5-5,16,18396,396566,79167
 2026-12-04,last30,claude-sonnet-5-5,8,7973,108997,48798
 2026-12-04,last30,gpt-6.1-sol,63998,6559,270464,0
+2026-12-04,last30,claude-opus-5-5,18,21354,501529,82907

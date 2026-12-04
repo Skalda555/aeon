@@ -1,0 +1,2709 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Last 30 Days - AI Bubble",
+        "description": "Období: 4. 11. 2026 - 4. 12. 2026 (plný režim)"
+      },
+      "children": [
+        "hdr_row",
+        "alert_cov",
+        "sec_verdikt",
+        "sep1",
+        "sec_zmena",
+        "sep2",
+        "sec_zjisteni",
+        "sep3",
+        "sec_narativy",
+        "sep4",
+        "sec_mapa",
+        "sep5",
+        "sec_data",
+        "sep6",
+        "sec_signaly",
+        "sep7",
+        "sec_hlasy",
+        "sep8",
+        "sec_trhy",
+        "sep9",
+        "sec_otazky",
+        "sep10",
+        "sec_fakta",
+        "sep11",
+        "sec_prakt",
+        "sep12",
+        "sec_mensina",
+        "sep13",
+        "sec_zdroje",
+        "sep14",
+        "sec_summary",
+        "sep15",
+        "sec_xspotreba"
+      ]
+    },
+    "hdr_row": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge_skill",
+        "badge_pokryti",
+        "badge_x"
+      ]
+    },
+    "badge_skill": {
+      "type": "Badge",
+      "props": {
+        "text": "Last30",
+        "variant": "outline"
+      }
+    },
+    "badge_pokryti": {
+      "type": "Badge",
+      "props": {
+        "text": "Reddit: tenké pokrytí",
+        "variant": "destructive"
+      }
+    },
+    "badge_x": {
+      "type": "Badge",
+      "props": {
+        "text": "X: z cache",
+        "variant": "secondary"
+      }
+    },
+    "alert_cov": {
+      "type": "Alert",
+      "props": {
+        "type": "warning",
+        "title": "Omezení pokrytí",
+        "message": "Reddit byl přímo nedostupný (HTTP 403) a hostované čtení reddit.com selhalo, takže Reddit pokrývají jen úryvky z vyhledávače: titulky, počty hlasů a komentářů. Nemám text komentářů. X pochází z cache kolektoru a všech 98 vybraných příspěvků je z 4. 12. Datum 4. 12. ale mohl kolektor přiřadit jednotně, takže z něj nelze určit, jak X o tématu mluvil během listopadu. Články CFA Institute a Fortune se v tomto běhu nedaly otevřít (načtení nebylo povoleno), takže je cituji jen z indexových úryvků. arXiv a Yahoo Finance nevrátily nic relevantního, YouTube nemá klíč a StockTwits vyžaduje ticker. Pokrytí jako celek je silné (Reddit index, X, HN, Polymarket, GitHub, web). Slabým místem zůstává Reddit."
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep7": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep8": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep9": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep10": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep11": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep12": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep13": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep14": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sep15": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec_verdikt": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_verdikt",
+        "t_verdikt",
+        "l_verdikt_poly",
+        "l_verdikt_hn",
+        "l_verdikt_mc"
+      ]
+    },
+    "h_verdikt": {
+      "type": "Heading",
+      "props": {
+        "text": "Verdikt",
+        "level": "h2"
+      }
+    },
+    "t_verdikt": {
+      "type": "Text",
+      "props": {
+        "text": "Zprávu WSJ z 4. 12. 2026 o tom, že anualizované tržby OpenAI stagnují kolem 50 mld. USD (asi 20 % pod interním cílem na Q4), čte X jako „prasknutí“. Polymarket přitom dává prasknutí do 31. 12. 2026 jen asi 23 % při objemu 3,89 mil. USD a hlavní vlákno HN zpochybňuje, že zpráva sama způsobila výprodej. Rozdíl mezi hlasitostí na X a cenou na trhu je nejsilnějším signálem tohoto okna.",
+        "variant": "body"
+      }
+    },
+    "l_verdikt_poly": {
+      "type": "Link",
+      "props": {
+        "label": "Polymarket",
+        "href": "https://polymarket.com/event/ai-bubble-burst-by"
+      }
+    },
+    "l_verdikt_hn": {
+      "type": "Link",
+      "props": {
+        "label": "HN: titulek",
+        "href": "https://news.ycombinator.com/item?id=50760716"
+      }
+    },
+    "l_verdikt_mc": {
+      "type": "Link",
+      "props": {
+        "label": "MoneyCheck",
+        "href": "https://moneycheck.com/openai-revenue-run-rate-stays-at-50-billion-missing-its-target-by-nearly-20/"
+      }
+    },
+    "sec_zmena": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_zmena",
+        "t_zmena_intro",
+        "t_zmena_nove",
+        "t_zmena_obrat",
+        "t_zmena_trva",
+        "t_zmena_zesilo"
+      ]
+    },
+    "h_zmena": {
+      "type": "Heading",
+      "props": {
+        "text": "Co se změnilo",
+        "level": "h2"
+      }
+    },
+    "t_zmena_intro": {
+      "type": "Text",
+      "props": {
+        "text": "Předchozí snímek pokrývá stejné okno (od 4. 11.) a je ze stejného dne. Jde tedy o jiný vzorek ze stejného období, ne o srovnatelnou časovou řadu. Že nějaké téma v tomto vzorku chybí, neznamená, že ustoupilo.",
+        "variant": "body"
+      }
+    },
+    "t_zmena_nove": {
+      "type": "Text",
+      "props": {
+        "text": "Nové: Skandál kolem Jensena Huanga a Nvidie jako samostatný spouštěč (Reddit, X, HN). Makro a politický rámec (midterms, Fed a Warsh, trh práce). Spor o Michaela Burryho uvnitř X. Druhý kontrakt Polymarketu (prasknutí do 30. 6. 2027) za asi 44 %.",
+        "variant": "body"
+      }
+    },
+    "t_zmena_obrat": {
+      "type": "Text",
+      "props": {
+        "text": "Obrat postoje (opatrně): V předchozím snímku vystupovalo HN k OpenAI jako „bear s protinázory“. Ve vlákně z 4. 12. (Guardian, 98 bodů) teď většina z šesti přečtených hlavních komentářů odmítá přímou příčinnost mezi zprávou a výprodejem. Stav je spíš mixed. Jde o jiné vlákno, takže to není čisté srovnání.",
+        "variant": "body"
+      }
+    },
+    "t_zmena_trva": {
+      "type": "Text",
+      "props": {
+        "text": "Trvá beze změny: Kontrakt na prasknutí do konce roku 2026 stojí stále asi na 23 % (24,6 ¢) při stejném objemu kolem 3,89 mil. USD. Úvěrový kanál a výzkum „97 %“ zůstávají ve vzorku.",
+        "variant": "body"
+      }
+    },
+    "t_zmena_zesilo": {
+      "type": "Text",
+      "props": {
+        "text": "Zesílilo: Nic nesplňuje podmínku zdvojnásobení srovnatelné odezvy.",
+        "variant": "body"
+      }
+    },
+    "sec_zjisteni": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "zj_h",
+        "z1_t",
+        "z1_l_x",
+        "tw_pred",
+        "z1_l_pp",
+        "z2_t",
+        "z2_l_inv",
+        "z2_l_mc",
+        "z2_l_x",
+        "z3_t",
+        "z3_l_r",
+        "z3_l_d",
+        "z4_t",
+        "z4_l_rt",
+        "z4_l_hn",
+        "z5_t",
+        "z5_l_fr",
+        "z5_l_cfa"
+      ]
+    },
+    "zj_h": {
+      "type": "Heading",
+      "props": {
+        "text": "Pět hlavních zjištění",
+        "level": "h2"
+      }
+    },
+    "z1_t": {
+      "type": "Text",
+      "props": {
+        "text": "1. X a trh se rozcházejí v tom, co se 4. 12. stalo. Na X zní „AI bubble just exploded“. Polymarket ale nechává prasknutí v roce 2026 na asi 23 % a prasknutí do poloviny roku 2027 na asi 44 %. Účet predictionpro tvrdí, že kurz za 24 hodin vyskočil ze 17,8 % na 23,6 %. S tím je v souladu hodnota 18 %, kterou zaznamenal dřívější běh téhož dne. Druhé pozorování jsem ale sám nepořídil.",
+        "variant": "body"
+      }
+    },
+    "z1_l_x": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek („exploded“)",
+        "href": "https://x.com/i/status/2128865143236735024"
+      }
+    },
+    "tw_pred": {
+      "type": "TweetCard",
+      "props": {
+        "author": "predictionpro",
+        "text": "Kurz za 24 hodin vyskočil ze 17,8 % na 23,6 % (uvedeno v účtu, druhé pozorování neověřeno)"
+      }
+    },
+    "z1_l_pp": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek predictionpro",
+        "href": "https://x.com/i/status/2128867428646133988"
+      }
+    },
+    "z2_t": {
+      "type": "Text",
+      "props": {
+        "text": "2. Čísla poklesů se mezi X a zpravodajstvím liší. joinautopilot uvádí CRWV −11,8 % a NVDA −7,7 %. Indexové zpravodajství uvádí CoreWeave −7,5 až −8 % a Nvidii −4 až −4,5 %. Rozdíl nejspíš vychází z jiného okamžiku měření. Čísla z X jsou v tomto vzorku konzistentně vyšší.",
+        "variant": "body"
+      }
+    },
+    "z2_l_inv": {
+      "type": "Link",
+      "props": {
+        "label": "Invezz",
+        "href": "https://invezz.com/news/2026/12/04/why-are-coreweave-nebius-and-iren-stocks-falling-today"
+      }
+    },
+    "z2_l_mc": {
+      "type": "Link",
+      "props": {
+        "label": "MoneyCheck",
+        "href": "https://moneycheck.com/openai-revenue-run-rate-stays-at-50-billion-missing-its-target-by-nearly-20/"
+      }
+    },
+    "z2_l_x": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek joinautopilot",
+        "href": "https://x.com/i/status/2128868147163984195"
+      }
+    },
+    "z3_t": {
+      "type": "Text",
+      "props": {
+        "text": "3. Polymarket oceňuje úvěrový stres výrazně výš než bankrot. Snížení ratingu do roku 2028 má cenu 54 % u NVDA a 48 % u CRWV. Default OpenAI, Anthropicu a Oracle stojí na 8-9 %.",
+        "variant": "body"
+      }
+    },
+    "z3_l_r": {
+      "type": "Link",
+      "props": {
+        "label": "Polymarket: ratingy",
+        "href": "https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028"
+      }
+    },
+    "z3_l_d": {
+      "type": "Link",
+      "props": {
+        "label": "Polymarket: defaulty",
+        "href": "https://polymarket.com/event/which-ai-companies-default-before-2028"
+      }
+    },
+    "z4_t": {
+      "type": "Text",
+      "props": {
+        "text": "4. Výzkum „97 %“ měl na Redditu asi 400× větší dosah než na HN. V r/technology má 16K hlasů a 1,8K komentářů (index), na HN 41 a 9 bodů.",
+        "variant": "body"
+      }
+    },
+    "z4_l_rt": {
+      "type": "Link",
+      "props": {
+        "label": "Reddit: titulek (r/technology)",
+        "href": "https://www.reddit.com/r/technology/comments/1y62phl/"
+      }
+    },
+    "z4_l_hn": {
+      "type": "Link",
+      "props": {
+        "label": "HN: titulek (41 bodů)",
+        "href": "https://news.ycombinator.com/item?id=50662153"
+      }
+    },
+    "z5_t": {
+      "type": "Text",
+      "props": {
+        "text": "5. Institucionální analýzy jsou klidnější než sociální sítě. Forrester po aktualizaci 2. 11. píše, že prasknutí „isn't bursting yet“, a jeho nowcast klesl ze 97,7 na 79,1. CFA Institute (4. 11.) píše, že ho data udělala „more bullish“ (indexové úryvky).",
+        "variant": "body"
+      }
+    },
+    "z5_l_fr": {
+      "type": "Link",
+      "props": {
+        "label": "Forrester",
+        "href": "https://www.forrester.com/blogs/the-ai-bubble-isnt-bursting-yet-heres-what-to-watch-using-our-model/"
+      }
+    },
+    "z5_l_cfa": {
+      "type": "Link",
+      "props": {
+        "label": "CFA Institute",
+        "href": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/i-tried-to-prove-ai-was-a-bubble"
+      }
+    },
+    "sec_narativy": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "h_narr",
+        "narr1",
+        "narr2",
+        "narr3",
+        "narr4",
+        "narr5",
+        "narr6"
+      ]
+    },
+    "h_narr": {
+      "type": "Heading",
+      "props": {
+        "text": "Narativy",
+        "level": "h2"
+      }
+    },
+    "narr1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "n1_h",
+        "n1_meta",
+        "n1_p1",
+        "n1_l_mc",
+        "tw_gpt",
+        "n1_l_gpt",
+        "n1_p2",
+        "tw_polyperps",
+        "n1_l_polyperps",
+        "tw_irronax",
+        "n1_l_irronax",
+        "n1_p3",
+        "n1_l_hn",
+        "n1_c_jrflo",
+        "n1_l_jrflo",
+        "n1_c_antirez",
+        "n1_l_antirez",
+        "n1_c_kar",
+        "n1_l_kar",
+        "n1_c_cmiles",
+        "n1_l_cmiles",
+        "n1_note",
+        "n1_rozpor"
+      ]
+    },
+    "n1_h": {
+      "type": "Heading",
+      "props": {
+        "text": "1. Tržby OpenAI jako spouštěč: X hlásí prasknutí, HN zpochybňuje příčinnost",
+        "level": "h3"
+      }
+    },
+    "n1_meta": {
+      "type": "Text",
+      "props": {
+        "text": "Platformy: X, HN, web, Polymarket. Období: 4. 12.",
+        "variant": "caption"
+      }
+    },
+    "n1_p1": {
+      "type": "Text",
+      "props": {
+        "text": "Událost je ve zpravodajství konzistentní. Podle WSJ byly anualizované tržby OpenAI v listopadu asi 50 mld. USD, beze změny od září a asi 20 % pod interním výhledem na Q4 (index). Vysvětlení slabým přijetím GPT‑6.2 se objevuje jen u části zdrojů, takže ho beru jako nepotvrzené.",
+        "variant": "body"
+      }
+    },
+    "n1_l_mc": {
+      "type": "Link",
+      "props": {
+        "label": "MoneyCheck (index)",
+        "href": "https://moneycheck.com/openai-revenue-run-rate-stays-at-50-billion-missing-its-target-by-nearly-20/"
+      }
+    },
+    "tw_gpt": {
+      "type": "TweetCard",
+      "props": {
+        "author": "neuvedeno",
+        "text": "Vysvětluje pokles tržeb slabým přijetím GPT‑6.2 (nepotvrzeno, jen u části zdrojů)"
+      }
+    },
+    "n1_l_gpt": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek",
+        "href": "https://x.com/i/status/2128854023201599969"
+      }
+    },
+    "n1_p2": {
+      "type": "Text",
+      "props": {
+        "text": "Na X převládá rámec definitivního konce. Poly_Perps (odezva 61, nejvyšší ve vzorku po KingKong9888) hlásí pokles $ANT o 3,7 % „amid growing fears that the AI bubble is bursting“.",
+        "variant": "body"
+      }
+    },
+    "tw_polyperps": {
+      "type": "TweetCard",
+      "props": {
+        "author": "Poly_Perps",
+        "handle": "Poly_Perps",
+        "text": "Pokles $ANT o 3,7 % „amid growing fears that the AI bubble is bursting“ (odezva 61)"
+      }
+    },
+    "n1_l_polyperps": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek Poly_Perps",
+        "href": "https://x.com/i/status/2128866307236122755"
+      }
+    },
+    "tw_irronax": {
+      "type": "TweetCard",
+      "props": {
+        "author": "IrronaX",
+        "text": "„The technology is real. The hype around the money is not.“ (střízlivější čtení)"
+      }
+    },
+    "n1_l_irronax": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek IrronaX",
+        "href": "https://x.com/i/status/2128874470391619621"
+      }
+    },
+    "n1_p3": {
+      "type": "Text",
+      "props": {
+        "text": "Na HN má vlákno ke Guardianu 98 bodů a 67 komentářů. Šest hlavních komentářů, které jsem přečetl, se dělí zhruba 4 : 2 proti přímé příčinnosti.",
+        "variant": "body"
+      }
+    },
+    "n1_l_hn": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Vlákno ke Guardianu o výprodeji (vše pro kontext)",
+        "href": "https://news.ycombinator.com/item?id=50760716",
+        "source": "Hacker News",
+        "score": "98 bodů, 67 komentářů"
+      }
+    },
+    "n1_c_jrflo": {
+      "type": "Text",
+      "props": {
+        "text": "jrflo zpochybňuje spojení mezi tržbami OpenAI a celým trhem a ukazuje na zprávu o zaměstnanosti.",
+        "variant": "body"
+      }
+    },
+    "n1_l_jrflo": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář jrflo",
+        "href": "https://news.ycombinator.com/item?id=50762172"
+      }
+    },
+    "n1_c_antirez": {
+      "type": "Text",
+      "props": {
+        "text": "antirez kritizuje, že média hledají „a random explanation that hardly fits“.",
+        "variant": "body"
+      }
+    },
+    "n1_l_antirez": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář antirez",
+        "href": "https://news.ycombinator.com/item?id=50762193"
+      }
+    },
+    "n1_c_kar": {
+      "type": "Text",
+      "props": {
+        "text": "kar1181 označuje výprodej za emotivní.",
+        "variant": "body"
+      }
+    },
+    "n1_l_kar": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář kar1181",
+        "href": "https://news.ycombinator.com/item?id=50762681"
+      }
+    },
+    "n1_c_cmiles": {
+      "type": "Text",
+      "props": {
+        "text": "Opačný pól zastupuje cmiles8: „2027 is going to get messy. Buckle up folks.“",
+        "variant": "body"
+      }
+    },
+    "n1_l_cmiles": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář cmiles8",
+        "href": "https://news.ycombinator.com/item?id=50761950"
+      }
+    },
+    "n1_note": {
+      "type": "Text",
+      "props": {
+        "text": "Citace komentářů pocházejí z hostovaného čtení stránky.",
+        "variant": "muted"
+      }
+    },
+    "n1_rozpor": {
+      "type": "Alert",
+      "props": {
+        "type": "error",
+        "title": "Podstatný rozpor",
+        "message": "Na X je to „exploded“, na HN „emotional“ a Polymarket dává 23 %. Za pozornost stojí, že pravidla kontraktu uvádějí jako zdroj rozhodnutí Silicon Data „Silicon Index“, tedy cenový index výpočetního hardwaru. Samotný text pravidel se ze stránky nepodařilo získat. „Prasknutí“ v kontraktu se tedy skoro jistě liší od prasknutí, o kterém mluví X."
+      }
+    },
+    "narr2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "n2_h",
+        "n2_meta",
+        "n2_p1",
+        "tw_cardinal",
+        "n2_l_cardinal",
+        "tw_ddayen",
+        "n2_l_ddayen",
+        "tw_gartner",
+        "n2_l_gartner",
+        "n2_p2",
+        "n2_p3",
+        "n2_l_fortune",
+        "n2_p4",
+        "n2_ss_showhn",
+        "n2_p5",
+        "n2_l_orion",
+        "n2_p6",
+        "n2_l_poly",
+        "n2_int"
+      ]
+    },
+    "n2_h": {
+      "type": "Heading",
+      "props": {
+        "text": "2. Problémem není AI, ale financování výstavby",
+        "level": "h3"
+      }
+    },
+    "n2_meta": {
+      "type": "Text",
+      "props": {
+        "text": "Platformy: X, HN, Polymarket, web. Období: 18. 11. - 4. 12.",
+        "variant": "caption"
+      }
+    },
+    "n2_p1": {
+      "type": "Text",
+      "props": {
+        "text": "Tento narativ má nejlepší doložení napříč platformami a nejméně emocí. CardinalClark na X tvrdí, že žádný velký odběratel datacenter nemá z AI služeb kladný cash flow. Prodejci kapacity podle něj závisí na zákaznících, kteří se financují dluhem a ředěním.",
+        "variant": "body"
+      }
+    },
+    "tw_cardinal": {
+      "type": "TweetCard",
+      "props": {
+        "author": "CardinalClark",
+        "text": "Žádný velký odběratel datacenter nemá z AI služeb kladný cash flow; prodejci kapacity závisí na zákaznících financujících se dluhem a ředěním"
+      }
+    },
+    "n2_l_cardinal": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek CardinalClark",
+        "href": "https://x.com/i/status/2128869447003680892"
+      }
+    },
+    "tw_ddayen": {
+      "type": "TweetCard",
+      "props": {
+        "author": "David Dayen",
+        "handle": "ddayen",
+        "text": "Přirovnává Magnetar k roli, kterou hrál v roce 2008, a uvádí u CoreWeave 66 mld. USD dluhu"
+      }
+    },
+    "n2_l_ddayen": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek ddayen",
+        "href": "https://x.com/i/status/2128860892238622724"
+      }
+    },
+    "tw_gartner": {
+      "type": "TweetCard",
+      "props": {
+        "author": "neuvedeno",
+        "text": "Cituje odhad Gartneru na 3,5 bil. USD odpisů nedokončených datacenter do roku 2030"
+      }
+    },
+    "n2_l_gartner": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek (Gartner)",
+        "href": "https://x.com/i/status/2128862417803501601"
+      }
+    },
+    "n2_p2": {
+      "type": "Text",
+      "props": {
+        "text": "Ani jedno číslo jsem v původním zdroji neověřil. Hledání odhadu Gartneru našlo jiné číslo Gartneru, 8,5 bil. USD potřebných tržeb.",
+        "variant": "body"
+      }
+    },
+    "n2_p3": {
+      "type": "Text",
+      "props": {
+        "text": "Podle indexového úryvku Fortune (18. 11.) Nvidia ručí za nájemní závazky až do 105 mld. USD u kampusu v Ohiu postaveného pro OpenAI. Morgan Stanley čeká v roce 2026 asi 570 mld. USD dluhových emisí spojených s AI (index).",
+        "variant": "body"
+      }
+    },
+    "n2_l_fortune": {
+      "type": "Link",
+      "props": {
+        "label": "Fortune (index)",
+        "href": "https://fortune.com/2026/11/18/ai-bubble-financing-nvidia-coreweave-circular-deals-credit-mark-minevich/"
+      }
+    },
+    "n2_p4": {
+      "type": "Text",
+      "props": {
+        "text": "Na HN se Show HN snaží tyto vazby zmapovat z výkazů SEC.",
+        "variant": "body"
+      }
+    },
+    "n2_ss_showhn": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Who owes whom in the AI buildout",
+        "href": "https://news.ycombinator.com/item?id=50746400",
+        "source": "Hacker News (Show HN)"
+      }
+    },
+    "n2_p5": {
+      "type": "Text",
+      "props": {
+        "text": "orionblastar shrnuje problém takto: „negative ROIC because they don't have a working business plan yet“.",
+        "variant": "body"
+      }
+    },
+    "n2_l_orion": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář orionblastar",
+        "href": "https://news.ycombinator.com/item?id=50621440"
+      }
+    },
+    "n2_p6": {
+      "type": "Text",
+      "props": {
+        "text": "Polymarket oceňuje právě tento kanál. Snížení ratingu NVDA do poloviny roku 2027 stojí 44 %, CRWV 34 % a META 20 %. Default je přitom levný, 8-9 %.",
+        "variant": "body"
+      }
+    },
+    "n2_l_poly": {
+      "type": "Link",
+      "props": {
+        "label": "Polymarket: ratingy do 30. 6. 2027",
+        "href": "https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-by-june-30-2027"
+      }
+    },
+    "n2_int": {
+      "type": "Text",
+      "props": {
+        "text": "Interpretace: Platformy se neshodnou na tom, jestli je bublina, ale shodnou se na tom, kde je slabé místo: neocloudy a účelové struktury, ne hyperscalery.",
+        "variant": "body"
+      }
+    },
+    "narr3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "n3_h",
+        "n3_meta",
+        "n3_p1",
+        "n3_ss_rt",
+        "n3_p2",
+        "tw_jcstar",
+        "n3_l_jcstar",
+        "tw_observe",
+        "n3_l_observe",
+        "tw_westidp",
+        "n3_l_westidp",
+        "n3_p3",
+        "n3_quote",
+        "n3_l_quote",
+        "n3_ss_hn",
+        "n3_rozpor"
+      ]
+    },
+    "n3_h": {
+      "type": "Heading",
+      "props": {
+        "text": "3. Skandál Jensena Huanga: příčina výprodeje, nebo jen šum kolem jedné firmy?",
+        "level": "h3"
+      }
+    },
+    "n3_meta": {
+      "type": "Text",
+      "props": {
+        "text": "Platformy: Reddit (index), X, HN. Období: 13. 11. - 4. 12.",
+        "variant": "caption"
+      }
+    },
+    "n3_p1": {
+      "type": "Text",
+      "props": {
+        "text": "r/OutOfTheLoop (13. 11.) shrnuje obvinění: aféra, údajné obcházení exportních kontrol ve prospěch Číny přes milenku a obava, že to bude „the spark that causes all AI companies to have their stock price fall“. Jde o tvrzení z diskuse, ne o ověřená fakta.",
+        "variant": "body"
+      }
+    },
+    "n3_ss_rt": {
+      "type": "StoryLink",
+      "props": {
+        "title": "r/OutOfTheLoop: obvinění kolem Jensena Huanga",
+        "href": "https://www.reddit.com/r/OutOfTheLoop/comments/1xv4duj/",
+        "source": "Reddit (index)"
+      }
+    },
+    "n3_p2": {
+      "type": "Text",
+      "props": {
+        "text": "Na X jsou Huangovo odvolání, opětovné dosazení a slyšení součástí příběhu bubliny.",
+        "variant": "body"
+      }
+    },
+    "tw_jcstar": {
+      "type": "TweetCard",
+      "props": {
+        "author": "JCStarbuck3",
+        "text": "Během slyšení viděl „big money, coming out of the AI bubble“"
+      }
+    },
+    "n3_l_jcstar": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek JCStarbuck3",
+        "href": "https://x.com/i/status/2128849757682475135"
+      }
+    },
+    "tw_observe": {
+      "type": "TweetCard",
+      "props": {
+        "author": "ObserveNupdate",
+        "text": "Huangův návrat označuje za „the mother of all pump bull traps“"
+      }
+    },
+    "n3_l_observe": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek ObserveNupdate",
+        "href": "https://x.com/i/status/2128882668523622502"
+      }
+    },
+    "tw_westidp": {
+      "type": "TweetCard",
+      "props": {
+        "author": "WestIdp",
+        "text": "Předpovídá, že nová demokratická většina otevře téma koncentračního rizika Nvidie"
+      }
+    },
+    "n3_l_westidp": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek WestIdp",
+        "href": "https://x.com/i/status/2128881831818723412"
+      }
+    },
+    "n3_p3": {
+      "type": "Text",
+      "props": {
+        "text": "Protinázor na HN: jrflo situaci nevidí jako vyčerpání bubliny, ale jako nejistotu kolem „central bank of AI“:",
+        "variant": "body"
+      }
+    },
+    "n3_quote": {
+      "type": "Text",
+      "props": {
+        "text": "„ANT is still up 40% from IPO price, AMZN is near ATH, so it's not a clear picture.“",
+        "variant": "body"
+      }
+    },
+    "n3_l_quote": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář jrflo",
+        "href": "https://news.ycombinator.com/item?id=50762373"
+      }
+    },
+    "n3_ss_hn": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Vlákno ke Guardianu o výprodeji",
+        "href": "https://news.ycombinator.com/item?id=50760716",
+        "source": "Hacker News",
+        "score": "98 bodů"
+      }
+    },
+    "n3_rozpor": {
+      "type": "Alert",
+      "props": {
+        "type": "info",
+        "title": "Rozpor",
+        "message": "Na X je skandál důkazem systémové bubliny, na HN idiosynkratickým rizikem jedné firmy. Polymarket kurzem 54 % na snížení ratingu NVDA do roku 2028 dává za pravdu spíš tomu, že problém je specifický pro Nvidii."
+      }
+    },
+    "narr4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "n4_h",
+        "n4_meta",
+        "n4_p1",
+        "n4_ss_inv",
+        "n4_p2",
+        "n4_ss_stocks",
+        "n4_p3",
+        "n4_ss_val",
+        "n4_p4",
+        "tw_funy1x",
+        "n4_l_funy1x",
+        "tw_brian",
+        "n4_l_brian",
+        "tw_pulp",
+        "n4_l_pulp",
+        "tw_antibear",
+        "n4_l_antibear",
+        "n4_p5",
+        "n4_ss_rnz",
+        "n4_p6",
+        "n4_l_seize",
+        "n4_p7",
+        "n4_ss_fwmba"
+      ]
+    },
+    "n4_h": {
+      "type": "Heading",
+      "props": {
+        "text": "4. Už prasklo, jen se vyfukuje, nebo se pořád nafukuje?",
+        "level": "h3"
+      }
+    },
+    "n4_meta": {
+      "type": "Text",
+      "props": {
+        "text": "Platformy: Reddit (index), X, HN, web. Období: 5. 11. - 4. 12.",
+        "variant": "caption"
+      }
+    },
+    "n4_p1": {
+      "type": "Text",
+      "props": {
+        "text": "Přetrvává spor o definici. r/investing (156 hlasů) tvrdí „The AI-Bubble, has already burst“ a uvádí IREN −78,45 % a NVDA −38,84 % (index).",
+        "variant": "body"
+      }
+    },
+    "n4_ss_inv": {
+      "type": "StoryLink",
+      "props": {
+        "title": "The AI-Bubble, has already burst",
+        "href": "https://www.reddit.com/r/investing/comments/1y0dqyp/",
+        "source": "r/investing (index)",
+        "score": "156 hlasů"
+      }
+    },
+    "n4_p2": {
+      "type": "Text",
+      "props": {
+        "text": "Týž den vyšel v r/stocks protipříspěvek „No, the AI Bubble isn't Popping“ (index).",
+        "variant": "body"
+      }
+    },
+    "n4_ss_stocks": {
+      "type": "StoryLink",
+      "props": {
+        "title": "No, the AI Bubble isn't Popping",
+        "href": "https://www.reddit.com/r/stocks/comments/1y00a2y/",
+        "source": "r/stocks (index)"
+      }
+    },
+    "n4_p3": {
+      "type": "Text",
+      "props": {
+        "text": "r/ValueInvesting (419 hlasů, 548 komentářů) uvádí pokles Oracle z více než 300 na 125 USD (index).",
+        "variant": "body"
+      }
+    },
+    "n4_ss_val": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Pokles Oracle z více než 300 na 125 USD",
+        "href": "https://www.reddit.com/r/ValueInvesting/comments/1xxmzsm/",
+        "source": "r/ValueInvesting (index)",
+        "score": "419 hlasů, 548 komentářů"
+      }
+    },
+    "n4_p4": {
+      "type": "Text",
+      "props": {
+        "text": "Na X koexistují tři neslučitelná data.",
+        "variant": "body"
+      }
+    },
+    "tw_funy1x": {
+      "type": "TweetCard",
+      "props": {
+        "author": "funy1x",
+        "text": "Bublina praskla 14. 10."
+      }
+    },
+    "n4_l_funy1x": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek funy1x",
+        "href": "https://x.com/i/status/2128865017823219822"
+      }
+    },
+    "tw_brian": {
+      "type": "TweetCard",
+      "props": {
+        "author": "Brian_Pontys",
+        "text": "Bublina praskla v „říjnu 2026“"
+      }
+    },
+    "n4_l_brian": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek Brian_Pontys",
+        "href": "https://x.com/i/status/2128877510536433854"
+      }
+    },
+    "tw_pulp": {
+      "type": "TweetCard",
+      "props": {
+        "author": "PulpBrief",
+        "text": "„it has not burst, but it is inflating“"
+      }
+    },
+    "n4_l_pulp": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek PulpBrief",
+        "href": "https://x.com/i/status/2128851822160863352"
+      }
+    },
+    "tw_antibear": {
+      "type": "TweetCard",
+      "props": {
+        "author": "antibearthesis",
+        "text": "Shrnuje to ironií: „popped for the 38th time this year“"
+      }
+    },
+    "n4_l_antibear": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek antibearthesis",
+        "href": "https://x.com/i/status/2128880657883373977"
+      }
+    },
+    "n4_p5": {
+      "type": "Text",
+      "props": {
+        "text": "Na HN má titulek „hasn't burst, but it has significantly deflated“ (RNZ) 11 bodů.",
+        "variant": "body"
+      }
+    },
+    "n4_ss_rnz": {
+      "type": "StoryLink",
+      "props": {
+        "title": "hasn't burst, but it has significantly deflated",
+        "href": "https://news.ycombinator.com/item?id=50620992",
+        "source": "RNZ, Hacker News",
+        "score": "11 bodů"
+      }
+    },
+    "n4_p6": {
+      "type": "Text",
+      "props": {
+        "text": "seizethecheese namítá, že graf NASDAQ byl oříznut u maxima a že index je za 12 měsíců výš asi o 5 %.",
+        "variant": "body"
+      }
+    },
+    "n4_l_seize": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář seizethecheese",
+        "href": "https://news.ycombinator.com/item?id=50621120"
+      }
+    },
+    "n4_p7": {
+      "type": "Text",
+      "props": {
+        "text": "Na webu FourWeekMBA uvádí pokles Nvidie o 18,9 % mezi 11. a 20. 11. a kapitálové výdaje velké čtyřky za Q3 202,0 mld. USD (index).",
+        "variant": "body"
+      }
+    },
+    "n4_ss_fwmba": {
+      "type": "StoryLink",
+      "props": {
+        "title": "AI bubble (FourWeekMBA)",
+        "href": "https://fourweekmba.com/ai-bubble/",
+        "source": "FourWeekMBA (index)"
+      }
+    },
+    "narr5": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "n5_h",
+        "n5_meta",
+        "n5_p1",
+        "n5_quote",
+        "n5_l_quote",
+        "n5_ss_quote",
+        "n5_p2",
+        "n5_l_tasty",
+        "n5_p3",
+        "n5_l_boshal",
+        "n5_ss_protest",
+        "tw_rafael",
+        "n5_l_rafael",
+        "n5_p4",
+        "n5_p5",
+        "n5_rozpor"
+      ]
+    },
+    "n5_h": {
+      "type": "Heading",
+      "props": {
+        "text": "5. Úpis Anthropicu jako signál vrcholu",
+        "level": "h3"
+      }
+    },
+    "n5_meta": {
+      "type": "Text",
+      "props": {
+        "text": "Platformy: HN, X. Období: 19. 11. - 4. 12.",
+        "variant": "caption"
+      }
+    },
+    "n5_p1": {
+      "type": "Text",
+      "props": {
+        "text": "V den debutu na Nasdaqu napsal cmiles8:",
+        "variant": "body"
+      }
+    },
+    "n5_quote": {
+      "type": "Text",
+      "props": {
+        "text": "„I think today will be the 'jump the shark' moment for the AI bubble.“",
+        "variant": "body"
+      }
+    },
+    "n5_l_quote": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář cmiles8",
+        "href": "https://news.ycombinator.com/item?id=50566741"
+      }
+    },
+    "n5_ss_quote": {
+      "type": "StoryLink",
+      "props": {
+        "title": "HN: vlákno k úpisu Anthropicu",
+        "href": "https://news.ycombinator.com/item?id=50562754",
+        "source": "Hacker News"
+      }
+    },
+    "n5_p2": {
+      "type": "Text",
+      "props": {
+        "text": "tasty_freeze porovnává P/E SPCX (601) a NVDA („a bit under 16“).",
+        "variant": "body"
+      }
+    },
+    "n5_l_tasty": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář tasty_freeze",
+        "href": "https://news.ycombinator.com/item?id=50567119"
+      }
+    },
+    "n5_p3": {
+      "type": "Text",
+      "props": {
+        "text": "boshalfoshal ve vlákně o protestech „No Bailout for the AI Bubble“ oponuje, že užitné sliby AI jsou „basically … met“.",
+        "variant": "body"
+      }
+    },
+    "n5_l_boshal": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář boshalfoshal",
+        "href": "https://news.ycombinator.com/item?id=50566856"
+      }
+    },
+    "n5_ss_protest": {
+      "type": "StoryLink",
+      "props": {
+        "title": "No Bailout for the AI Bubble",
+        "href": "https://news.ycombinator.com/item?id=50564282",
+        "source": "Hacker News"
+      }
+    },
+    "tw_rafael": {
+      "type": "TweetCard",
+      "props": {
+        "author": "rafaelnobel",
+        "text": "„There is no AI bubble“, argumentuje vlastní produktivitou"
+      }
+    },
+    "n5_l_rafael": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek rafaelnobel",
+        "href": "https://x.com/i/status/2128866419743846408"
+      }
+    },
+    "n5_p4": {
+      "type": "Text",
+      "props": {
+        "text": "Na X je $ANT zároveň ukazatelem strachu (−3,7 % podle Poly_Perps, −5,6 % podle joinautopilot) i důvodem optimismu. HN připomíná, že akcie je stále asi o 40 % nad cenou úpisu (komentář jrflo výše).",
+        "variant": "body"
+      }
+    },
+    "n5_p5": {
+      "type": "Text",
+      "props": {
+        "text": "Rozpor: Čtení „vrchol“ nepotvrzuje ani cena akcie, ani trh. Zatím je to teze, ne doložený výsledek.",
+        "variant": "body"
+      }
+    },
+    "n5_rozpor": {
+      "type": "Alert",
+      "props": {
+        "type": "warning",
+        "title": "Teze, ne výsledek",
+        "message": "Čtení „vrchol“ nepotvrzuje ani cena akcie, ani trh."
+      }
+    },
+    "narr6": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "n6_h",
+        "n6_meta",
+        "n6_p1",
+        "tw_natbrunell",
+        "n6_l_natb",
+        "tw_kingkong",
+        "n6_l_king",
+        "tw_goblue",
+        "n6_l_goblue",
+        "tw_vmf",
+        "n6_l_vmf",
+        "n6_p2",
+        "n6_l_toomuch",
+        "n6_p3",
+        "n6_ss_hired",
+        "n6_l_bots",
+        "n6_p4",
+        "n6_ss_rt_politics"
+      ]
+    },
+    "n6_h": {
+      "type": "Heading",
+      "props": {
+        "text": "6. Makro a politika: midterms, Fed a zaměstnanost",
+        "level": "h3"
+      }
+    },
+    "n6_meta": {
+      "type": "Text",
+      "props": {
+        "text": "Platformy: X, HN, Reddit (index). Období: 6. 11. - 4. 12.",
+        "variant": "caption"
+      }
+    },
+    "n6_p1": {
+      "type": "Text",
+      "props": {
+        "text": "Část diskuse přesouvá příčinu z AI na makro.",
+        "variant": "body"
+      }
+    },
+    "tw_natbrunell": {
+      "type": "TweetCard",
+      "props": {
+        "author": "natbrunell",
+        "text": "Šíří tezi Cema Karsana, že trhy se po midterms otočily a „Washington wants a crash“, který bude kontrolovaný"
+      }
+    },
+    "n6_l_natb": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek natbrunell",
+        "href": "https://x.com/i/status/2128861511204389335"
+      }
+    },
+    "tw_kingkong": {
+      "type": "TweetCard",
+      "props": {
+        "author": "KingKong9888",
+        "text": "Váže vývoj na Warshe: „If he is dovish next week…“ (odezva 149, nejvyšší ve vzorku)"
+      }
+    },
+    "n6_l_king": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek KingKong9888",
+        "href": "https://x.com/i/status/2128852302916432278"
+      }
+    },
+    "tw_goblue": {
+      "type": "TweetCard",
+      "props": {
+        "author": "goblue1999",
+        "text": "Čeká, že Fed bude zvyšovat sazby, aby bublinu „prick“"
+      }
+    },
+    "n6_l_goblue": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek goblue1999",
+        "href": "https://x.com/i/status/2128872757001699384"
+      }
+    },
+    "tw_vmf": {
+      "type": "TweetCard",
+      "props": {
+        "author": "VMFResearch",
+        "text": "Tvrdí, že důležitější než debata o bublině je zpřísnění finančních podmínek"
+      }
+    },
+    "n6_l_vmf": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek VMFResearch",
+        "href": "https://x.com/i/status/2128871579996016721"
+      }
+    },
+    "n6_p2": {
+      "type": "Text",
+      "props": {
+        "text": "Na HN toomuchtodo píše, že bublina „is running out of steam, which will likely tip the US into recession“. Zároveň ale upozorňuje, že nezaměstnanost zůstává kolem 4 % a nové žádosti o podporu jsou na rekordních minimech.",
+        "variant": "body"
+      }
+    },
+    "n6_l_toomuch": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář toomuchtodo",
+        "href": "https://news.ycombinator.com/item?id=50762243"
+      }
+    },
+    "n6_p3": {
+      "type": "Text",
+      "props": {
+        "text": "„Tell HN“ hlásí rekordní počet příspěvků ve vlákně „Who Wants To Be Hired“ (10 bodů). Komentující ale namítají, že může jít o boty a nové účty.",
+        "variant": "body"
+      }
+    },
+    "n6_ss_hired": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Who Wants To Be Hired",
+        "href": "https://news.ycombinator.com/item?id=50756320",
+        "source": "Hacker News (Tell HN)",
+        "score": "10 bodů"
+      }
+    },
+    "n6_l_bots": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář k botům",
+        "href": "https://news.ycombinator.com/item?id=50762787"
+      }
+    },
+    "n6_p4": {
+      "type": "Text",
+      "props": {
+        "text": "Na Redditu (6. 11.) spojují výprodej s politickou změnou a hrozbou regulace ze strany demokratů.",
+        "variant": "body"
+      }
+    },
+    "n6_ss_rt_politics": {
+      "type": "StoryLink",
+      "props": {
+        "title": "r/OutOfTheLoop: politická změna a regulace",
+        "href": "https://www.reddit.com/r/OutOfTheLoop/comments/1xp5482/",
+        "source": "Reddit (index), 6. 11."
+      }
+    },
+    "sec_mapa": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_mapa",
+        "tbl_mapa"
+      ]
+    },
+    "h_mapa": {
+      "type": "Heading",
+      "props": {
+        "text": "Mapa sentimentu",
+        "level": "h2"
+      }
+    },
+    "tbl_mapa": {
+      "type": "Table",
+      "props": {
+        "columns": [
+          "Narativ",
+          "Reddit",
+          "X",
+          "Hacker News",
+          "Web"
+        ],
+        "rows": [
+          [
+            "Tržby OpenAI 4. 12.",
+            "Nedostatek podkladů",
+            "Bear (hlasitě, nízká odezva)",
+            "Mixed, převažuje skepse k příčinnosti",
+            "Neutral (zpravodajství)"
+          ],
+          [
+            "Financování výstavby",
+            "Nedostatek podkladů",
+            "Bear",
+            "Bear (neocloudy)",
+            "Bear/mixed (Fortune)"
+          ],
+          [
+            "Skandál Huanga",
+            "Bear (titulky, index)",
+            "Bear",
+            "Neutral (riziko jedné firmy)",
+            "Nedostatek podkladů"
+          ],
+          [
+            "Prasklo vs. vyfukuje",
+            "Mixed",
+            "Mixed (bear převažuje, ironie)",
+            "Mixed",
+            "Mixed (Forrester, CFA spíš bull)"
+          ],
+          [
+            "Anthropic IPO jako vrchol",
+            "Nedostatek podkladů",
+            "Mixed",
+            "Mixed",
+            "Nedostatek podkladů"
+          ],
+          [
+            "Makro a Fed",
+            "Bear (index)",
+            "Bear/mixed",
+            "Mixed",
+            "Nedostatek podkladů"
+          ]
+        ]
+      }
+    },
+    "sec_data": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_data",
+        "h_data_poly",
+        "st_burst_dec",
+        "st_burst_jun",
+        "st_vol_dec",
+        "st_vol_jun",
+        "st_vol_total",
+        "t_poly_src",
+        "l_poly_burst",
+        "h_data_rat",
+        "prog_nvda28",
+        "prog_crwv28",
+        "prog_meta28",
+        "prog_nvda27",
+        "prog_crwv27",
+        "prog_meta27",
+        "t_rat_src",
+        "l_rat",
+        "h_data_def",
+        "prog_def_oai",
+        "prog_def_ant",
+        "prog_def_orcl",
+        "l_def",
+        "h_data_oth",
+        "st_openai",
+        "t_openai_note",
+        "l_mc_data",
+        "st_crwv",
+        "l_inv_data",
+        "st_forr",
+        "t_forr_note",
+        "l_forr_data",
+        "ss_hn_vlakno",
+        "ss_reddit_97"
+      ]
+    },
+    "h_data": {
+      "type": "Heading",
+      "props": {
+        "text": "Datové body",
+        "level": "h2"
+      }
+    },
+    "h_data_poly": {
+      "type": "Heading",
+      "props": {
+        "text": "Polymarket, „AI bubble burst by…?“ (přečteno 4. 12. 2026)",
+        "level": "h4"
+      }
+    },
+    "st_burst_dec": {
+      "type": "Stat",
+      "props": {
+        "label": "Prasknutí do 31. 12. 2026",
+        "value": "24,6 ¢ (zobrazeno 23 %)"
+      }
+    },
+    "st_burst_jun": {
+      "type": "Stat",
+      "props": {
+        "label": "Prasknutí do 30. 6. 2027",
+        "value": "45 ¢ (44 %)"
+      }
+    },
+    "st_vol_dec": {
+      "type": "Stat",
+      "props": {
+        "label": "Objem, kontrakt do 31. 12. 2026",
+        "value": "3 888 024 USD"
+      }
+    },
+    "st_vol_jun": {
+      "type": "Stat",
+      "props": {
+        "label": "Objem, kontrakt do 30. 6. 2027",
+        "value": "359 821 USD"
+      }
+    },
+    "st_vol_total": {
+      "type": "Stat",
+      "props": {
+        "label": "Celkový objem",
+        "value": "4 835 841 USD"
+      }
+    },
+    "t_poly_src": {
+      "type": "Text",
+      "props": {
+        "text": "Jako zdroj rozhodnutí je uveden Silicon Data Silicon Index.",
+        "variant": "caption"
+      }
+    },
+    "l_poly_burst": {
+      "type": "Link",
+      "props": {
+        "label": "Polymarket",
+        "href": "https://polymarket.com/event/ai-bubble-burst-by"
+      }
+    },
+    "h_data_rat": {
+      "type": "Heading",
+      "props": {
+        "text": "Polymarket, ratingy (4. 12.) - pravděpodobnost snížení ratingu",
+        "level": "h4"
+      }
+    },
+    "prog_nvda28": {
+      "type": "Progress",
+      "props": {
+        "value": 54,
+        "label": "NVDA: do roku 2028"
+      }
+    },
+    "prog_crwv28": {
+      "type": "Progress",
+      "props": {
+        "value": 48,
+        "label": "CRWV: do roku 2028"
+      }
+    },
+    "prog_meta28": {
+      "type": "Progress",
+      "props": {
+        "value": 30,
+        "label": "META: do roku 2028"
+      }
+    },
+    "prog_nvda27": {
+      "type": "Progress",
+      "props": {
+        "value": 44,
+        "label": "NVDA: do 30. 6. 2027"
+      }
+    },
+    "prog_crwv27": {
+      "type": "Progress",
+      "props": {
+        "value": 34,
+        "label": "CRWV: do 30. 6. 2027"
+      }
+    },
+    "prog_meta27": {
+      "type": "Progress",
+      "props": {
+        "value": 20,
+        "label": "META: do 30. 6. 2027"
+      }
+    },
+    "t_rat_src": {
+      "type": "Text",
+      "props": {
+        "text": "Zdroj ratingů: Polymarket (4. 12.).",
+        "variant": "caption"
+      }
+    },
+    "l_rat": {
+      "type": "Link",
+      "props": {
+        "label": "Polymarket: ratingy do 30. 6. 2027",
+        "href": "https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-by-june-30-2027"
+      }
+    },
+    "h_data_def": {
+      "type": "Heading",
+      "props": {
+        "text": "Polymarket, defaulty do roku 2028 (4. 12.)",
+        "level": "h4"
+      }
+    },
+    "prog_def_oai": {
+      "type": "Progress",
+      "props": {
+        "value": 8,
+        "label": "OpenAI: default"
+      }
+    },
+    "prog_def_ant": {
+      "type": "Progress",
+      "props": {
+        "value": 8,
+        "label": "Anthropic: default"
+      }
+    },
+    "prog_def_orcl": {
+      "type": "Progress",
+      "props": {
+        "value": 9,
+        "label": "Oracle: default"
+      }
+    },
+    "l_def": {
+      "type": "Link",
+      "props": {
+        "label": "Polymarket: defaulty",
+        "href": "https://polymarket.com/event/which-ai-companies-default-before-2028"
+      }
+    },
+    "h_data_oth": {
+      "type": "Heading",
+      "props": {
+        "text": "Ostatní datové body",
+        "level": "h4"
+      }
+    },
+    "st_openai": {
+      "type": "Stat",
+      "props": {
+        "label": "OpenAI: anualizované tržby za listopad",
+        "value": "asi 50 mld. USD",
+        "delta": "asi 20 % pod interním cílem na Q4",
+        "trend": "down"
+      }
+    },
+    "t_openai_note": {
+      "type": "Text",
+      "props": {
+        "text": "Jde o interní odhad podle WSJ v podání třetích stran, ne o vykázané číslo.",
+        "variant": "caption"
+      }
+    },
+    "l_mc_data": {
+      "type": "Link",
+      "props": {
+        "label": "MoneyCheck",
+        "href": "https://moneycheck.com/openai-revenue-run-rate-stays-at-50-billion-missing-its-target-by-nearly-20/"
+      }
+    },
+    "st_crwv": {
+      "type": "Stat",
+      "props": {
+        "label": "CoreWeave: pokles 4. 12. (index); smlouvy s OpenAI až za asi 22,4 mld. USD",
+        "value": "−7,5 až −8 %",
+        "trend": "down"
+      }
+    },
+    "l_inv_data": {
+      "type": "Link",
+      "props": {
+        "label": "Invezz",
+        "href": "https://invezz.com/news/2026/12/04/why-are-coreweave-nebius-and-iren-stocks-falling-today"
+      }
+    },
+    "st_forr": {
+      "type": "Stat",
+      "props": {
+        "label": "Forrester nowcast (po aktualizaci 2. 11.)",
+        "value": "79,1",
+        "delta": "ze 97,7 ve Q2 2025",
+        "trend": "down"
+      }
+    },
+    "t_forr_note": {
+      "type": "Text",
+      "props": {
+        "text": "Model nezahrnuje OpenAI ani Anthropic.",
+        "variant": "caption"
+      }
+    },
+    "l_forr_data": {
+      "type": "Link",
+      "props": {
+        "label": "Forrester",
+        "href": "https://www.forrester.com/blogs/the-ai-bubble-isnt-bursting-yet-heres-what-to-watch-using-our-model/"
+      }
+    },
+    "ss_hn_vlakno": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Vlákno o výprodeji 4. 12. (Guardian)",
+        "href": "https://news.ycombinator.com/item?id=50760716",
+        "source": "Hacker News",
+        "score": "98 bodů, 67 komentářů"
+      }
+    },
+    "ss_reddit_97": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Výzkum 97 % (r/Economics): 3,6K hlasů a 545 komentářů",
+        "href": "https://www.reddit.com/r/Economics/comments/1y5lirr/",
+        "source": "Reddit (index)"
+      }
+    },
+    "sec_signaly": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_sig",
+        "t_sig_hw",
+        "tw_preshing",
+        "l_preshing",
+        "t_sig_hw2",
+        "l_hn_local",
+        "t_sig_burry",
+        "tw_joinauto_burry",
+        "tw_kag",
+        "l_kag",
+        "tw_eisman",
+        "l_eisman",
+        "t_sig_burry2",
+        "t_sig_gh",
+        "ss_gh_oracle",
+        "ss_gh_stress",
+        "ss_gh_burst",
+        "t_sig_crypto",
+        "tw_mastered",
+        "l_mastered",
+        "tw_crypt0mer",
+        "l_crypt0mer"
+      ]
+    },
+    "h_sig": {
+      "type": "Heading",
+      "props": {
+        "text": "Samostatné signály",
+        "level": "h2"
+      }
+    },
+    "t_sig_hw": {
+      "type": "Text",
+      "props": {
+        "text": "Ceny hardwaru jako indikátor bubliny (X). preshing uvádí, že NVIDIA DGX Spark zdražila za 10 měsíců z méně než 6 000 na více než 11 000 CAD a že DRAM zdražila za 18 měsíců asi 7×. Jde o tvrzení jednoho autora.",
+        "variant": "body"
+      }
+    },
+    "tw_preshing": {
+      "type": "TweetCard",
+      "props": {
+        "author": "preshing",
+        "text": "DGX Spark zdražila za 10 měsíců z méně než 6 000 na více než 11 000 CAD; DRAM za 18 měsíců asi 7×"
+      }
+    },
+    "l_preshing": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek preshing",
+        "href": "https://x.com/i/status/2128881372764705072"
+      }
+    },
+    "t_sig_hw2": {
+      "type": "Text",
+      "props": {
+        "text": "Opačný scénář nabízí HN: po prasknutí převezmou roli lokální modely na levném hardwaru se 128 GB paměti.",
+        "variant": "body"
+      }
+    },
+    "l_hn_local": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář o lokálních modelech",
+        "href": "https://news.ycombinator.com/item?id=50762420"
+      }
+    },
+    "t_sig_burry": {
+      "type": "Text",
+      "props": {
+        "text": "Spor o Burryho (X): joinautopilot píše „Michael Burry was right“.",
+        "variant": "body"
+      }
+    },
+    "tw_joinauto_burry": {
+      "type": "TweetCard",
+      "props": {
+        "author": "joinautopilot",
+        "text": "„Michael Burry was right“"
+      }
+    },
+    "tw_kag": {
+      "type": "TweetCard",
+      "props": {
+        "author": "KAG202010",
+        "text": "Burry je teď „mostly long“ s asi 25 % v hotovosti"
+      }
+    },
+    "l_kag": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek KAG202010",
+        "href": "https://x.com/i/status/2128854218928771249"
+      }
+    },
+    "tw_eisman": {
+      "type": "TweetCard",
+      "props": {
+        "author": "by_Sytam",
+        "text": "Podle něj Steve Eisman přiznává, že bublinu „cannot call“"
+      }
+    },
+    "l_eisman": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek by_Sytam",
+        "href": "https://x.com/i/status/2128853221909127510"
+      }
+    },
+    "t_sig_burry2": {
+      "type": "Text",
+      "props": {
+        "text": "Autority „Big Short“ jsou tedy na X citovány na obě strany.",
+        "variant": "body"
+      }
+    },
+    "t_sig_gh": {
+      "type": "Text",
+      "props": {
+        "text": "Množí se trackery bubliny (GitHub). Repozitáře ai-bubble-oracle (sleduje kontrakt Polymarketu), ai-bubble-stress-engine a bubbleburst.lol mají nulovou odezvu. Svědčí o zájmu o téma, ne o jeho stavu.",
+        "variant": "body"
+      }
+    },
+    "ss_gh_oracle": {
+      "type": "StoryLink",
+      "props": {
+        "title": "ai-bubble-oracle",
+        "href": "https://github.com/BigBandaid2/ai-bubble-oracle",
+        "source": "GitHub",
+        "score": "nulová odezva"
+      }
+    },
+    "ss_gh_stress": {
+      "type": "StoryLink",
+      "props": {
+        "title": "ai-bubble-stress-engine",
+        "href": "https://github.com/ELMAJ22/ai-bubble-stress-engine",
+        "source": "GitHub",
+        "score": "nulová odezva"
+      }
+    },
+    "ss_gh_burst": {
+      "type": "StoryLink",
+      "props": {
+        "title": "bubbleburst.lol",
+        "href": "https://github.com/proatwork/bubbleburst.lol",
+        "source": "GitHub",
+        "score": "nulová odezva"
+      }
+    },
+    "t_sig_crypto": {
+      "type": "Text",
+      "props": {
+        "text": "Kryptoměny jako pákový příjemce strachu (X).",
+        "variant": "body"
+      }
+    },
+    "tw_mastered": {
+      "type": "TweetCard",
+      "props": {
+        "author": "MasteredTrader",
+        "text": "Spojuje „Bitcoin getting demolished“ s rozpadem AI bubliny"
+      }
+    },
+    "l_mastered": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek MasteredTrader",
+        "href": "https://x.com/i/status/2128867569624904189"
+      }
+    },
+    "tw_crypt0mer": {
+      "type": "TweetCard",
+      "props": {
+        "author": "Crypt0mer",
+        "text": "To odbývá jako „new costume, same fear“"
+      }
+    },
+    "l_crypt0mer": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek Crypt0mer",
+        "href": "https://x.com/i/status/2128872246253133889"
+      }
+    },
+    "sec_hlasy": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_hlasy",
+        "t_hl_dayen",
+        "l_hl_dayen",
+        "t_hl_antirez",
+        "l_hl_antirez",
+        "t_hl_too",
+        "l_hl_too",
+        "t_hl_cmiles",
+        "l_hl_cmiles1",
+        "l_hl_cmiles2",
+        "t_hl_card",
+        "l_hl_card"
+      ]
+    },
+    "h_hlasy": {
+      "type": "Heading",
+      "props": {
+        "text": "Výrazné hlasy",
+        "level": "h2"
+      }
+    },
+    "t_hl_dayen": {
+      "type": "Text",
+      "props": {
+        "text": "David Dayen (x.com/ddayen): financování CoreWeave a paralela s Magnetarem.",
+        "variant": "body"
+      }
+    },
+    "l_hl_dayen": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek ddayen",
+        "href": "https://x.com/i/status/2128860892238622724"
+      }
+    },
+    "t_hl_antirez": {
+      "type": "Text",
+      "props": {
+        "text": "antirez (HN): kritika mediálního vysvětlování výprodeje.",
+        "variant": "body"
+      }
+    },
+    "l_hl_antirez": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář antirez",
+        "href": "https://news.ycombinator.com/item?id=50762193"
+      }
+    },
+    "t_hl_too": {
+      "type": "Text",
+      "props": {
+        "text": "toomuchtodo (HN): recesní teze opřená o data z trhu práce.",
+        "variant": "body"
+      }
+    },
+    "l_hl_too": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář toomuchtodo",
+        "href": "https://news.ycombinator.com/item?id=50762243"
+      }
+    },
+    "t_hl_cmiles": {
+      "type": "Text",
+      "props": {
+        "text": "cmiles8 (HN): od teze o vrcholu při úpisu Anthropicu (19. 11.) po „2027 is going to get messy“ (4. 12.).",
+        "variant": "body"
+      }
+    },
+    "l_hl_cmiles1": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář cmiles8 (19. 11.)",
+        "href": "https://news.ycombinator.com/item?id=50566741"
+      }
+    },
+    "l_hl_cmiles2": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář cmiles8 (4. 12.)",
+        "href": "https://news.ycombinator.com/item?id=50761950"
+      }
+    },
+    "t_hl_card": {
+      "type": "Text",
+      "props": {
+        "text": "CardinalClark (X): argument o cash flow odběratelů datacenter.",
+        "variant": "body"
+      }
+    },
+    "l_hl_card": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek CardinalClark",
+        "href": "https://x.com/i/status/2128869447003680892"
+      }
+    },
+    "sec_trhy": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_trhy",
+        "t_trhy_main",
+        "l_trhy_pp"
+      ]
+    },
+    "h_trhy": {
+      "type": "Heading",
+      "props": {
+        "text": "Predikční trhy",
+        "level": "h2"
+      }
+    },
+    "t_trhy_main": {
+      "type": "Text",
+      "props": {
+        "text": "Všechny ceny jsou z 4. 12. 2026. Prasknutí AI bubliny do 31. 12. 2026 stojí 23-24,6 % při objemu 3,89 mil. USD, což je likvidní trh. Do 30. 6. 2027 stojí 44-45 % při objemu 0,36 mil. USD (nižší likvidita). Skok ze 17,8 na 23,6 % za 24 hodin uvádí jen příspěvek na X, druhé datované pozorování z vlastního čtení nemám. Kontrakty na ratingy a defaulty (výše) založené 25. 11. a 2. 12. jsou nové a jejich likvidita není v podkladech uvedena. Kalshi jsem nekontroloval, protože téma nespadá pod volby, soudy ani regulaci.",
+        "variant": "body"
+      }
+    },
+    "l_trhy_pp": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek predictionpro (skok 17,8 → 23,6 %)",
+        "href": "https://x.com/i/status/2128867428646133988"
+      }
+    },
+    "sec_otazky": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_otazky",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ]
+    },
+    "h_otazky": {
+      "type": "Heading",
+      "props": {
+        "text": "Otevřené otázky",
+        "level": "h2"
+      }
+    },
+    "q1": {
+      "type": "Text",
+      "props": {
+        "text": "1. Co přesně spustí výplatu kontraktu „AI bubble burst“? Rozhodne oficiální text pravidel a hodnota Silicon Data Silicon Index k 31. 12.",
+        "variant": "body"
+      }
+    },
+    "q2": {
+      "type": "Text",
+      "props": {
+        "text": "2. Potvrdí OpenAI číslo 50 mld. USD, nebo ho vyvrátí? Rozhodne oficiální komunikace nebo údaje investorů. V říjnu OpenAI podobnou zprávu označila za „clickbait“.",
+        "variant": "body"
+      }
+    },
+    "q3": {
+      "type": "Text",
+      "props": {
+        "text": "3. Byl výprodej 4. 12. způsoben OpenAI, nebo zprávou o zaměstnanosti? Rozhodne srovnání časování pohybů v minutových datech a reakce na data o zaměstnanosti.",
+        "variant": "body"
+      }
+    },
+    "q4": {
+      "type": "Text",
+      "props": {
+        "text": "4. Přenese se úvěrový stres z CoreWeave na hyperscalery? Rozhodnou ratingové akce a rozpětí dluhopisů CRWV, ORCL a META.",
+        "variant": "body"
+      }
+    },
+    "q5": {
+      "type": "Text",
+      "props": {
+        "text": "5. Je pokles Nvidie systémový, nebo jde o governance? Rozhodne, zda se po vyřešení Huangovy kauzy zúží rozdíl mezi NVDA a zbytkem AI koše.",
+        "variant": "body"
+      }
+    },
+    "sec_fakta": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_fakta",
+        "t_fakta_fakta",
+        "t_fakta_interp",
+        "t_fakta_spec"
+      ]
+    },
+    "h_fakta": {
+      "type": "Heading",
+      "props": {
+        "text": "Fakta, interpretace a spekulace",
+        "level": "h2"
+      }
+    },
+    "t_fakta_fakta": {
+      "type": "Text",
+      "props": {
+        "text": "Fakta (doloženo): Ceny Polymarketu k 4. 12. (přečteno), existence a odezva vláken HN (přečteno) a titulky a počty hlasů na Redditu (pouze index). Zpráva WSJ o asi 50 mld. USD je doložena jen sekundárním zpravodajstvím.",
+        "variant": "body"
+      }
+    },
+    "t_fakta_interp": {
+      "type": "Text",
+      "props": {
+        "text": "Interpretace: Platformy se shodují na tom, že slabým místem je dluh neocloudů a účelových struktur. Rozcházejí se v tom, zda jde o prasknutí, nebo o vyfukování. X přeceňuje okamžik („exploded“), trh ho oceňuje umírněně.",
+        "variant": "body"
+      }
+    },
+    "t_fakta_spec": {
+      "type": "Text",
+      "props": {
+        "text": "Spekulace (neověřeno): 3,5 bil. USD odpisů podle Gartneru, 66 mld. USD dluhu CoreWeave, tvrzení o záměrně řízeném krachu (Karsan) a obvinění vůči Huangovi.",
+        "variant": "body"
+      }
+    },
+    "sec_prakt": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_prakt",
+        "t_prakt_inv",
+        "t_prakt_dev",
+        "t_prakt_kry"
+      ]
+    },
+    "h_prakt": {
+      "type": "Heading",
+      "props": {
+        "text": "Praktická relevance",
+        "level": "h2"
+      }
+    },
+    "t_prakt_inv": {
+      "type": "Text",
+      "props": {
+        "text": "Investor: Trh oceňuje snížení ratingu (NVDA 54 %, CRWV 48 %) mnohem výš než default (8-9 %). Riziko se tedy podle trhu projeví spíš dražším financováním a nižšími násobky než bankroty. Před rozhodnutím ověřte pohyby akcií z primárních dat, protože čísla z X jsou konzistentně přehnaná. Nejde o investiční doporučení.",
+        "variant": "body"
+      }
+    },
+    "t_prakt_dev": {
+      "type": "Text",
+      "props": {
+        "text": "Vývojář: Ceny hardwaru (DRAM, DGX Spark) a dostupnost kapacity přes neocloudy jsou přímý kanál, kterým se finanční stres projeví na nákladech na výpočetní výkon. Obě strany (zdražování vs. levné lokální modely) zatím doložují jen anekdoty.",
+        "variant": "body"
+      }
+    },
+    "t_prakt_kry": {
+      "type": "Text",
+      "props": {
+        "text": "Kryptoměnový výzkum: Na X se pokles BTC 4. 12. spojuje s AI výprodejem a s Fedem a Warshem. Korelace BTC s AI a Nasdaq košem je v tomto vzorku jen tvrzená, ne změřená.",
+        "variant": "body"
+      }
+    },
+    "sec_mensina": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_mensina",
+        "t_mens_jiny",
+        "tw_schwartz",
+        "l_schwartz",
+        "t_mens_praskn",
+        "t_mens_jerf",
+        "l_jerf",
+        "ss_jerf_hn"
+      ]
+    },
+    "h_mensina": {
+      "type": "Heading",
+      "props": {
+        "text": "Menšinový pohled",
+        "level": "h2"
+      }
+    },
+    "t_mens_jiny": {
+      "type": "Text",
+      "props": {
+        "text": "Bublina je jinde. SchwartzFinance tvrdí, že větší bublina je v defenzivních „value“ akciích, a jako příklad uvádí Costco s forward P/E 48,07.",
+        "variant": "body"
+      }
+    },
+    "tw_schwartz": {
+      "type": "TweetCard",
+      "props": {
+        "author": "SchwartzFinance",
+        "text": "Větší bublina je v defenzivních „value“ akciích, např. Costco s forward P/E 48,07"
+      }
+    },
+    "l_schwartz": {
+      "type": "Link",
+      "props": {
+        "label": "X: příspěvek SchwartzFinance",
+        "href": "https://x.com/i/status/2128876920846856520"
+      }
+    },
+    "t_mens_praskn": {
+      "type": "Text",
+      "props": {
+        "text": "Prasknutí AI nezastaví. jerf na HN je si jistý, že vlády po prasknutí budou do laboratoří „spray as much money as is necessary“. Finanční krach by tak neznamenal technologický útlum.",
+        "variant": "body"
+      }
+    },
+    "t_mens_jerf": {
+      "type": "Text",
+      "props": {
+        "text": "Zdroj: komentář jerf na HN.",
+        "variant": "caption"
+      }
+    },
+    "l_jerf": {
+      "type": "Link",
+      "props": {
+        "label": "HN: komentář jerf",
+        "href": "https://news.ycombinator.com/item?id=50565264"
+      }
+    },
+    "ss_jerf_hn": {
+      "type": "StoryLink",
+      "props": {
+        "title": "HN: vlákno (jerf)",
+        "href": "https://news.ycombinator.com/item?id=50564366",
+        "source": "Hacker News"
+      }
+    },
+    "sec_zdroje": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_zdroje",
+        "t_zdroje_evid",
+        "st_items",
+        "hdr_avail",
+        "badge_av_reddit",
+        "badge_av_yt",
+        "badge_av_st",
+        "badge_av_ok",
+        "t_zdroje_avail",
+        "t_zdroje_webs",
+        "l_w_cfa",
+        "l_w_forr",
+        "l_w_fwmba",
+        "l_w_fortune",
+        "l_w_invezz",
+        "l_w_mc",
+        "t_zdroje_x",
+        "t_zdroje_reddit",
+        "t_zdroje_hn",
+        "ss_hn_1",
+        "ss_hn_2",
+        "ss_hn_3",
+        "ss_hn_4",
+        "t_zdroje_poly",
+        "l_zdroje_poly",
+        "t_zdroje_gh",
+        "t_zdroje_nedost",
+        "t_zdroje_bezp"
+      ]
+    },
+    "h_zdroje": {
+      "type": "Heading",
+      "props": {
+        "text": "Zdroje a spotřeba API",
+        "level": "h2"
+      }
+    },
+    "t_zdroje_evid": {
+      "type": "Text",
+      "props": {
+        "text": "Evidence kolektoru: Počet položek je 148 a počet platforem 5. GitHub 18, Hacker News 10, Hacker News (komentáře) 8, Polymarket 4, Reddit (webový index) 10, X 98.",
+        "variant": "body"
+      }
+    },
+    "st_items": {
+      "type": "Stat",
+      "props": {
+        "label": "Položky kolektoru",
+        "value": "148",
+        "delta": "5 platforem",
+        "trend": "neutral"
+      }
+    },
+    "hdr_avail": {
+      "type": "Text",
+      "props": {
+        "text": "Dostupnost kolektoru:",
+        "variant": "lead"
+      }
+    },
+    "badge_av_reddit": {
+      "type": "Badge",
+      "props": {
+        "text": "Reddit (HTTP 403)",
+        "variant": "destructive"
+      }
+    },
+    "badge_av_yt": {
+      "type": "Badge",
+      "props": {
+        "text": "YouTube (chybí klíč)",
+        "variant": "outline"
+      }
+    },
+    "badge_av_st": {
+      "type": "Badge",
+      "props": {
+        "text": "StockTwits (vyžaduje ticker $SYMBOL)",
+        "variant": "secondary"
+      }
+    },
+    "badge_av_ok": {
+      "type": "Badge",
+      "props": {
+        "text": "Hacker News · GitHub · Polymarket · arXiv · Yahoo Finance · Reddit (webový index) · X (z cache) - dostupné",
+        "variant": "default"
+      }
+    },
+    "t_zdroje_avail": {
+      "type": "Text",
+      "props": {
+        "text": "Dostupnost kolektoru. Reddit (HTTP 403) · Hacker News (Dostupný) · GitHub (Dostupný) · Polymarket (Dostupný) · arXiv (Dostupný) · Yahoo Finance (Dostupný) · StockTwits (Pro přímé vyhledávání zadejte ticker $SYMBOL) · YouTube (Chybí volitelný klíč YouTube) · Hacker News (komentáře) (Dostupný) · Reddit (webový index) (Dostupný) · X (Dostupný z cache).",
+        "variant": "muted"
+      }
+    },
+    "t_zdroje_webs": {
+      "type": "Text",
+      "props": {
+        "text": "Doplněné výsledky WebSearch (6):",
+        "variant": "body"
+      }
+    },
+    "l_w_cfa": {
+      "type": "Link",
+      "props": {
+        "label": "CFA Institute",
+        "href": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/i-tried-to-prove-ai-was-a-bubble"
+      }
+    },
+    "l_w_forr": {
+      "type": "Link",
+      "props": {
+        "label": "Forrester",
+        "href": "https://www.forrester.com/blogs/the-ai-bubble-isnt-bursting-yet-heres-what-to-watch-using-our-model/"
+      }
+    },
+    "l_w_fwmba": {
+      "type": "Link",
+      "props": {
+        "label": "FourWeekMBA",
+        "href": "https://fourweekmba.com/ai-bubble/"
+      }
+    },
+    "l_w_fortune": {
+      "type": "Link",
+      "props": {
+        "label": "Fortune",
+        "href": "https://fortune.com/2026/11/18/ai-bubble-financing-nvidia-coreweave-circular-deals-credit-mark-minevich/"
+      }
+    },
+    "l_w_invezz": {
+      "type": "Link",
+      "props": {
+        "label": "Invezz",
+        "href": "https://invezz.com/news/2026/12/04/why-are-coreweave-nebius-and-iren-stocks-falling-today"
+      }
+    },
+    "l_w_mc": {
+      "type": "Link",
+      "props": {
+        "label": "MoneyCheck",
+        "href": "https://moneycheck.com/openai-revenue-run-rate-stays-at-50-billion-missing-its-target-by-nearly-20/"
+      }
+    },
+    "t_zdroje_x": {
+      "type": "Text",
+      "props": {
+        "text": "X: provider twitterapi, z cache, 0 požadavků, 0 stran, 0 nově stažených příspěvků, odhadované náklady 0 USD (měsíční limit 3 000 000 µUSD). Vybráno 98 ze 100 příspěvků, všechny s datem 4. 12. Většina má nízkou odezvu. Metriky beru z kolektoru.",
+        "variant": "body"
+      }
+    },
+    "t_zdroje_reddit": {
+      "type": "Text",
+      "props": {
+        "text": "Reddit: přímé API HTTP 403, webový index 10 položek (pouze titulky a úryvky). Hostované čtení reddit.com selhalo („unable to fetch“) a dotaz site:reddit.com nevrátil žádné výsledky z Redditu. Pokrytí Redditu je tenké.",
+        "variant": "body"
+      }
+    },
+    "t_zdroje_hn": {
+      "type": "Text",
+      "props": {
+        "text": "Hacker News: z kolektoru 10 vláken a 8 komentářů. Přečetl jsem vlákna (bez komentářů u 50701078) a 50756320:",
+        "variant": "body"
+      }
+    },
+    "ss_hn_1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "HN: vlákno 50760716",
+        "href": "https://news.ycombinator.com/item?id=50760716",
+        "source": "Hacker News"
+      }
+    },
+    "ss_hn_2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "HN: vlákno 50620992",
+        "href": "https://news.ycombinator.com/item?id=50620992",
+        "source": "Hacker News"
+      }
+    },
+    "ss_hn_3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "HN: vlákno 50701078 (bez komentářů)",
+        "href": "https://news.ycombinator.com/item?id=50701078",
+        "source": "Hacker News"
+      }
+    },
+    "ss_hn_4": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Who Wants To Be Hired",
+        "href": "https://news.ycombinator.com/item?id=50756320",
+        "source": "Hacker News"
+      }
+    },
+    "t_zdroje_poly": {
+      "type": "Text",
+      "props": {
+        "text": "Polymarket: z kolektoru 4 události, stránku ai-bubble-burst-by jsem přečetl.",
+        "variant": "body"
+      }
+    },
+    "l_zdroje_poly": {
+      "type": "Link",
+      "props": {
+        "label": "Polymarket: ai-bubble-burst-by",
+        "href": "https://polymarket.com/event/ai-bubble-burst-by"
+      }
+    },
+    "t_zdroje_gh": {
+      "type": "Text",
+      "props": {
+        "text": "GitHub: 18 repozitářů, používám je jen jako samostatný signál.",
+        "variant": "body"
+      }
+    },
+    "t_zdroje_nedost": {
+      "type": "Text",
+      "props": {
+        "text": "Nedostupné nebo prázdné: arXiv (0), Yahoo Finance (0), YouTube (chybí klíč) a StockTwits (vyžaduje ticker). Články CFA Institute a Fortune nebylo v tomto běhu povoleno načíst, takže je používám jen jako indexové úryvky.",
+        "variant": "body"
+      }
+    },
+    "t_zdroje_bezp": {
+      "type": "Text",
+      "props": {
+        "text": "Bezpečnost: V načteném obsahu jsem nenašel žádné pokyny cílené na agenta.",
+        "variant": "caption"
+      }
+    },
+    "sec_summary": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_summary",
+        "t_sum1",
+        "t_sum2",
+        "t_sum3"
+      ]
+    },
+    "h_summary": {
+      "type": "Heading",
+      "props": {
+        "text": "Summary",
+        "level": "h2"
+      }
+    },
+    "t_sum1": {
+      "type": "Text",
+      "props": {
+        "text": "Report jsem sestavil z ověřené evidence kolektoru (X z cache, HN, Polymarket, GitHub, index Redditu), ze 7 dotazů WebSearch a z 5 přečtených stránek (4 vlákna HN a Polymarket). Žádné soubory jsem nezapisoval, report i snímek ukládá důvěryhodný publikační krok.",
+        "variant": "body"
+      }
+    },
+    "t_sum2": {
+      "type": "Text",
+      "props": {
+        "text": "Srovnání s předchozím snímkem je jen orientační, protože jde o stejné okno ze stejného dne.",
+        "variant": "body"
+      }
+    },
+    "t_sum3": {
+      "type": "Text",
+      "props": {
+        "text": "K dořešení: přímý přístup k Redditu (HTTP 403) a povolení načítat stránky cfainstitute.org a fortune.com.",
+        "variant": "body"
+      }
+    },
+    "sec_xspotreba": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "h_xspot",
+        "t_xs_prov",
+        "st_xs_pokusy",
+        "st_xs_uspesne",
+        "st_xs_stazene",
+        "st_xs_rezerv",
+        "st_xs_odhad"
+      ]
+    },
+    "h_xspot": {
+      "type": "Heading",
+      "props": {
+        "text": "Evidence spotřeby X",
+        "level": "h2"
+      }
+    },
+    "t_xs_prov": {
+      "type": "Text",
+      "props": {
+        "text": "Poskytovatel: twitterapi",
+        "variant": "body"
+      }
+    },
+    "st_xs_pokusy": {
+      "type": "Stat",
+      "props": {
+        "label": "Pokusy",
+        "value": "0"
+      }
+    },
+    "st_xs_uspesne": {
+      "type": "Stat",
+      "props": {
+        "label": "Úspěšné stránky",
+        "value": "0"
+      }
+    },
+    "st_xs_stazene": {
+      "type": "Stat",
+      "props": {
+        "label": "Stažené položky",
+        "value": "0"
+      }
+    },
+    "st_xs_rezerv": {
+      "type": "Stat",
+      "props": {
+        "label": "Rezervováno v tomto běhu",
+        "value": "0.000000 USD"
+      }
+    },
+    "st_xs_odhad": {
+      "type": "Stat",
+      "props": {
+        "label": "Orientační cena úspěšných odpovědí",
+        "value": "0.000000 USD"
+      }
+    }
+  }
+}

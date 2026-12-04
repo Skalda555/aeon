@@ -7,92 +7,81 @@ coverage: ["GitHub", "Hacker News", "Polymarket", "Reddit", "X"]
 
 ## Narativy
 
-### 1. Zpráva o tržbách OpenAI se 4. 12. stala pro X důkazem prasknutí, trh ji ale ocenil umírněněji
+### 1. Tržby OpenAI jako spouštěč: X hlásí prasknutí, HN zpochybňuje příčinnost
+**Platformy:** X, HN, web, Polymarket. **Období:** 4. 12.
 
-**Platformy:** X, web, Polymarket, HN. **Období:** 4. 12.
+Událost je ve zpravodajství konzistentní. Podle WSJ byly anualizované tržby OpenAI v listopadu asi 50 mld. USD, beze změny od září a asi 20 % pod interním výhledem na Q4 ([MoneyCheck](https://moneycheck.com/openai-revenue-run-rate-stays-at-50-billion-missing-its-target-by-nearly-20/), *index*). Vysvětlení slabým přijetím GPT‑6.2 se objevuje jen u části zdrojů, takže ho beru jako nepotvrzené ([X: příspěvek](https://x.com/i/status/2128854023201599969)).
 
-Na X převažují krátké, emotivní příspěvky. Poly_Perps hlásí pokles `$ANT` o 3,7 % „amid growing fears that the AI bubble is bursting“ a má nejvyšší odezvu ve vzorku (36). joinautopilot rámuje den jako potvrzení Michaela Burryho:
+Na X převládá rámec definitivního konce. Poly_Perps (odezva 61, nejvyšší ve vzorku po KingKong9888) hlásí pokles `$ANT` o 3,7 % „amid growing fears that the AI bubble is bursting“ ([X: příspěvek](https://x.com/i/status/2128866307236122755)). IrronaX nabízí střízlivější čtení:
 
-> „Michael Burry was right about the AI bubble“ — původní znění [X: příspěvek](https://x.com/i/status/2128868147163984195)
+> „The technology is real. The hype around the money is not.“ [X: příspěvek](https://x.com/i/status/2128874470391619621)
 
-cryptoamanclub uvádí ztrátu 570 mld. USD na tržní kapitalizaci amerických akcií, z toho 282 mld. USD u Nvidie. Tato čísla nejsou v podkladech ověřena. [X: příspěvek](https://x.com/i/status/2128870036706300050)
+Na HN má vlákno ke Guardianu 98 bodů a 67 komentářů. Šest hlavních komentářů, které jsem přečetl, se dělí zhruba 4 : 2 proti přímé příčinnosti. jrflo zpochybňuje spojení mezi tržbami OpenAI a celým trhem a ukazuje na zprávu o zaměstnanosti ([HN: komentář](https://news.ycombinator.com/item?id=50762172)). antirez kritizuje, že média hledají „a random explanation that hardly fits“ ([HN: komentář](https://news.ycombinator.com/item?id=50762193)). kar1181 označuje výprodej za emotivní ([HN: komentář](https://news.ycombinator.com/item?id=50762681)). Opačný pól zastupuje cmiles8: „2027 is going to get messy. Buckle up folks.“ ([HN: komentář](https://news.ycombinator.com/item?id=50761950)). Pro všechny [HN: titulek](https://news.ycombinator.com/item?id=50760716). *(Citace komentářů pocházejí z hostovaného čtení stránky.)*
 
-Indexované zprávy potvrzují samotnou událost: WSJ, asi 50 mld. USD anualizovaných tržeb a asi 20% výpadek proti cíli na Q4. Velikost pohybů jednotlivých akcií se ale mezi zdroji liší podle okamžiku měření. Podle souhrnu výsledků vyhledávání WSJ výpadek spojuje se slabým přijetím modelu GPT‑6.2 a uvádí, že nejde o vykázané tržby, ale o interní anualizovaný odhad. [The Next Web](https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall), [TipRanks](https://www.tipranks.com/news/u-s-tech-stocks-fall-amid-nvidia-turmoil-and-report-on-openais-q4-revenue-weakness) *(indexové úryvky)*
+**Podstatný rozpor:** Na X je to „exploded“, na HN „emotional“ a Polymarket dává 23 %. Za pozornost stojí, že pravidla kontraktu uvádějí jako zdroj rozhodnutí Silicon Data „Silicon Index“, tedy cenový index výpočetního hardwaru. Samotný text pravidel se ze stránky nepodařilo získat. „Prasknutí“ v kontraktu se tedy skoro jistě liší od prasknutí, o kterém mluví X.
 
-**Podstatný rozpor:** X mluví o prasknutí, kdežto Polymarket při objemu 3,88 mil. USD dává splnění podmínek trhu do 31. 12. 2026, tedy během 27 dní, asi 23 %. Podle komentujícího na stránce trhu (pravidla nejsou oficiálně zachycena) může jít o podmínku typu pokles hlavního dodavatele AI hardwaru o 50 % od maxima. „Prasknutí“ na X a „prasknutí“ v kontraktu tedy nemusí znamenat totéž. [Polymarket](https://polymarket.com/event/ai-bubble-burst-by)
+### 2. Problémem není AI, ale financování výstavby
+**Platformy:** X, HN, Polymarket, web. **Období:** 18. 11. – 4. 12.
 
-**Protinázor na X:** rafaelnobel píše „There is no AI bubble“ s argumentem osobní produktivity. Jde o anekdotu s nulovou odezvou. [X: příspěvek](https://x.com/i/status/2128866419743846408)
+Tento narativ má nejlepší doložení napříč platformami a nejméně emocí. CardinalClark na X tvrdí, že žádný velký odběratel datacenter nemá z AI služeb kladný cash flow. Prodejci kapacity podle něj závisí na zákaznících, kteří se financují dluhem a ředěním ([X: příspěvek](https://x.com/i/status/2128869447003680892)). David Dayen (ddayen) přirovnává Magnetar k roli, kterou hrál v roce 2008, a uvádí u CoreWeave 66 mld. USD dluhu ([X: příspěvek](https://x.com/i/status/2128860892238622724)). Cituje také odhad Gartneru na 3,5 bil. USD odpisů nedokončených datacenter do roku 2030 ([X: příspěvek](https://x.com/i/status/2128862417803501601)). Ani jedno číslo jsem v původním zdroji neověřil. Hledání odhadu Gartneru našlo jiné číslo Gartneru, 8,5 bil. USD potřebných tržeb.
 
-### 2. Neselhává AI, ale úvěrové okno pro výstavbu
+Podle indexového úryvku Fortune (18. 11.) Nvidia ručí za nájemní závazky až do 105 mld. USD u kampusu v Ohiu postaveného pro OpenAI. Morgan Stanley čeká v roce 2026 asi 570 mld. USD dluhových emisí spojených s AI ([Fortune](https://fortune.com/2026/11/18/ai-bubble-financing-nvidia-coreweave-circular-deals-credit-mark-minevich/), *index*). Na HN se Show HN „Who owes whom in the AI buildout“ snaží tyto vazby zmapovat z výkazů SEC ([HN: titulek](https://news.ycombinator.com/item?id=50746400)). orionblastar shrnuje problém takto: „negative ROIC because they don't have a working business plan yet“ ([HN: komentář](https://news.ycombinator.com/item?id=50621440)).
 
-**Platformy:** HN, X, Polymarket, web. **Období:** 19. 11. – 4. 12.
+Polymarket oceňuje právě tento kanál. Snížení ratingu NVDA do poloviny roku 2027 stojí 44 %, CRWV 34 % a META 20 %. Default je přitom levný, 8–9 %. **Interpretace:** Platformy se neshodnou na tom, jestli je bublina, ale shodnou se na tom, kde je slabé místo: neocloudy a účelové struktury, ne hyperscalery.
 
-Vlákno HN k článku Futurism má 319 bodů a 281 komentářů. Nejvýše postavený komentář (CoolestBeans) situaci nevidí jako problém jedné firmy:
+### 3. Skandál Jensena Huanga: příčina výprodeje, nebo jen šum kolem jedné firmy?
+**Platformy:** Reddit (index), X, HN. **Období:** 13. 11. – 4. 12.
 
-> „this is the natural progression of the credit window closing for the AI build out in general“ — původní znění, [HN: vlákno](https://news.ycombinator.com/item?id=50756365) *(přečteno; permalink komentáře nebyl zachycen)*
+r/OutOfTheLoop (13. 11.) shrnuje obvinění: aféra, údajné obcházení exportních kontrol ve prospěch Číny přes milenku a obava, že to bude „the spark that causes all AI companies to have their stock price fall“ ([Reddit: titulek](https://www.reddit.com/r/OutOfTheLoop/comments/1xv4duj/), *index*). Jde o tvrzení z diskuse, ne o ověřená fakta. Na X jsou Huangovo odvolání, opětovné dosazení a slyšení součástí příběhu bubliny. JCStarbuck3 viděl během slyšení „big money, coming out of the AI bubble“ ([X: příspěvek](https://x.com/i/status/2128849757682475135)). ObserveNupdate označuje Huangův návrat za „the mother of all pump bull traps“ ([X: příspěvek](https://x.com/i/status/2128882668523622502)). WestIdp předpovídá, že nová demokratická většina otevře téma koncentračního rizika Nvidie ([X: příspěvek](https://x.com/i/status/2128881831818723412)).
 
-Gareth321 to ve stejném vlákně čte opačně jako zdravý signál („creditors are responding in real time to risk“). vineyardmike odděluje rozpad účelového financování od hyperscalerů, kteří jsou podle něj „in really healthy revenue and profit positions“. tptacek připomíná, že Amazon měl deset let spekulativní rating, takže ratingy samy o sobě nejsou silným signálem.
+**Protinázor na HN:** jrflo situaci nevidí jako vyčerpání bubliny, ale jako nejistotu kolem „central bank of AI“:
 
-Na X CardinalClark tvrdí, že žádný z velkých odběratelů datacenter nemá z AI služeb kladný cash flow a že dodavatelé kapacity závisí na dluhu a ředění. [X: příspěvek](https://x.com/i/status/2128869447003680892) Uživatel joe_schlindwein spojuje AI bublinu s „private credit crisis“. [X: příspěvek](https://x.com/i/status/2128870509018583164)
+> „ANT is still up 40% from IPO price, AMZN is near ATH, so it's not a clear picture.“ [HN: komentář](https://news.ycombinator.com/item?id=50762373) · [HN: titulek](https://news.ycombinator.com/item?id=50760716)
 
-Polymarket oceňuje právě tento kanál. Snížení ratingu NVDA před rokem 2028 má cenu 54 % a CRWV 48 %, zatímco defaulty AI firem jen 8–9 %. Show HN „Who owes whom in the AI buildout“ (3. 12., 2 body) se snaží závislosti zmapovat z výkazů SEC. Stránka ale žádná zjištění neobsahuje. [HN: titulek](https://news.ycombinator.com/item?id=50746400)
+**Rozpor:** Na X je skandál důkazem systémové bubliny, na HN idiosynkratickým rizikem jedné firmy. Polymarket kurzem 54 % na snížení ratingu NVDA do roku 2028 dává za pravdu spíš tomu, že problém je specifický pro Nvidii.
 
-**Interpretace:** Všechny platformy se shodují, že slabým místem je dluh na úrovni neocloudů a účelových struktur. Liší se jen v tom, zda se to přenese na hyperscalery.
+### 4. Už prasklo, jen se vyfukuje, nebo se pořád nafukuje?
+**Platformy:** Reddit (index), X, HN, web. **Období:** 5. 11. – 4. 12.
 
-### 3. Výzkum „97 %“: virální na Redditu, odmítnutý na HN
+Přetrvává spor o definici. r/investing (156 hlasů) tvrdí „The AI-Bubble, has already burst“ a uvádí IREN −78,45 % a NVDA −38,84 % ([Reddit: titulek](https://www.reddit.com/r/investing/comments/1y0dqyp/), *index*). Týž den vyšel v r/stocks protipříspěvek „No, the AI Bubble isn't Popping“ ([Reddit: titulek](https://www.reddit.com/r/stocks/comments/1y00a2y/), *index*). r/ValueInvesting (419 hlasů, 548 komentářů) uvádí pokles Oracle z více než 300 na 125 USD ([Reddit: titulek](https://www.reddit.com/r/ValueInvesting/comments/1xxmzsm/), *index*).
 
-**Platformy:** Reddit (index), HN, web. **Období:** 25.–27. 11.
+Na X koexistují tři neslučitelná data. funy1x říká, že bublina praskla 14. 10. ([X: příspěvek](https://x.com/i/status/2128865017823219822)), Brian_Pontys „v říjnu 2026“ ([X: příspěvek](https://x.com/i/status/2128877510536433854)) a PulpBrief tvrdí, že „it has not burst, but it is inflating“ ([X: příspěvek](https://x.com/i/status/2128851822160863352)). antibearthesis to celé shrnuje ironií: „popped for the 38th time this year“ ([X: příspěvek](https://x.com/i/status/2128880657883373977)).
 
-Indexové úryvky Redditu uvádějí 16K hlasů a 1,8K komentářů v r/technology a 3,6K hlasů a 545 komentářů v r/Economics. Titulek zní „97% likely in an AI financial bubble“. [Reddit: titulek r/technology](https://www.reddit.com/r/technology/comments/1y62phl/), [Reddit: titulek r/Economics](https://www.reddit.com/r/Economics/comments/1y5lirr/)
+Na HN má titulek „hasn't burst, but it has significantly deflated“ (RNZ) 11 bodů ([HN: titulek](https://news.ycombinator.com/item?id=50620992)). seizethecheese namítá, že graf NASDAQ byl oříznut u maxima a že index je za 12 měsíců výš asi o 5 % ([HN: komentář](https://news.ycombinator.com/item?id=50621120)). Na webu FourWeekMBA uvádí pokles Nvidie o 18,9 % mezi 11. a 20. 11. a kapitálové výdaje velké čtyřky za Q3 202,0 mld. USD ([FourWeekMBA](https://fourweekmba.com/ai-bubble/), *index*).
 
-Na HN mají dvě přebírky stejného původu (`origin`) 41 a 9 bodů. Počítám je jako jednu zprávu. Vlákno je označené (flagged) a kritika metodiky převažuje. ygouzerh upozorňuje: „only 1 is showing 97%, the others are more around 40%“. tourmalinetaco píše „One study … is not proof of anything“. negura studii hájí jako transparentní a recenzovanou. [HN: titulek 27. 11.](https://news.ycombinator.com/item?id=50662153), [HN: titulek 26. 11.](https://news.ycombinator.com/item?id=50656893)
-
-Indexované zpravodajství doplňuje dvě věci. Hodnota 97 % platí pro data do září 2026, v době před výprodejem. Podle Forklogu titulky o bublině historicky implikovaly asi 20% šanci na krach do šesti měsíců, což naznačuje, že tisk riziko spíš nadhodnocuje. [Computing](https://www.computing.co.uk/news/2026/ai/researchers-put-ai-bubble-probability-as-high-as-97), [Decrypt](https://decrypt.co/384066/before-the-sell-off-ai-stocks-showed-dot-com-level-bubble-signals-study?amp=1), [Forklog](https://forklog.com/en/?p=107525) *(indexové úryvky)*
-
-**Rozpor:** Reddit bear, HN skeptický k metodě. Je to nejčistší doložená divergence mezi platformami v celém okně.
-
-### 4. „Už prasklo“ versus „jen se vyfukuje“: definiční spor pokračuje
-
-**Platformy:** Reddit (index), HN, web. **Období:** 5.–26. 11.
-
-r/investing (156 hlasů) tvrdí „The AI-Bubble, has already burst“ a uvádí propady IREN −78,45 %, NBIS −62,5 % a NVDA −38,84 %. Data jsou z indexového úryvku. r/ValueInvesting (419 hlasů, 548 komentářů) uvádí pokles Oracle z více než 300 na 125 USD. Ve stejný den jako r/investing vyšel v r/stocks protipříspěvek „No, the AI Bubble isn't Popping“. [Reddit: titulek r/investing](https://www.reddit.com/r/investing/comments/1y0dqyp/), [Reddit: titulek r/ValueInvesting](https://www.reddit.com/r/ValueInvesting/comments/1xxmzsm/), [Reddit: titulek r/stocks](https://www.reddit.com/r/stocks/comments/1y00a2y/)
-
-Na HN má článek „Buckle Up the AI Bubble Is Popping“ (mathbabe, 23. 11.) 35 bodů a 58 komentářů. Komentáře jsou vůči článku kritické. tekacs: „This article doesn't HAVE any analysis in it.“ ctoa naopak upozorňuje, že ani prudké odrazy nevyvracejí bublinu. analognoise čeká „bloodbath“. [HN: titulek](https://news.ycombinator.com/item?id=50614037) Paralelní titulek „hasn't burst, but it has significantly deflated“ (11 bodů) se nepodařilo otevřít (HTTP 429). [HN: titulek](https://news.ycombinator.com/item?id=50620992)
-
-FourWeekMBA (aktualizace 21. 11.) uvádí, že čipový index klesl od červnového maxima o 42,5 % a Nvidia mezi 11. a 20. 11. o 18,9 %. Údaje třetí strany jsem neověřil. [FourWeekMBA, indexový úryvek](https://fourweekmba.com/ai-bubble/)
-
-### 5. Úpis Anthropicu jako možný signál vrcholu
-
+### 5. Úpis Anthropicu jako signál vrcholu
 **Platformy:** HN, X. **Období:** 19. 11. – 4. 12.
 
-Vlákno HN „Anthropic's Nasdaq debut“ má 1148 bodů a 2344 komentářů, ale přečtená část se věnuje hlavně pracovním místům, ne bublině. Nejostřejší komentář ve vzorku (cmiles8) zní:
+V den debutu na Nasdaqu napsal cmiles8:
 
-> „I think today will be the 'jump the shark' moment for the AI bubble.“ — původní znění [HN: komentář](https://news.ycombinator.com/item?id=50566741) · [HN: titulek](https://news.ycombinator.com/item?id=50562754)
+> „I think today will be the 'jump the shark' moment for the AI bubble.“ [HN: komentář](https://news.ycombinator.com/item?id=50566741) · [HN: titulek](https://news.ycombinator.com/item?id=50562754)
 
-tasty_freeze porovnává P/E: SPCX 601 proti NVDA „a bit under 16“. Upozorňuje, že při kolapsu by utrpěla i nejdražší ocenění. [HN: komentář](https://news.ycombinator.com/item?id=50567119) Ve vlákně k protestům „No Bailout for the AI Bubble“ boshalfoshal oponuje, že užitné sliby AI jsou „basically … met“. [HN: komentář](https://news.ycombinator.com/item?id=50566856) · [HN: titulek](https://news.ycombinator.com/item?id=50564282) Na X BorgoniaBorgy tvrdí, že Anthropic „beat it to the IPO punch“ před OpenAI. [X: příspěvek](https://x.com/i/status/2128869296076173587)
+tasty_freeze porovnává P/E SPCX (601) a NVDA („a bit under 16“) ([HN: komentář](https://news.ycombinator.com/item?id=50567119)). boshalfoshal ve vlákně o protestech „No Bailout for the AI Bubble“ oponuje, že užitné sliby AI jsou „basically … met“ ([HN: komentář](https://news.ycombinator.com/item?id=50566856) · [HN: titulek](https://news.ycombinator.com/item?id=50564282)).
 
-### 6. Sám pojem „AI bublina“ je už konsenzus
+Na X je `$ANT` zároveň ukazatelem strachu (−3,7 % podle Poly_Perps, −5,6 % podle joinautopilot) i důvodem optimismu. rafaelnobel píše „There is no AI bubble“ a argumentuje vlastní produktivitou ([X: příspěvek](https://x.com/i/status/2128866419743846408)). HN připomíná, že akcie je stále asi o 40 % nad cenou úpisu (komentář jrflo výše). **Rozpor:** Čtení „vrchol“ nepotvrzuje ani cena akcie, ani trh. Zatím je to teze, ne doložený výsledek.
 
-**Platformy:** HN, Reddit (index). **Období:** 5. 11. – 4. 12.
+### 6. Makro a politika: midterms, Fed a zaměstnanost
+**Platformy:** X, HN, Reddit (index). **Období:** 6. 11. – 4. 12.
 
-V hlavním vlákně o OpenAI threethirtytwo píše, že označit AI za bublinu je „the most generic widespread and obvious opinion there is“. [HN: komentář](https://news.ycombinator.com/item?id=50757425) mosfets to obrací a tvrdí, že když HN mluví o bublině, ještě to bublina není. [HN: komentář](https://news.ycombinator.com/item?id=50756997) Reddit r/ArtificialInteligence (5. 11.) zesměšňuje neustálé předpovědi prasknutí, které se nenaplňují. [Reddit: titulek](https://www.reddit.com/r/ArtificialInteligence/comments/1xobd4j/)
+Část diskuse přesouvá příčinu z AI na makro. natbrunell šíří tezi Cema Karsana, že trhy se po midterms otočily a „Washington wants a crash“, který bude kontrolovaný ([X: příspěvek](https://x.com/i/status/2128861511204389335)). KingKong9888 (odezva 149, nejvyšší ve vzorku) váže vývoj na Warshe: „If he is dovish next week…“ ([X: příspěvek](https://x.com/i/status/2128852302916432278)). goblue1999 naopak čeká, že Fed bude zvyšovat sazby, aby bublinu „prick“ ([X: příspěvek](https://x.com/i/status/2128872757001699384)). VMFResearch tvrdí, že důležitější než debata o bublině je zpřísnění finančních podmínek ([X: příspěvek](https://x.com/i/status/2128871579996016721)).
 
-**Interpretace:** Když je bublina konsenzem, samotné prohlášení „bublina“ nemá informační hodnotu. Signál nesou až konkrétní kanály: úvěry, tržby, ratingy.
+Na HN toomuchtodo píše, že bublina „is running out of steam, which will likely tip the US into recession“. Zároveň ale upozorňuje, že nezaměstnanost zůstává kolem 4 % a nové žádosti o podporu jsou na rekordních minimech ([HN: komentář](https://news.ycombinator.com/item?id=50762243)). „Tell HN“ hlásí rekordní počet příspěvků ve vlákně „Who Wants To Be Hired“ (10 bodů). Komentující ale namítají, že může jít o boty a nové účty ([HN: titulek](https://news.ycombinator.com/item?id=50756320), [HN: komentář](https://news.ycombinator.com/item?id=50762787)). Na Redditu (6. 11.) spojují výprodej s politickou změnou a hrozbou regulace ze strany demokratů ([Reddit: titulek](https://www.reddit.com/r/OutOfTheLoop/comments/1xp5482/), *index*).
 
 ## Mapa sentimentu
 
 | Narativ | Reddit | X | Hacker News | Web |
 |---|---|---|---|---|
-| Tržby OpenAI 4. 12. | Nedostatek podkladů | Bear (převažuje, nízká odezva) | Bear s protinázory | Neutral: zpravodajství |
-| Úvěrové okno | Nedostatek podkladů | Bear | Mixed (bear k neocloudům, bull k hyperscalerům) | Mixed (Forrester vs. Funk) |
-| Výzkum „97 %“ | Bear (titulky) | Nedostupné | Skeptický k metodě | Neutral s metodickou výhradou |
-| Prasklo vs. vyfukuje | Mixed | Bear | Mixed | Mixed |
+| Tržby OpenAI 4. 12. | Nedostatek podkladů | Bear (hlasitě, nízká odezva) | Mixed, převažuje skepse k příčinnosti | Neutral (zpravodajství) |
+| Financování výstavby | Nedostatek podkladů | Bear | Bear (neocloudy) | Bear/mixed (Fortune) |
+| Skandál Huanga | Bear (titulky, index) | Bear | Neutral (riziko jedné firmy) | Nedostatek podkladů |
+| Prasklo vs. vyfukuje | Mixed | Mixed (bear převažuje, ironie) | Mixed | Mixed (Forrester, CFA spíš bull) |
 | Anthropic IPO jako vrchol | Nedostatek podkladů | Mixed | Mixed | Nedostatek podkladů |
+| Makro a Fed | Bear (index) | Bear/mixed | Mixed | Nedostatek podkladů |
 
 ## Otevřené otázky
 
-1. **Potvrdí OpenAI nebo jeho investoři číslo 50 mld. USD?** Rozhodne oficiální komunikace nebo dokumentace k úpisu plánovanému na rok 2027.
-2. **Přenese se úvěrový stres z neocloudů na hyperscalery?** Rozhodnou rozpětí dluhopisů a ratingové akce u Oracle a CoreWeave.
-3. **Splní se podmínka kontraktu Polymarketu do 31. 12.?** Je potřeba přečíst oficiální pravidla a sledovat cenu akcie referenčního dodavatele vůči jeho maximu.
-4. **Obstojí studie „Crying Wolf“ mimo vzorek?** Rozhodne plný text na SSRN a srovnání se signálem po září.
-5. **Byl úpis Anthropicu vrcholem?** Rozhodne vývoj `$ANT` proti ceně úpisu a dostupnost kapitálu pro další soukromé laboratoře.
+1. **Co přesně spustí výplatu kontraktu „AI bubble burst“?** Rozhodne oficiální text pravidel a hodnota Silicon Data Silicon Index k 31. 12.
+2. **Potvrdí OpenAI číslo 50 mld. USD, nebo ho vyvrátí?** Rozhodne oficiální komunikace nebo údaje investorů. V říjnu OpenAI podobnou zprávu označila za „clickbait“.
+3. **Byl výprodej 4. 12. způsoben OpenAI, nebo zprávou o zaměstnanosti?** Rozhodne srovnání časování pohybů v minutových datech a reakce na data o zaměstnanosti.
+4. **Přenese se úvěrový stres z CoreWeave na hyperscalery?** Rozhodnou ratingové akce a rozpětí dluhopisů CRWV, ORCL a META.
+5. **Je pokles Nvidie systémový, nebo jde o governance?** Rozhodne, zda se po vyřešení Huangovy kauzy zúží rozdíl mezi NVDA a zbytkem AI koše.
