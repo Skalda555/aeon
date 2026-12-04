@@ -36,6 +36,7 @@ import {
   TITLE,
 } from './glass/connect/ui'
 import { cn } from '@/lib/cn'
+import { LAST30_DEFAULT_DAYS, LAST30_PERIODS } from '@/lib/last30-settings'
 
 interface SkillDetailProps {
   skill: Skill
@@ -618,7 +619,7 @@ export function SkillDetail({
   )
 }
 
-type Last30Config = { provider: string; maxPosts: number; monthlyBudgetCents: number }
+type Last30Config = { provider: string; maxPosts: number; monthlyBudgetCents: number; days?: number }
 const LAST30_SETTINGS_URL = '/api/skills/last30/settings'
 
 function Last30Settings() {
@@ -652,6 +653,7 @@ function Last30Settings() {
           provider: data.get('provider'),
           maxPosts: Number(data.get('maxPosts')),
           monthlyBudgetCents: Math.round(Number(data.get('monthlyBudget')) * 100),
+          days: Number(data.get('days')),
         }),
       })
       const result = await response.json()
@@ -668,6 +670,13 @@ function Last30Settings() {
     <div className="mt-5">
       {settings && (
         <form onSubmit={save} className="flex flex-wrap items-end gap-3">
+          <Select label="Research period" name="days" defaultValue={String(settings.days ?? LAST30_DEFAULT_DAYS)}>
+            {LAST30_PERIODS.map(days => (
+              <option key={days} value={days}>
+                {days} days
+              </option>
+            ))}
+          </Select>
           <Select label="X provider" name="provider" defaultValue={settings.provider}>
             <option value="twitterapi">TwitterAPI.io</option>
             <option value="xquik">Xquik</option>
@@ -696,7 +705,7 @@ function Last30Settings() {
             className="w-52"
           />
           <PrimaryButton type="submit" disabled={saving} className="h-12 px-5">
-            {saving ? 'Saving…' : 'Save limits'}
+            {saving ? 'Saving…' : 'Save settings'}
           </PrimaryButton>
         </form>
       )}
