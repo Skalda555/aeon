@@ -1,10 +1,10 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T17:00:45Z",
-  "quality_score": 3,
-  "assessment": "Substantive narrative analysis with source links and careful separation of evidence from interpretation, but missing X, thin Reddit coverage, and reliance on HN snippets limit cross-platform completeness and confidence.",
+  "last_analyzed": "2026-12-04T17:54:16Z",
+  "quality_score": 4,
+  "assessment": "Substantive cross-platform narrative research with direct citations, opposing viewpoints, and clear disclosure of sampling and verification limits; incomplete source access and contract rules limit confidence and actionability.",
   "flags": [],
-  "avg_score": 3.29,
+  "avg_score": 3.33,
   "history": [
     {
       "date": "2026-11-22",
@@ -95,6 +95,13 @@
       "date": "2026-12-04",
       "score": 3,
       "ts": "2026-12-04T17:00:45Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T17:54:16Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
     }

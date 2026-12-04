@@ -2,182 +2,210 @@
 
 Období: **4. listopadu – 4. prosince 2026**
 
-**Pokrytí je omezené:** X neposkytlo použitelné příspěvky. Reddit se podařilo částečně doplnit hostovaným vyhledáváním a čtením po chybách kolektoru HTTP 403/429. Hlavním diskusním zdrojem zůstává Hacker News, často pouze prostřednictvím dodaných úryvků. Výsledky nepředstavují reprezentativní měření nálady veřejnosti.
+Report zachycuje veřejné argumenty, nikoli reprezentativní průzkum nálady. X vychází z dodaných příspěvků kolektoru; Reddit převážně z datovaných indexových úryvků a dvou přečtených stránek. HN poskytuje titulky a dodané komentáře, přímé otevření hlavního vlákna selhalo. Finanční čísla převzatá od diskutujících nejsou nezávisle ověřenými výsledky firem.
 
 ## Verdikt
 
-**Nejlépe podloženým problémem je financování AI infrastruktury: listopadová zpráva ECB popisuje rostoucí propojení finančních expozic, zatímco dostupné diskuse se rozcházejí v tom, zda tento tlak již znamená prasknutí bubliny.** [ECB: Financial Stability Review](https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202611~e03b919d36.ro.pdf)
+**Ve vzorku se střetává teze vyčerpaného financování AI s argumentem skutečné poptávky a silných provozních příjmů; samotný pokles akcií tento spor nerozhoduje.** [Hayabusa Research](https://www.hayabusaresearch.com/ai-bubble-watch/), [Reddit: titulek „Bubble?“](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/)
 
 ## Co se změnilo
 
-Předchozí snímek pokrývá **stejné období a stejný den**. Jde tedy o jiný vzorek, nikoli o další časové pozorování.
+Předchozí snapshot pokrývá **stejné období**. Jde proto o jiný výběr podkladů, nikoli o časovou řadu.
 
-- **Přetrvává:** spor o prasknutí versus postupné vyfukování, návratnost infrastruktury a závislost na financování.
-- **Doplněný důkaz:** listopadová analýza ECB a konkrétní protinázor založený na peněžních tocích.
-- **Nelze určit:** ústup narativů ani obrat sentimentu X. Chybějící platforma není důkazem změny postoje.
-
-Tvrzení a čísla ze staršího reportu nepřebírám jako nové ověření.
+- **Přetrvává:** spor o financování infrastruktury, význam burzovního debutu Anthropicu a rozdíl mezi korekcí cen a selháním technologie.
+- **Doplněný protihlas:** přečtený příspěvek v r/AIBubble obhajuje odolnost hyperscalerů; dlouhá analýza Hayabusa rozlišuje selektivní úvěrový stres od nepotvrzené systémové nákazy. [Reddit: titulek](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/), [Hayabusa](https://www.hayabusaresearch.com/ai-bubble-watch/)
+- **Obrat postoje ani zesílení nelze doložit:** nejsou k dispozici srovnatelné vzorky engagementu.
+- Tvrzení minulého reportu o konkrétních tržbách, násobcích a příčinách denních výprodejů nepřebírám jako nové ověřené skutečnosti.
 
 ## Pět hlavních zjištění
 
-1. **Finanční riziko přesahuje ceny akcií.** ECB zkoumá propojení AI investic s externím financováním a různými segmenty finančního trhu. To podporuje sledování úvěrového kanálu, nikoli automatický závěr o nevyhnutelném krachu. [ECB](https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202611~e03b919d36.ro.pdf)
-
-2. **Optimistický argument má konkrétní podobu:** silné provozní peněžní toky mohou ospravedlnit část růstu hodnoty firem. Ken Zhang však ve své analýze současně ukazuje podstatně slabší obraz po odečtení kapitálových výdajů. Jde o jeho výpočet, nikoli o nezávisle reprodukovaný výsledek tohoto reportu. [Ken Capital, 20. 11.](https://ken-capital.com/research/ai-bubble-cash-flow/)
-
-3. **Reddit není názorově jednotný.** Příspěvek v r/AIBubble obhajuje financování ze silných podnikových peněžních toků; jiný popisuje praskání jako dlouhé období opakovaných odrazů. [Reddit: titulek „Bubble?“](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/), [Reddit: titulek o postupném kolapsu — pouze index](https://www.reddit.com/r/AIBubble/comments/1ycg64m/ai_bubble_didnt_collapse_today_again_lol/)
-
-4. **HN obsahuje protichůdná vysvětlení stejné události.** V jednom vlákně komentující vykládá situaci jako vyčerpání AI bubliny; druhý odmítá jednoznačný systémový závěr. Tři dodané komentáře jsou reakcemi na jednu zprávu, nikoli třemi nezávislými potvrzeními. [HN: komentář toomuchtodo](https://news.ycombinator.com/item?id=50762243), [HN: komentář jrflo](https://news.ycombinator.com/item?id=50762373)
-
-5. **Cena kontraktu není definicí ekonomické bubliny.** Polymarket při čtení zobrazoval 23 % pro konec roku 2026 a 44 % pro polovinu roku 2027. Úplná rozhodovací pravidla se nezobrazila; stránka uvádí jako rozhodovací zdroj Silicon Index. [Polymarket](https://polymarket.com/event/ai-bubble-burst-by)
+1. **Rozpor existuje uvnitř Redditu.** r/AIBubble obsahuje jak kategorické tvrzení o prasknutí, tak obhajobu finanční síly největších investorů. [Reddit: titulek, 5. 11., index](https://www.reddit.com/r/AIBubble/comments/1xop8p3/), [Reddit: titulek, 28. 11., datum z indexu](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/)
+2. **Financování je konkrétnější téma než samotné slovo „bublina“.** Autoři rozebírají investiční výdaje, volné cash flow a závislost na externím kapitálu. [Better than Random](https://betterthanrandom.substack.com/p/the-ai-bubble-is-now-running-on-debt)
+3. **HN nabízí protichůdná vysvětlení stejné události.** Jeden komentář očekává vyčerpání boomu a recesi, druhý odmítá jednotný obraz celého sektoru. [HN: komentář toomuchtodo](https://news.ycombinator.com/item?id=50762243), [HN: komentář jrflo](https://news.ycombinator.com/item?id=50762373)
+4. **Optimismus na X je doložený, i když podmíněný.** TheStreet představuje výprodej jako možnou příležitost; blknoiz06 podmiňuje býčí postoj pokračováním technického pokroku a příznivější měnovou politikou. [X: TheStreet](https://x.com/i/status/2123853370238669007), [X: blknoiz06](https://x.com/i/status/2128903246869860485)
+5. **Tržní kontrakt není obecná diagnóza ekonomiky.** Polymarket při čtení zobrazoval přibližně 23 % pro konec roku 2026, ale úplné rozhodovací podmínky nebyly zpřístupněny. [Polymarket](https://polymarket.com/event/ai-bubble-burst-by)
 
 ## Narativy
 
-### 1. Silné provozní podnikání může koexistovat s rizikovou výstavbou
+### 1. Silné podnikání může současně financovat slabě návratnou výstavbu
 
-**Platformy:** Reddit a web. **Období:** 20.–28. listopadu; listopadová zpráva ECB.
+**Platformy:** Reddit, X, web. **Období:** 9. 11. – 4. 12.
 
-Nejužitečnější rozpor se týká toho, co považovat za dostatečný důkaz finanční odolnosti. Autor příspěvku „Bubble?“ v r/AIBubble argumentuje, že současnou výstavbu podporují silné společnosti s reálnými peněžními toky. Z toho odvozuje odlišnost od historických investičních bublin. Číselné údaje příspěvku zde nejsou ověřenými firemními výsledky. [Reddit: titulek](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/)
+Nejlépe podložený spor se týká rozdílu mezi provozním úspěchem a výnosem nových investic. Autor příspěvku „Bubble?“ v r/AIBubble argumentuje silnými rozvahami, provozním cash flow a poptávkou po výpočetním výkonu. Neodmítá možnost přehnaných valuací, ale odmítá automatickou analogii s dřívějšími dluhovými boomy. [Reddit: titulek](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/)
 
-Ken Zhang nabízí přesnější, ale stále autorský test: podle jeho rozkladu k 18. listopadu odpovídal růst provozního cash flow přibližně 80 % růstu tržní hodnoty Mag 7 od prosince 2022. Po odečtení investic podíl klesal přibližně na 37 %. Jeho závěr zůstává podmíněně optimistický:
+Ken Zhang ve vlastní analýze z 20. listopadu přisuzuje podstatnou část růstu hodnoty Mag 7 růstu provozního cash flow. Po odečtení kapitálových výdajů je však jeho obraz výrazně slabší. Výpočty nebyly v tomto běhu reprodukovány. [Ken Capital](https://ken-capital.com/research/ai-bubble-cash-flow/)
 
-> “My verdict is still not a bubble, for now.”  
-> [Ken Capital](https://ken-capital.com/research/ai-bubble-cash-flow/)
+Opačný pól představuje Better than Random: financování výstavby podle autora přechází od interních zdrojů k dluhu a emisím kapitálu. Na X WhiteWolfRiver rozvíjí podmíněný scénář, v němž konkurence stlačí marže modelových laboratoří a zkomplikuje plnění datacentrových závazků. Příspěvek měl v kolektoru nulovou zaznamenanou odezvu; jde o konkrétní argument, nikoli dominantní hlas. [Better than Random](https://betterthanrandom.substack.com/p/the-ai-bubble-is-now-running-on-debt), [X: příspěvek](https://x.com/i/status/2126456869610734062)
 
-ECB oproti tomu upozorňuje na rostoucí závislost na externím financování a možnosti přenosu ztrát mezi segmenty trhu. Silné dosavadní podnikání tedy samo neřeší návratnost nových projektů. **Interpretace:** nejde o jednoduchý spor „AI funguje/nefunguje“, ale o rozdíl mezi penězi vydělanými stávajícím podnikáním a penězi, které teprve musí vydělat nová infrastruktura. [ECB](https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202611~e03b919d36.ro.pdf)
+**Rozpor:** finanční síla současného podnikání sama neprokazuje návratnost dalšího datacentra. Současně záporné volné cash flow během výstavby samo neprokazuje ztrátovost projektu za celou dobu jeho života.
 
-### 2. „Prasknutí“ nemá společnou definici
+### 2. „Už prasklo“ nemá společnou definici
 
-**Platformy:** Reddit a HN. **Období:** 13. listopadu – 4. prosince.
+**Platformy:** Reddit, X, HN. **Období:** 5. 11. – 4. 12.
 
-Indexovaný příspěvek v r/AIBubble ze 4. prosince odmítá představu jednorázového kolapsu. Popisuje postupné slábnutí s opakovanými odrazy. Index uváděl 34 hlasů; přímé otevření stránky selhalo. [Reddit: titulek — pouze index](https://www.reddit.com/r/AIBubble/comments/1ycg64m/ai_bubble_didnt_collapse_today_again_lol/)
+V dodaném indexu má příspěvek r/investing „The AI-Bubble, has already burst“ 156 hlasů a 176 komentářů. Tentýž den se v r/stocks objevuje opačný titulek „No, the AI Bubble isn't Popping“. Úryvky neumožňují určit postoje celých diskusí ani ověřit uváděné burzovní ztráty. [Reddit: titulek r/investing, index](https://www.reddit.com/r/investing/comments/1y0dqyp/), [Reddit: titulek r/stocks, index](https://www.reddit.com/r/stocks/comments/1y00a2y/)
 
-Opačné prostředí představuje r/accelerate: příspěvek z 13. listopadu zesměšňuje opakované předpovědi blízkého konce AI boomu. Index uváděl 59 hlasů. Přímé čtení potvrdilo obsah příspěvku, ale zobrazovalo relativní stáří odlišné od indexového data; přesné datum proto stojí na indexu. [Reddit: titulek](https://www.reddit.com/r/accelerate/comments/1xvksht/why_is_the_ai_bubble_not_popping_yet/)
+HN nabízí mezistupeň: „The AI bubble hasn't burst, but it has significantly deflated“, s 11 body podle kolektoru. To je doklad formulace titulku a jeho omezené odezvy, nikoli nezávislé potvrzení stavu trhu. [HN: titulek](https://news.ycombinator.com/item?id=50620992)
 
-Na HN se ve stejném okně objevily titulky „Buckle Up the AI Bubble Is Popping“ s 35 body a „The AI bubble hasn't burst, but it has significantly deflated“ s 11 body podle kolektoru. Samotné titulky dokládají přítomnost konkurenčních rámců, nikoli jejich správnost. [HN: titulek o praskání](https://news.ycombinator.com/item?id=50614037), [HN: titulek o vyfukování](https://news.ycombinator.com/item?id=50620992)
+Na X TheStreet představuje Genea Munstera jako hlas hledající příležitost ve výprodeji a rostoucím přijetí AI. blknoiz06 4. prosince uvažuje o nákupní příležitosti v roce 2027 za určitých podmínek; netvrdí, že už nastala. [X: TheStreet](https://x.com/i/status/2123853370238669007), [X: blknoiz06](https://x.com/i/status/2128903246869860485)
 
-**Podstatný rozpor:** účastníci často nehodnotí stejnou událost. Někdo sleduje ocenění akcií, jiný financování datacenter a další pokračování technologického pokroku. Bez společného ukazatele nelze z jejich nesouhlasu odvodit, kdo správně načasoval cyklus.
+**Rozpor:** jedni za prasknutí považují propad akcií, druzí až přerušení financování či investic. Bez předem stanovené definice mohou stejná data podporovat opačné titulky. Posměšný protihlas je vidět i v r/accelerate. [Reddit: titulek](https://www.reddit.com/r/accelerate/comments/1xvksht/why_is_the_ai_bubble_not_popping_yet/)
 
-### 3. Slabší zpráva o jedné firmě není sama důkazem systémového zlomu
+### 3. Úvěrový stres ještě neznamená systémovou krizi
 
-**Platforma:** HN. **Datum:** 4. prosince.
+**Platformy:** X, HN, web; doplňkově predikční trhy. **Období:** 9. 11. – 4. 12.
 
-Dodané komentáře reagují na společný [HN: titulek „Fears over OpenAI missing revenue targets prompt tech sell-off“](https://news.ycombinator.com/item?id=50760716). Přímé načtení vlákna selhalo, takže následující závěry vycházejí pouze z úryvků kolektoru.
+Hayabusa označuje selektivní přecenění financování za doložené, širší kontrakci za vznikající a nepotvrzenou. Systémovou nákazu ve své analýze neprohlašuje za prokázanou. Výslovně také upozorňuje, že růst cloudového podnikání není totéž co izolované tržby z AI. [Hayabusa Research](https://www.hayabusaresearch.com/ai-bubble-watch/)
 
-toomuchtodo spojuje slábnutí bubliny s možným makroekonomickým dopadem. Jeho údaje o trhu práce ani kauzální závěr nebyly v tomto běhu ověřeny. [HN: komentář](https://news.ycombinator.com/item?id=50762243)
+Na X je tón dramatičtější. Cointelegraph přenáší scénář Arthura Hayese o hluboké krizi následované měnovou reakcí. Steve Hanke naopak tvrdí, že prostor pro fiskální záchranu je omezený. Oba příspěvky jsou scénáře či názory, nikoli důkazy budoucího zásahu. [X: Cointelegraph](https://x.com/i/status/2123182068704203186), [X: Steve Hanke](https://x.com/i/status/2121585438057971953)
 
-jrflo naopak považuje obraz za nejednoznačný a nabízí vysvětlení specifické pro Nvidii:
+Na HN jerf očekává, že vlády v případě prasknutí budou laboratoře podporovat kvůli strategické soutěži. Jeho komentář dokládá očekávání autora, nikoli vládní závazek. [HN: komentář](https://news.ycombinator.com/item?id=50565264)
 
-> “so it's not a clear picture.”  
-> [HN: komentář](https://news.ycombinator.com/item?id=50762373)
+**Rozpor:** spor se týká rozsahu přenosu a reakce státu. Vyšší cena financování, ratingový downgrade, default a ekonomická recese jsou různé události. Ani ceny různých kontraktů je neslučují do jediné pravděpodobnosti „krachu AI“.
 
-Cenová tvrzení a zmíněná obvinění v tomto komentáři nepřebírám jako fakta. **Signál je názorový:** i uvnitř jednoho vlákna existuje spor mezi systémovým a firemním vysvětlením. Engagement komentářů není použitelně doložen, proto nelze určit převládající postoj HN.
+### 4. Anthropic: důkaz poptávky po akciích, nebo odchod u vrcholu?
+
+**Platformy:** X, HN. **Období:** 12. 11. – 4. 12.
+
+biancoresearch 12. listopadu na X tvrdí, že úpis Anthropicu je přibližně šestkrát přeupsaný, a používá to proti tezi praskající bubliny. Kolektor u příspěvku zaznamenal odezvu 782. Údaj o přeupsání není v tomto běhu ověřen prospektem či oznámením společnosti. [X: příspěvek](https://x.com/i/status/2120985585200582753)
+
+Na HN cmiles8 19. listopadu chápe debut opačně: jako možný okamžik, kdy se soukromí investoři dostali k východu před zhoršením podmínek.
+
+> „jump the shark“ — autorovo označení možného vrcholu příběhu. [HN: komentář](https://news.ycombinator.com/item?id=50566741), [HN: titulek](https://news.ycombinator.com/item?id=50562754)
+
+V jiném vlákně boshalfoshal zpochybňuje jistotu protestujících, že jde o bublinu, a tvrdí, že užitné sliby AI byly z velké části naplněny. [HN: komentář](https://news.ycombinator.com/item?id=50566856), [HN: titulek](https://news.ycombinator.com/item?id=50564282)
+
+**Rozpor:** zájem o úpis může být známkou důvěry i spekulace; samotné přeupsání mezi tím nerozhodne. Dva komentáře ke stejnému debutu navíc nepředstavují dvě nezávislá potvrzení události. Rozhodující by byly následné výsledky, financování a vývoj ceny vůči doložené ceně úpisu.
+
+### 5. Finanční korekce může změnit způsob používání AI
+
+**Platformy:** HN, web; slabší související signál na X. **Období:** 9. 11. – 4. 12.
+
+Better than Random klade otázku, zda uživatelé udrží poptávku, pokud ponesou vyšší skutečné náklady používání. Text spojuje cenotvorbu nástrojů s návratností dlouhodobých závazků infrastruktury. Jde o autorovu ekonomickou hypotézu, nikoli o ověřenou cenovou elasticitu celého odvětví. [Better than Random](https://betterthanrandom.substack.com/p/the-ai-bubble-is-now-running-on-debt)
+
+Na HN 2OEH8eoCRo0 očekává, že po prasknutí získají prostor lokální modely. Dodaný komentář ale neobsahuje benchmark nákladů, kvality ani dostupnosti hardwaru. [HN: komentář](https://news.ycombinator.com/item?id=50762420)
+
+Jiná diskuse se ptá, proč údajně „vyřešené“ programování dosud neznamená ovládnutí celého softwarového světa. Dodaný text zpochybňuje extrapolaci dílčí automatizace na úplnou náhradu práce. [HN: titulek a úvodní příspěvek](https://news.ycombinator.com/item?id=50723971)
+
+**Rozpor:** skutečná užitečnost AI nevypovídá automaticky o tom, kdo zachytí její ekonomickou hodnotu. Levnější modely mohou pomoci uživatelům a současně zhoršit marže dodavatelů. Vzorek však nestačí k závěru, že nastává přesun ke konkrétnímu typu modelů.
 
 ## Menšinový pohled
 
-**Finanční korekce může změnit způsob poskytování AI, aniž by odstranila její využití.** Komentující 2OEH8eoCRo0 předpokládá přesun k lokálním modelům. Jde o hypotézu; jeho tvrzení o dostupnosti spotřebitelského hardwaru zde není ověřeno. [HN: komentář](https://news.ycombinator.com/item?id=50762420)
+**Býčí argument uvnitř skeptické komunity:** u/Gamezcdr v r/AIBubble připouští přestřelené valuace, ale zdůrazňuje silné zavedené firmy a skutečnou poptávku. Jeho příspěvek brání zjednodušení „Reddit je bearish“. [Reddit: titulek](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/)
+
+Podobně Hayabusa současně uznává finanční stres a odmítá označit systémovou nákazu za prokázanou. [Hayabusa Research](https://www.hayabusaresearch.com/ai-bubble-watch/)
 
 ## Mapa sentimentu
 
-*Postoje k investičnímu cyklu v dostupném vzorku; nejde o postoje celé platformy.*
+Postoje se vztahují k uvedenému narativu a vybraným příspěvkům. Chybějící metriky neumožňují spolehlivé vážení všech hlasů.
 
 | Narativ | Reddit | X | Hacker News | Web |
 |---|---|---|---|---|
-| Cash flow a financování výstavby | mixed | nedostupné | nedostatek textu | mixed |
-| Prasknutí versus vyfukování | mixed | nedostupné | mixed, hlavně titulky | neutral: rozlišení časových horizontů |
-| Jedna firma versus systémový zlom | nedostatek podkladů | nedostupné | mixed, dodané komentáře | neurčeno |
-
-Analýza Inference z 21. listopadu rozlišuje rychlost přecenění trhu, návratnost infrastruktury a tempo podnikové adopce. Jde o užitečný autorský rámec, nikoli o měření sentimentu. [Inference](https://theinferencemedia.com/research/ai-bubble-2026/)
+| Návratnost nové výstavby | Mixed | Bear, slabě doloženo | Nedostatek obsahu | Mixed |
+| Už prasklo? | Mixed | Mixed | Mixed podle titulků | Nedostatek podkladů |
+| Přenos úvěrového stresu | Nedostatek podkladů | Bear; sporná reakce státu | Mixed, jednotlivé scénáře | Mixed |
+| Anthropic a vrchol cyklu | Nedostatek podkladů | Mixed | Mixed | Nehodnoceno |
+| Užitnost a ekonomika používání | Nedostatek podkladů | Nedostatek podkladů | Mixed | Bear vůči současnému financování |
 
 ## Datové body
 
-| Údaj | Období a význam | Zdroj |
-|---|---|---|
-| 41 a 9 bodů | Dvě HN podání z 27. a 26. 11. mají v kolektoru stejný `origin`; počítám je jako jednu zprávu | [HN: titulek 1](https://news.ycombinator.com/item?id=50662153), [HN: titulek 2](https://news.ycombinator.com/item?id=50656893) |
-| Přibližně 80 % versus 37 % | Autorský rozklad růstu hodnoty Mag 7 pomocí provozního versus volného cash flow; stav k 18. 11. | [Ken Capital](https://ken-capital.com/research/ai-bubble-cash-flow/) |
-| 23 % a 44 % | Zobrazené ceny kontraktů pro konec roku 2026 a polovinu roku 2027, pozorování 4. 12. | [Polymarket](https://polymarket.com/event/ai-bubble-burst-by) |
+| Pozorování | Hodnota | Co skutečně měří |
+|---|---:|---|
+| Reddit r/technology, 26. 11. | přibližně 16 tisíc hlasů, 1,8 tisíce komentářů | Odezvu indexovaného příspěvku; ne správnost studie |
+| HN, stejné téma výzkumu, 27. 11. | 41 bodů | Odezvu jednoho podání |
+| X biancoresearch, 12. 11. | engagement 782 | Souhrnnou odezvu dle kolektoru, nikoli počet souhlasících |
+| X TheStreet, 20. 11. | engagement 244 | Odezvu příspěvku s optimistickou interpretací |
+| X blknoiz06, 4. 12. | engagement 144 | Odezvu podmíněně býčího scénáře |
 
-Nuly u engagementu dodaných komentářů nevykládám jako důkaz nulového zájmu.
+Zdroje: [Reddit: titulek, index](https://www.reddit.com/r/technology/comments/1y62phl/), [HN: titulek](https://news.ycombinator.com/item?id=50662153), [X: biancoresearch](https://x.com/i/status/2120985585200582753), [X: TheStreet](https://x.com/i/status/2123853370238669007), [X: blknoiz06](https://x.com/i/status/2128903246869860485).
+
+Tvrzení o **97% pravděpodobnosti bubliny** se opakuje v indexu Redditu a na X. Původní studii a kalibraci pravděpodobnosti se v tomto běhu nepodařilo ověřit. Číslo proto hodnotím jako šířený narativ, nikoli jako zjištěnou pravděpodobnost krachu. [Reddit: titulek, index](https://www.reddit.com/r/technology/comments/1y62phl/), [X: nealkshah](https://x.com/i/status/2126462312759022723)
 
 ## Samostatné signály
 
-- **Měření finančních vazeb:** Show HN z 3. prosince nabízí mapování závazků AI výstavby z výkazů SEC. Kolektor uvádí dva body, ale neposkytuje text analýzy; přesnost nástroje nebyla ověřena. [HN: titulek](https://news.ycombinator.com/item?id=50746400)
-- **Nástroje pro sledování bubliny:** dodané popisy repozitářů zahrnují dashboardy a bodovací modely rizika. Dokládají existenci vývojářských projektů, nikoli správnost jejich skóre nebo poptávku uživatelů. [GitHub: stress engine](https://github.com/ELMAJ22/ai-bubble-stress-engine), [GitHub: pravidlový dashboard](https://github.com/Alexmmarin94/Bogle_AI-Bubble)
+- **Pracovní trh:** autor „Tell HN“ hlásí rekordní aktivitu uchazečů o práci, ale sám připouští vliv botů a agentů. Bez normalizace jde o slabý ukazatel, nikoli statistiku zaměstnanosti. [HN: titulek](https://news.ycombinator.com/item?id=50756320)
+- **Mapování závazků:** Show HN představuje mapu vztahů ve výstavbě AI odvozenou podle titulku z podání SEC. Se dvěma body je to málo rozšířený nástroj; jeho data ani metodika nebyly auditovány. [HN: titulek](https://news.ycombinator.com/item?id=50746400)
+- Osobní obvinění a memy kolem vedení Nvidie do finančních závěrů nezahrnuji: dodaný sociální obsah nestačí k jejich ověření.
 
 ## Výrazné hlasy
 
-- **Ken Zhang:** podmíněně odmítá diagnózu bubliny, současně zdůrazňuje slabší volné cash flow po investicích. [Vlastní analýza](https://ken-capital.com/research/ai-bubble-cash-flow/)
-- **u/Gamezcdr:** na Redditu předkládá argument silných rozvah a provozních peněžních toků. [Reddit: titulek](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/)
-- **toomuchtodo a jrflo:** ve stejném vlákně HN zastupují odlišná vysvětlení tržního stresu. [HN: komentář toomuchtodo](https://news.ycombinator.com/item?id=50762243), [HN: komentář jrflo](https://news.ycombinator.com/item?id=50762373)
-
-Žádný účet X nemá v tomto běhu dostatečně doložený příspěvek.
+- **Ken Zhang:** rozlišuje provozní cash flow a peníze zbývající po investicích. [Vlastní analýza](https://ken-capital.com/research/ai-bubble-cash-flow/)
+- **Hayabusa Research:** odděluje poptávku, financování a systémový přenos rizika. [Vlastní analýza](https://www.hayabusaresearch.com/ai-bubble-watch/)
+- **u/Gamezcdr:** obhajuje finanční odolnost hyperscalerů v převážně skepticky zaměřené komunitě. [Reddit: titulek](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/)
+- **blknoiz06:** podmíněně býčí scénář po zhoršení sentimentu. [X: příspěvek](https://x.com/i/status/2128903246869860485)
+- **toomuchtodo a jrflo:** odlišná vysvětlení stresu ve stejném vlákně. [HN: komentář](https://news.ycombinator.com/item?id=50762243), [HN: komentář](https://news.ycombinator.com/item?id=50762373)
 
 ## Predikční trhy
 
 Pozorování **4. prosince 2026**:
 
-| Kontrakt | Cena Ano | Provenience |
+| Kontrakt | Zobrazená cena Ano | Provenience |
 |---|---:|---|
-| AI bubble burst do 31. 12. 2026 | 23 % | kolektor a přímé čtení |
-| AI bubble burst do 30. 6. 2027 | 44 % | přímé čtení |
-| Default OpenAI / Anthropic / Oracle před 2028 | 8 % / 8 % / 9 % | pouze kolektor |
-| Snížení ratingu NVDA / CoreWeave / Meta před 2028 | 54 % / 48 % / 30 % | pouze kolektor |
+| AI bubble burst do 31. 12. 2026 | 22,6 %, zaokrouhleně 23 % | Přímé čtení |
+| AI bubble burst do 30. 6. 2027 | 45 % | Přímé čtení |
+| Default OpenAI / Anthropic / Oracle před 2028 | 8 % / 8 % / 9 % | Pouze kolektor |
+| Downgrade NVIDIA / CoreWeave / Meta před 2028 | 54 % / 48 % / 30 % | Pouze kolektor |
+| Downgrade NVIDIA / CoreWeave / Meta do 30. 6. 2027 | 44 % / 34 % / 23 % | Pouze kolektor |
 
-Zdroje: [prasknutí bubliny](https://polymarket.com/event/ai-bubble-burst-by), [defaulty](https://polymarket.com/event/which-ai-companies-default-before-2028), [ratingy](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028).
+Zdroje: [prasknutí bubliny](https://polymarket.com/event/ai-bubble-burst-by), [defaulty](https://polymarket.com/event/which-ai-companies-default-before-2028), [ratingy před 2028](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028), [ratingy do poloviny 2027](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-by-june-30-2027).
 
-První stránka zobrazovala kumulativní objem přibližně **4,84 mil. USD**; objem není hloubka objednávek ani záruka likvidity. Nákupní nabídky se lišily od hlavních procent. Úplná pravidla rozhodnutí nebyla dostupná, ostatní kontrakty nebyly přímo přečteny. Ceny proto neporovnávám jako jednotné měření systémového rizika a neodvozuji jejich změnu v čase.
+Hlavní událost zobrazovala kumulativní objem **4 837 120 USD**. To není hloubka trhu. U červnového kontraktu se hlavní údaj 45 % lišil od nabídky nákupu Ano za 47 centů. Stránka uvádí jako rozhodovací zdroj Silicon Data, ale úplná pravidla nebyla dostupná. Automaticky generovaný kontext stránky nepoužívám jako nezávislé zpravodajství. [Polymarket](https://polymarket.com/event/ai-bubble-burst-by)
+
+Kolektor uváděl pro konec roku 22 %. Rozdíl proti přímému čtení není bez přesných časů pozorování podkladem pro výpočet trendu.
 
 ## Otevřené otázky
 
-1. **Přetrvá převaha investic nad provozním cash flow?** Rozhodnou další srovnatelné čtvrtletní výkazy.
-2. **Přenáší se stres do ceny financování?** Rozhodnou ratingové akce, úvěrová rozpětí a skutečné čerpání záruk.
-3. **Zlepšují AI projekty peněžní toky zákazníků?** Potřebné jsou doložené úspory a dodatečné výnosy po zahrnutí provozu a kontroly výstupů.
-4. **Co přesně znamená „burst“ v kontraktu?** Rozhodne úplný text pravidel, nikoli název trhu.
-5. **Je spor stejný i mimo HN a vybrané komunity Redditu?** Potřebný je datovaný vzorek X a širší výběr komunit.
+1. **Kdy financování začne omezovat skutečnou výstavbu?** Rozhodnou doložené škrty investic, odklady a refinancování.
+2. **Vydělává nová kapacita dost po započtení všech nákladů?** Potřebné jsou údaje o využití, cenách, odpisech a inkasu.
+3. **Udrží uživatelé výdaje při méně dotovaných cenách?** Rozhodnou srovnatelné kohorty zákazníků, retence a placená spotřeba.
+4. **Přenáší se stres mimo nejzadluženější provozovatele?** Rozhodnou úvěrová rozpětí a skutečné ratingové či platební události.
+5. **Co přesně vyplácí kontrakt „burst“?** Nutný je úplný text pravidel, nikoli jeho název.
 
 ## Fakta, interpretace a spekulace
 
-- **Doloženo:** obsah přečtených článků, příspěvků a dodaných úryvků; zobrazené ceny hlavního kontraktu; existence uvedených vláken.
-- **Interpretace:** rozdíl mezi provozním a volným cash flow pomáhá vysvětlit, proč mohou současně existovat silné firmy a obavy z přeinvestování.
-- **Spekulace:** načasování krachu, recese, státní záchrana nebo převzetí trhu lokálními modely. Vzorek je nepotvrzuje.
+**Doloženo:** obsah dodaných příspěvků a komentářů, přečtené analýzy, existence protichůdných argumentů a zobrazené ceny hlavního trhu.
+
+**Interpretace:** hlavní spor se týká návratnosti a financování investic; dělení na jednotně býčí X a medvědí Reddit je příliš hrubé.
+
+**Spekulace:** datum krachu, rozsah recese, státní záchrana a převzetí trhu lokálními modely. Sociální příspěvky tyto výsledky nepotvrzují.
 
 ## Praktická relevance
 
-**Investor:** oddělovat výkonnost stávajícího podnikání od návratnosti nové infrastruktury. Tento report sám neověřuje firemní výkazy ani příčiny denních pohybů akcií.
+**Investor:** pro posouzení rizika rozlišovat provozní příjmy, investiční výdaje, závazky a cenu financování. Sociální engagement ani název kontraktu nenahrazují firemní výkazy.
 
-**Vývojář:** hodnotit dostupnost dodavatele, náklady na skutečně dokončený úkol a možnost přenosu mezi modely. Finanční stres může ovlivnit podmínky služby dříve než schopnosti modelu.
+**Vývojář:** sledovat cenu dokončeného úkolu, kvalitu a přenositelnost služby mezi dodavateli. Změna financování může ovlivnit ceny a podmínky dříve než schopnosti modelů.
 
-**Kryptoměnový výzkum:** podklady nestačí k závěru o přenosu AI rizika do kryptoměn; chybí měření společných expozic a tržních pohybů.
+**Kryptoměnový výzkum:** scénář přenosu AI krize do bitcoinu je v dodaném vzorku doložen jako veřejný názor; chybí měření společných expozic a likvidací, které by jej potvrdilo. [X: Cointelegraph](https://x.com/i/status/2123182068704203186)
 
 ## Zdroje a spotřeba API
 
-**Evidence kolektoru:** Počet položek je 40 a počet platforem 3. GitHub 18, Hacker News 10, Hacker News (komentáře) 8, Polymarket 4.
+**Evidence kolektoru:** Počet položek je 146 a počet platforem 5. GitHub 18, Hacker News 10, Hacker News (komentáře) 8, Polymarket 4, Reddit (webový index) 10, X 96.
 
-**Dostupnost kolektoru.** Reddit (HTTP 403) · Hacker News (Dostupný) · GitHub (Dostupný) · Polymarket (Dostupný) · arXiv (Dostupný) · Yahoo Finance (Dostupný) · StockTwits (Pro přímé vyhledávání zadejte ticker $SYMBOL) · YouTube (Chybí volitelný klíč YouTube) · Hacker News (komentáře) (Dostupný) · Reddit (webový index) (HTTP 429) · X (Poskytovatel překročil dokumentovaný limit stránky).
+**Dostupnost kolektoru.** Reddit (HTTP 403) · Hacker News (Dostupný) · GitHub (Dostupný) · Polymarket (Dostupný) · arXiv (Dostupný) · Yahoo Finance (Dostupný) · StockTwits (Pro přímé vyhledávání zadejte ticker $SYMBOL) · YouTube (Chybí volitelný klíč YouTube) · Hacker News (komentáře) (Dostupný) · Reddit (webový index) (Dostupný) · X (Dostupný).
 
-**Doplněné výsledky WebSearch:** 6. [Reddit: postupný kolaps](https://www.reddit.com/r/AIBubble/comments/1ycg64m/ai_bubble_didnt_collapse_today_again_lol/) · [Reddit: r/accelerate](https://www.reddit.com/r/accelerate/comments/1xvksht/why_is_the_ai_bubble_not_popping_yet/) · [Reddit: „Bubble?“](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/) · [ECB](https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202611~e03b919d36.ro.pdf) · [Ken Capital](https://ken-capital.com/research/ai-bubble-cash-flow/) · [Inference](https://theinferencemedia.com/research/ai-bubble-2026/)
+**Doplněné výsledky WebSearch:** 5. [Ken Capital](https://ken-capital.com/research/ai-bubble-cash-flow/) · [Hayabusa Research](https://www.hayabusaresearch.com/ai-bubble-watch/) · [Better than Random](https://betterthanrandom.substack.com/p/the-ai-bubble-is-now-running-on-debt) · [Reddit: titulek „Bubble?“](https://www.reddit.com/r/AIBubble/comments/1y7g9rw/bubble/) · [Reddit: titulek r/accelerate](https://www.reddit.com/r/accelerate/comments/1xvksht/why_is_the_ai_bubble_not_popping_yet/)
 
-- **HN:** kolektor dodal 10 vláken a osm komentářů. Dvě podání stejné zprávy byla sloučena; společné reakce nejsou nezávislá potvrzení. Přímé otevření vláken 50760716 a 50620992 selhalo.
-- **Reddit:** kolektor HTTP 403, jeho index HTTP 429. Hostovaný fallback poskytl datované výsledky; dvě stránky byly přečteny a jedna zůstala pouze indexová. Malý účelový vzorek není reprezentativní.
-- **X:** kolektor hlásí překročení dokumentovaného limitu stránky poskytovatelem. Doplňující hledání neposkytlo použitelný datovaný přímý příspěvek.
-- **Web:** přečteny ECB, Ken Capital a Inference. Výpočty nezávislých autorů nebyly reprodukovány.
-- **Polymarket:** hlavní událost přečtena; další ceny pocházejí z kolektoru.
-- **GitHub:** pouze dodané popisy, bez auditu kódu a metodiky.
-- **Další zdroje:** arXiv a Yahoo Finance bez vybraných položek; YouTube bez volitelného klíče; StockTwits vyžadoval ticker.
+- **Reddit:** přímý kolektor HTTP 403; náhradní index dodal deset položek. Hostované hledání fungovalo, dvě doplňující stránky byly přečteny. Datum příspěvku „Bubble?“ vychází z indexu, protože stránka zobrazovala relativní stáří.
+- **X:** kolektor hlásí dostupnost, 96 vybraných položek. Použity byly obsahově relevantní originální argumenty; krátké reakce, memy a opakování nepředstavují další nezávislé důkazy. Hostované hledání nevrátilo použitelný doplňující datovaný přímý post.
+- **HN:** deset vybraných vláken a osm komentářů. Přímé čtení hlavního vlákna skončilo chybou nástroje; jeho komentáře jsou citovány pouze z dodaných textů. Podání se shodným `origin` byla sloučena.
+- **Web:** přečteny Ken Capital, Hayabusa a Better than Random. Jejich vlastní finanční výpočty nebyly reprodukovány.
+- **Polymarket:** hlavní událost přečtena; ostatní ceny pouze z kolektoru, bez údajů o hloubce trhu.
+- **Ostatní:** GitHub nebyl použit jako důkaz ekonomických závěrů. arXiv a Yahoo Finance neměly vybrané položky; YouTube chyběl volitelný klíč; StockTwits vyžadoval ticker.
 
-Počet řádků kolektoru nepovažuji za počet substantivních zdrojů. **Silné pokrytí alespoň 15 obsahově použitelnými zdroji není doloženo; report má tenké pokrytí a chybí mu X.**
+Vzorek poskytuje více než 15 obsahově použitelných položek napříč platformami. **Pokrytí diskuse je užitečné; ověření finančních tvrzení zůstává omezené.** Počet odkazů nelze zaměňovat za počet nezávislých událostí.
 
-**X API:** poskytovatel `twitterapi`; jeden požadavek, nula úspěšných stran, nula příspěvků, bez cache. Rezervace běhu 0,003 USD; odhad ceny úspěšných odpovědí 0 USD. Měsíční rezervace 0,06 USD při limitu 3 USD.
 
+**X API podle kolektoru:** poskytovatel `twitterapi`, limit 100 příspěvků, osm požadavků, pět stran, 175 stažených položek před výběrem; cache nepoužita. Rezervace běhu **0,024 USD**, odhad spotřeby **0,02625 USD**. Měsíční rezervace **0,084 USD** při limitu **3 USD**. Odhad běhu převyšuje rezervaci o 0,00225 USD; jde o údaj kolektoru, nikoli ověřené vyúčtování.
 
 ## Summary
 
-- Zpracován český report s oddělením doloženého obsahu, interpretací a spekulací.
-- Žádné soubory nebyly změněny; uložení a doručení zajišťuje publikační krok.
-- K doplnění: funkční sběr X, širší vzorek Redditu a úplná pravidla predikčních kontraktů.
+- Zpracován český report pěti narativů s oddělením názorů, interpretací a ověřeného obsahu.
+- Žádné soubory nebyly vytvořeny ani změněny.
+- K doplnění: původní finanční výkazy, metodika citované studie a úplná pravidla predikčních kontraktů.
 
 ## Evidence spotřeby X
 
 - Poskytovatel: twitterapi
-- Pokusy: 1. Úspěšné stránky: 0. Stažené položky: 0.
-- Rezervováno v tomto běhu: 0.003000 USD.
-- Orientační cena úspěšných odpovědí: 0.000000 USD.
+- Pokusy: 8. Úspěšné stránky: 5. Stažené položky: 175.
+- Rezervováno v tomto běhu: 0.024000 USD.
+- Orientační cena úspěšných odpovědí: 0.026250 USD.
