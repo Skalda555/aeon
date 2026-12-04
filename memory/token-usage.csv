@@ -12,3 +12,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-04,last30,gpt-6.1-sol,52428,5495,119040,0
 2026-12-04,last30,gpt-6.1-sol,28003,5922,113664,0
 2026-12-04,last30,gpt-6.1-sol,50649,8359,1394048,0
+2026-12-04,narrative-convergence,gpt-6.1-sol,38390,2669,283008,0
