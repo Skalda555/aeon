@@ -4,3 +4,4 @@
 # applies the same policy for any file this attribute doesn't cover.
 memory/token-usage.csv merge=union
 memory/logs/*.md merge=union
+deploy/synology/start-dashboard.sh text eol=lf

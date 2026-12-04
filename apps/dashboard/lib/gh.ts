@@ -19,8 +19,9 @@ export function ghAvailable(): boolean {
   }
 }
 
-// Resolve the active repo: explicit `gh` default first, inferred remote second.
+// Resolve the active repo: GH_REPO, then the gh default or inferred remote.
 function ghRepo(): string | null {
+  if (process.env.GH_REPO) return process.env.GH_REPO.replace(/^github\.com\//, '')
   try {
     const repo = execSync('gh repo set-default --view', { stdio: 'pipe', cwd: REPO_ROOT }).toString().trim()
     if (repo && !repo.startsWith('no default')) return repo

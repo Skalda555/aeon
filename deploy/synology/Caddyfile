@@ -1,0 +1,15 @@
+{
+	admin off
+	persist_config off
+}
+
+:8080 {
+	basic_auth {
+		import /run/secrets/dashboard_users
+	}
+
+	reverse_proxy dashboard:3000 {
+		header_up -Authorization
+		header_up X-Forwarded-Proto https
+	}
+}
