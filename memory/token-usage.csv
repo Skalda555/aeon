@@ -10,3 +10,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-04,last30,gpt-6-luna,61690,6774,97920,0
 2026-12-04,last30,gpt-6-luna,34741,6418,117120,0
 2026-12-04,last30,gpt-6.1-sol,52428,5495,119040,0
+2026-12-04,last30,gpt-6.1-sol,28003,5922,113664,0
