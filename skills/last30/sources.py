@@ -6,10 +6,12 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
+from html.parser import HTMLParser
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
-from http_client import SourceError, request
+from http_client import ARTICLE_PATHS, SourceError, article_address, read_article, request
 from vendor.dates import parse_date, x_date_filters
+from vendor.relevance import PreparedQuery, token_overlap_relevance
 
 CITATIONS = {
     "X": {"x.com"},
@@ -18,10 +20,13 @@ CITATIONS = {
     "Hacker News": {"news.ycombinator.com"},
     "GitHub": {"github.com"},
     "Polymarket": {"polymarket.com"},
+    "Kalshi": {"external-api.kalshi.com"},
     "arXiv": {"arxiv.org"},
     "Yahoo Finance": {"finance.yahoo.com"},
     "StockTwits": {"stocktwits.com"},
     "YouTube": {"www.youtube.com"},
+    "Web (index)": ARTICLE_PATHS.keys(),
+    "Web (článek)": ARTICLE_PATHS.keys(),
 }
 KEYS = {"twitterapi": "TWITTERAPI_IO_KEY", "xquik": "XQUIK_API_KEY", "twexapi": "TWEXAPI_KEY"}
 PAGE_SIZE = 20
@@ -71,7 +76,7 @@ def origin_id(url):
 
 
 def result(source, url, title, text, published, engagement=0, context=False,
-           *, author="", kind="", origin="", headline_url=""):
+           *, author="", kind="", origin="", headline_url="", metrics=None):
     if not isinstance(url, str) or not re.fullmatch(r"https://[A-Za-z0-9._~/?=&%-]{1,400}", url):
         return None
     address = urlsplit(url)
@@ -85,7 +90,7 @@ def result(source, url, title, text, published, engagement=0, context=False,
             pass
     if dt is not None:
         dt = (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
-    title, text = plain(title, 230), plain(text, 550)
+    title, text = plain(title, 230), plain(text, 1650 if source == "Web (článek)" else 550)
     if not (title or text) or not (dt or context):
         return None
     item = {
@@ -105,7 +110,77 @@ def result(source, url, title, text, published, engagement=0, context=False,
             and source in pattern and isinstance(headline_url, str) and headline_url != url
             and re.fullmatch(pattern[source], headline_url)):
         item["headline_url"] = headline_url
+    if source == "X" and isinstance(metrics, dict):
+        counts = {name: metrics[name] for name in ("likes", "reposts", "replies", "followers")
+                  if type(metrics.get(name)) is int and 0 <= metrics[name] <= 1_000_000_000}
+        if counts:
+            item["metrics"] = counts
     return item
+
+
+def web_search(query, start, end):
+    data = request("web-index", {"query": query, "count": 10, "freshness": f"{start}to{end}",
+                                 "safesearch": "strict"})
+    return [result("Web (index)", row["url"], row.get("title"), row.get("description"),
+                   row.get("page_age"), origin=origin_id(row["url"]))
+            for row in records(data["results"]["web"]) if article_address(row.get("url"))]
+
+
+class ArticleText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.paragraphs = []
+        self.current = None
+        self.ignored = []
+        self.published = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style", "template", "noscript", "nav", "footer", "aside", "svg", "form", "iframe"}:
+            self.ignored.append(tag)
+        if self.ignored:
+            return
+        if tag == "p":
+            self.current = []
+        if tag == "meta":
+            values = dict(attrs)
+            if values.get("property") == "article:published_time":
+                self.published = values.get("content")
+
+    def handle_endtag(self, tag):
+        if self.ignored:
+            if tag == self.ignored[-1]:
+                self.ignored.pop()
+            return
+        if tag == "p" and self.current is not None:
+            paragraph = plain("".join(self.current), 550)
+            if len(paragraph) >= 70 and not paragraph.startswith("[úryvek"):
+                self.paragraphs.append(paragraph)
+            self.current = None
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        if self.current is not None and not self.ignored:
+            self.current.append(data)
+
+
+def web_article(row, topic):
+    page = ArticleText()
+    page.feed(read_article(row["url"]))
+    query = PreparedQuery(topic)
+    paragraphs = [(token_overlap_relevance(query, text), index, text)
+                  for index, text in enumerate(page.paragraphs)]
+    best = sorted(paragraphs, key=lambda match: (-match[0], match[1]))[:3]
+    excerpt = " ".join(text for score, _, text in sorted(best, key=lambda match: match[1]) if score > 0)
+    if not excerpt:
+        return None
+    article = result("Web (článek)", row["url"], row["title"], excerpt, page.published or row["date"],
+                     origin=row.get("origin"))
+    if article:
+        article["date_source"] = "stránka" if page.published else "index"
+    return article
 
 
 def reddit(topic, start, end, community=""):
@@ -221,7 +296,14 @@ def polymarket(topic, start, end):
             except (TypeError, ValueError, IndexError, KeyError):
                 continue
             if isinstance(outcomes, list) and outcomes and outcomes[0] == "Yes" and 0 <= probability <= 1:
-                prices.append(f'{plain(market.get("question"), 110)} (tržní cena Ano: {probability:.0%})')
+                changes = []
+                for period, key in (("24 h", "oneDayPriceChange"), ("7 d", "oneWeekPriceChange"),
+                                    ("30 d", "oneMonthPriceChange")):
+                    value = market.get(key)
+                    if type(value) in {int, float} and -1 <= value <= 1:
+                        changes.append(f"{period} {value * 100:+.1f} p. b.")
+                evolution = f", hlášená změna {', '.join(changes)}" if changes else ""
+                prices.append(f'{plain(market.get("question"), 110)} (tržní cena Ano: {probability:.0%}{evolution})')
         summary = " ".join(prices) or plain(row.get("description"), 550)
         published = row.get("creationDate") or row.get("createdAt")
         observed = end if prices else published
@@ -229,6 +311,32 @@ def polymarket(topic, start, end):
             summary += f" Datum vytvoření události: {plain(published, 10)}."
         rows.append(result("Polymarket", f"https://polymarket.com/event/{row['slug']}", row.get("title"),
                            summary, observed, context=True))
+    return rows
+
+
+def kalshi(topic, start, end):
+    query = PreparedQuery(topic)
+    data = request("kalshi", {"status": "open", "with_nested_markets": "true", "limit": 35})
+    rows = []
+    for event in records(data["events"]):
+        title = plain(event.get("title"), 230)
+        if token_overlap_relevance(query, title + " " + plain(event.get("sub_title"), 180)) < 0.25:
+            continue
+        ticker = event.get("event_ticker")
+        if not isinstance(ticker, str) or not re.fullmatch(r"[A-Z0-9-]{1,60}", ticker):
+            continue
+        quotes = []
+        for market in records(event.get("markets") or [])[:3]:
+            price = market.get("last_price_dollars")
+            try:
+                price = float(price)
+            except (TypeError, ValueError):
+                continue
+            if market.get("status") in {"active", "open"} and 0 < price < 1:
+                quotes.append(f"{plain(market.get('title'), 100)} (poslední cena Ano: {price:.0%})")
+        if quotes:
+            rows.append(result("Kalshi", f"https://external-api.kalshi.com/trade-api/v2/events/{ticker}",
+                               title, " ".join(quotes), end))
     return rows
 
 
@@ -277,12 +385,18 @@ def youtube(topic, start, end, key):
     return rows
 
 
-def x_search(provider, key, topic, start, end, page_size, cursor=""):
-    query = f'"{topic}" {x_date_filters(start, end)}'
+def x_search(provider, key, topic, start, end, page_size, cursor="", *, handles=()):
+    terms = f'"{topic}"'
+    if topic.casefold() == "solana":
+        terms = '("Solana" OR "$SOL")'
+    verified = [handle for handle in handles[:3] if re.fullmatch(r"[A-Za-z0-9_]{1,15}", handle)]
+    if verified:
+        terms += " (" + " OR ".join(f"from:{handle}" for handle in verified) + ")"
+    query = f"{terms} {x_date_filters(start, end)}"
     if provider == "twitterapi":
         since = int(datetime.fromisoformat(start).replace(tzinfo=timezone.utc).timestamp())
         until = int(datetime.combine(date.fromisoformat(end) + timedelta(days=1), datetime.min.time(), timezone.utc).timestamp())
-        query = f'"{topic}" since_time:{since} until_time:{until}'
+        query = f"{terms} since_time:{since} until_time:{until}"
         data = request(provider, {"query": query, "queryType": "Latest", "cursor": cursor},
                        header=("X-API-Key", key))
         raw = data["tweets"]
@@ -306,14 +420,20 @@ def x_search(provider, key, topic, start, end, page_size, cursor=""):
     for row in records(raw):
         ident = str(row.get("tweet_id") or row.get("tweetId") or row.get("id") or "")
         if re.fullmatch(r"[0-9]{1,20}", ident):
-            author = row.get("author")
+            author = row.get("author") or row.get("user")
             author = author if isinstance(author, dict) else {}
+            metrics = {
+                "likes": first_int(row, "favorite_count", "likeCount", "like_count"),
+                "reposts": first_int(row, "retweetCount", "retweet_count"),
+                "replies": first_int(row, "replyCount", "reply_count"),
+                "followers": first_int(author, "followers", "followersCount", "followers_count"),
+            }
             rows.append(result("X", f"https://x.com/i/status/{ident}", "",
                                row.get("full_text") or row.get("fullText") or row.get("text"),
                                row.get("created_at_datetime") or row.get("created_at") or row.get("createdAt"),
-                               row.get("favorite_count") or row.get("likeCount") or row.get("like_count"),
-                               author=author.get("userName") or author.get("username") or row.get("screen_name"),
-                               kind="příspěvek"))
+                               metrics["likes"], author=author.get("userName") or author.get("username")
+                               or author.get("screen_name") or row.get("screen_name"),
+                               kind="příspěvek", metrics=metrics))
     next_cursor = None
     if data.get("has_next_page") is True:
         candidate = data.get("next_cursor")
@@ -322,3 +442,7 @@ def x_search(provider, key, topic, start, end, page_size, cursor=""):
         else:
             next_cursor = ""
     return rows, len(raw), next_cursor
+
+
+def first_int(values, *fields):
+    return next((values[field] for field in fields if type(values.get(field)) is int), None)
