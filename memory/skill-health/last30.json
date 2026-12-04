@@ -1,10 +1,10 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T14:13:01Z",
+  "last_analyzed": "2026-12-04T15:18:39Z",
   "quality_score": 4,
-  "assessment": "Substantive cross-platform narrative analysis with direct citations, counterarguments, and careful distinctions between evidence and interpretation; uneven coverage and reliance on snippets limit confidence and depth.",
+  "assessment": "Substantive, well-structured report that discloses its coverage gaps (Reddit 403, X 429, unopened sources) and cites URLs for most claims, though it is not independently checkable here and has a minor inconsistency (three vs. five HN threads read).",
   "flags": [],
-  "avg_score": 3,
+  "avg_score": 3.1,
   "history": [
     {
       "date": "2026-11-22",
@@ -65,6 +65,12 @@
       "ts": "2026-12-04T14:13:01Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T15:18:39Z",
+      "harness": "claude"
     }
   ]
 }
