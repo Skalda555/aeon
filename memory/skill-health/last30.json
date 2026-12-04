@@ -1,10 +1,10 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T13:57:35Z",
+  "last_analyzed": "2026-12-04T14:13:01Z",
   "quality_score": 4,
-  "assessment": "Substantive cross-platform narrative analysis with linked sources, counterarguments, and careful distinctions between claims and evidence; limited sampling and incomplete market context constrain confidence.",
+  "assessment": "Substantive cross-platform narrative analysis with direct citations, counterarguments, and careful distinctions between evidence and interpretation; uneven coverage and reliance on snippets limit confidence and depth.",
   "flags": [],
-  "avg_score": 2.88,
+  "avg_score": 3,
   "history": [
     {
       "date": "2026-11-22",
@@ -56,6 +56,13 @@
       "date": "2026-12-04",
       "score": 4,
       "ts": "2026-12-04T13:57:35Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T14:13:01Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
     }
