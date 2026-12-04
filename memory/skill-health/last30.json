@@ -1,10 +1,10 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T15:32:28Z",
+  "last_analyzed": "2026-12-04T16:06:14Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured Czech report on the 4 Dec 2026 AI-bubble discourse with linked sources and Polymarket prices; it openly flags thin coverage, missing Reddit data, and unverified X claims rather than overstating them.",
+  "assessment": "Substantive, source-linked cross-platform narrative analysis with clear distinctions between claims and verified facts; uneven sampling and limited coverage across the full 30 days constrain confidence.",
   "flags": [],
-  "avg_score": 3.18,
+  "avg_score": 3.25,
   "history": [
     {
       "date": "2026-11-22",
@@ -77,6 +77,13 @@
       "score": 4,
       "ts": "2026-12-04T15:32:28Z",
       "harness": "claude"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T16:06:14Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
     }
   ]
 }
