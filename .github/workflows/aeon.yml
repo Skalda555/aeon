@@ -786,14 +786,23 @@ jobs:
           echo "AEON_HARNESS_CONFIG_SNAPSHOT=$SNAP" >> "$GITHUB_ENV"
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
 
-      - name: Restore Last30 evidence cache
+      - name: Resolve Last30 cache period
+        id: last30_period
         if: steps.skill.outputs.name == 'last30'
+        env:
+          SKILL_VAR: ${{ inputs.var }}
+        run: |
+          prefix=$(python3 -ESB skills/last30/research.py --cache-prefix)
+          echo "cache_prefix=$prefix" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Last30 evidence cache
+        if: steps.last30_period.outputs.cache_prefix != ''
         continue-on-error: true
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/aeon-last30-cache.json
-          key: last30-x-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: last30-x-v1-
+          key: ${{ steps.last30_period.outputs.cache_prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.last30_period.outputs.cache_prefix }}
 
       - name: Collect Last30 evidence
         id: last30_collect
@@ -810,12 +819,12 @@ jobs:
         run: python3 -ESB skills/last30/research.py --ci
 
       - name: Persist Last30 evidence cache
-        if: steps.last30_collect.outputs.cache_ready == 'true'
+        if: steps.last30_collect.outputs.cache_ready == 'true' && steps.last30_period.outputs.cache_prefix != ''
         continue-on-error: true
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/aeon-last30-cache.json
-          key: last30-x-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ${{ steps.last30_period.outputs.cache_prefix }}${{ github.run_id }}-${{ github.run_attempt }}
 
       # The Run script must stay well below GitHub's 21,000-character expression
       # ceiling after interpolation. Keep explanatory prose at YAML level rather

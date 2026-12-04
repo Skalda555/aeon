@@ -31,6 +31,53 @@ class ResearchTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 research.parse_topic(invalid)
 
+    def test_dashboard_period_drives_full_research_and_explicit_flag_takes_precedence(self):
+        fixed_dates = research.dates.get_date_range
+        settings = {"provider": "web", "maxPosts": 50, "monthlyBudgetCents": 0}
+        with patch.object(research.dates, "get_date_range", side_effect=lambda days: fixed_dates(days, END)), patch.dict(
+            research.PLATFORMS, {"Hacker News": lambda *_: []}, clear=True
+        ), patch.object(sources, "hn", return_value=[]) as hn, patch.object(
+            research, "read_settings", return_value=settings
+        ), patch.object(sources, "youtube", return_value=[]):
+            baseline = research.research("Bitcoin ETF", {}, {})
+            self.assertEqual(baseline, research.research("Bitcoin ETF --days=30", {}, {}))
+            self.assertEqual((baseline["start"], baseline["end"]), (START, END))
+            self.assertEqual(baseline["snapshot"], "memory/topics/last30-bitcoin-etf.md")
+            for days in research.SETTINGS_PERIODS:
+                with self.subTest(days=days):
+                    settings["days"] = days
+                    hn.reset_mock()
+                    data = research.research("Bitcoin ETF", {}, {})
+                    self.assertEqual((data["days"], data["quick"]), (days, False))
+                    self.assertEqual((data["start"], data["end"]), fixed_dates(days, END))
+                    self.assertEqual(hn.call_count, 2)
+                    self.assertIn("Hacker News (komentáře)", data["sources"])
+            override = research.research("Bitcoin ETF --days=21 --quick", {}, {})
+            self.assertEqual((override["days"], override["quick"]), (21, True))
+            self.assertEqual(override["snapshot"], "memory/topics/last30-21d--bitcoin-etf.md")
+
+    def test_dashboard_settings_and_cache_namespace_use_effective_period(self):
+        legacy = {"provider": "web", "maxPosts": 50, "monthlyBudgetCents": 0}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "settings.json"
+            for settings, value, prefix in (
+                (legacy, "Bitcoin", "last30-x-v1-"),
+                ({**legacy, "days": 7}, "Bitcoin", "last30-x-7d-v1-"),
+                ({**legacy, "days": 90}, "Bitcoin --days=14", "last30-x-14d-v1-"),
+                ({**legacy, "days": 60}, "Bitcoin --days=30", "last30-x-v1-"),
+                ({**legacy, "days": 15}, "Bitcoin", ""),
+                ({**legacy, "days": True}, "Bitcoin", ""),
+                (legacy, "Bitcoin --days=0", ""),
+            ):
+                with self.subTest(settings=settings, value=value):
+                    path.write_text(json.dumps(settings), encoding="utf-8")
+                    result = io.StringIO()
+                    with patch.object(research, "SETTINGS", path), patch.dict(
+                        "os.environ", {"SKILL_VAR": value},
+                    ), patch("sys.argv", ["research.py", "--cache-prefix"]), contextlib.redirect_stdout(result):
+                        research.main()
+                    self.assertEqual(result.getvalue().strip(), prefix)
+
     def test_no_keys_and_source_failure_keep_other_evidence(self):
         row = sources.result("Hacker News", "https://news.ycombinator.com/item?id=1", "Bitcoin ETF growth",
                              "", "2026-11-15")
@@ -221,6 +268,32 @@ class ResearchTests(unittest.TestCase):
             publish({**data, "end": "2026-12-01"}, report, root=root)
             publish({**data, "end": "2026-12-04", "evidence": rows[1:] + rows[2:3]}, report, root=root)
             self.assertEqual(snapshot.read_text(encoding="utf-8"), baseline)
+
+    def test_publish_separates_same_topic_and_date_across_periods(self):
+        rows = [{"date": END, "source": name, "text": f"Bitcoin názor {index}"}
+                for index, name in enumerate(["Reddit", "Hacker News", "Hacker News", "GitHub", "GitHub"])]
+        api = dict(provider="web", requests=0, pages=0, postsFetched=0, reservedMicroUsd=0, estimatedMicroUsd=0)
+        data = {"slug": "bitcoin", "topic": "Bitcoin", "start": START, "end": END, "evidence": rows, "api": api}
+        report = "# Last30 – Bitcoin\n\n## Narativy\n\nPůvodní narativ.\n\n## Mapa sentimentu\n\nRozdíl."
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            legacy = publish(data, report, root=root)
+            self.assertEqual(legacy.as_posix(), f"output/articles/last30-bitcoin-{END}.md")
+            snapshot = root / "memory/topics/last30-bitcoin.md"
+            legacy_files = ((root / legacy).read_bytes(), snapshot.read_bytes())
+            for days in research.SETTINGS_PERIODS:
+                stem = "last30-bitcoin" if days == 30 else f"last30-{days}d--bitcoin"
+                dated = {**data, "days": days, "start": research.dates.get_date_range(days, END)[0]}
+                period_report = report if days == 30 else report.replace("Původní narativ.", f"Údaj za {days} dní.")
+                target = publish(dated, period_report, root=root)
+                self.assertEqual(target.as_posix(), f"output/articles/{stem}-{END}.md")
+                memory = root / f"memory/topics/{stem}.md"
+                self.assertIn(f"start: {dated['start']}", memory.read_text(encoding="utf-8"))
+                if days != 30:
+                    self.assertIn(f"Údaj za {days} dní.", memory.read_text(encoding="utf-8"))
+            self.assertEqual(((root / legacy).read_bytes(), snapshot.read_bytes()), legacy_files)
+            with self.assertRaises(ValueError):
+                publish({**data, "days": "../7"}, report, root=root)
 
     def test_publisher_counts_actual_evidence_and_pairs_headline_with_parent(self):
         comment = "https://news.ycombinator.com/item?id=50755183"

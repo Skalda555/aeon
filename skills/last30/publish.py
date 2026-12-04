@@ -7,7 +7,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from research import EVIDENCE, ROOT
+from research import DEFAULT_DAYS, EVIDENCE, ROOT, report_stem
 
 MAX_REPORT_BYTES = 96_000
 HISTORY_SECTIONS = ("Narativy", "Mapa sentimentu", "Otevřené otázky")
@@ -139,8 +139,9 @@ def update_snapshot(snapshot, evidence, report):
 def publish(evidence, markdown, dispatch_id="", root=ROOT):
     if "error" in evidence:
         return None
-    slug, end = evidence["slug"], evidence["end"]
-    if not re.fullmatch(r"[a-z0-9-]{1,160}", slug) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", end):
+    stem = report_stem(evidence["slug"], evidence.get("days", DEFAULT_DAYS))
+    end = evidence["end"]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", end):
         raise ValueError("Invalid report identity")
     if not isinstance(markdown, str) or not markdown.strip() or len(markdown.encode("utf-8")) > MAX_REPORT_BYTES:
         raise ValueError("Missing or oversized Last30 report")
@@ -157,9 +158,9 @@ def publish(evidence, markdown, dispatch_id="", root=ROOT):
         f"- Rezervováno v tomto běhu: {api['reservedMicroUsd'] / 1_000_000:.6f} USD.\n"
         f"- Orientační cena úspěšných odpovědí: {api['estimatedMicroUsd'] / 1_000_000:.6f} USD.\n"
     )
-    target = Path("output") / "articles" / f"last30-{slug}-{end}.md"
+    target = Path("output") / "articles" / f"{stem}-{end}.md"
     atomic_write(root / target, report)
-    update_snapshot(root / "memory" / "topics" / f"last30-{slug}.md", evidence, report)
+    update_snapshot(root / "memory" / "topics" / f"{stem}.md", evidence, report)
     return target
 
 

@@ -1,6 +1,8 @@
 # Last 30 Days v Aeonu
 
-V Aeon HQ otevřete **Last30 → Skill settings**. Vyberte zdroj pro X, limit 1–200 příspěvků a měsíční rozpočet v USD. S rozpočtem 0 USD fungují veřejné zdroje, cache a omezený WebSearch, pokud ho harness nabízí. Identifikátor `last30`, téma, přepínače `--quick` a `--days=N`, plánování a výstupní adresáře jsou stejné jako dříve. `--quick` snižuje počet dalších zdrojů a délku reportu, X má samostatný limit.
+V Aeon HQ otevřete **Last30 → Skill settings**. V poli **Research period** vyberte 7, 14, 30, 60 nebo 90 dní. Výchozí hodnota je 30 dní. Ruční a plánované běhy používají uloženou hodnotu. Pokud zadání už obsahuje `--days=N` (1 až 90), má pro daný běh přednost. Délka období nemění plný režim sběru ani strukturu reportu. Přepínač `--quick` dál snižuje počet dalších zdrojů a délku reportu. X má samostatný limit 1–200 příspěvků a měsíční rozpočet v USD. S rozpočtem 0 USD fungují veřejné zdroje, cache a omezený WebSearch, pokud ho harness nabízí.
+
+Režim 30 dní dál používá dosavadní názvy reportů a snímků i dosavadní cache. Ostatní období mají vlastní cache a soubory s názvy ve tvaru `last30-14d--bitcoin-2026-12-04.md` v `output/articles` a `last30-14d--bitcoin.md` v `memory/topics`. Srovnání vychází z předchozího snímku stejného tématu a délky.
 
 ## Konfigurace TwitterAPI.io
 
