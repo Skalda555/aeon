@@ -182,11 +182,13 @@ case "$H" in
         chmod 600 "$HOME/.codex/auth.json" || true
         echo "codex: restored ChatGPT login" ;;
       native-key)
-        # OPENAI_API_KEY in env → codex's built-in `openai` provider (its
-        # default), on codex's default model. No OpenRouter block.
+        need OPENAI_API_KEY "the OpenAI API key"
         cat > "$HOME/.codex/config.toml" <<'TOML'
 model_reasoning_effort = "medium"
+cli_auth_credentials_store = "file"
 TOML
+        # Codex's built-in provider reads the CLI auth store.
+        printf '%s\n' "$OPENAI_API_KEY" | codex login --with-api-key
         echo "codex: OpenAI API key" ;;
       *)
         # wire_api MUST be "responses": codex 0.144.6 removed "chat" ("no longer

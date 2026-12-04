@@ -131,16 +131,37 @@ run_once() {
   # stdin </dev/null: pi blocks until the timeout while stdin is an open pipe.
   # `--` ends option parsing (0.99+), so a prompt that starts with "-" is text.
   pi -p "${ARGS[@]}" -- "$prompt" < /dev/null > "$events"
-  local rc=$?
+  local rc=$? last_assistant stop_reason
   jq -cR 'fromjson? // empty' "$events" > "$clean"
-  TEXT=$(jq -rs '
-    [.[] | select(.type == "message_end") | (.message // {})
-         | select((.role // "") == "assistant")
-         | (.content
-            | if type == "string" then .
-              elif type == "array" then (map(.text // "") | join(""))
-              else tostring end)]
-    | last // ""' "$clean")
+  last_assistant=$(jq -cs '
+    [.[] | select(.type == "message_end" and .message.role == "assistant") | .message]
+    | last // {}' "$clean")
+  stop_reason=$(jq -r '.stopReason // ""' <<<"$last_assistant")
+  case "$stop_reason" in
+    error)
+      if jq -e '(.errorMessage | strings) | test("\\b401\\b|unauthenticated|unauthorized"; "i")' \
+        >/dev/null <<<"$last_assistant"; then
+        echo "pi model request failed (authentication rejected)" >&2
+      else
+        echo "pi model request failed" >&2
+      fi
+      return 3 ;;
+    aborted)
+      echo "pi model request was aborted" >&2
+      return 3 ;;
+  esac
+  if [ "$rc" -ne 0 ]; then
+    echo "pi exited with status $rc" >&2
+    return "$rc"
+  fi
+  TEXT=$(jq -r '.content
+    | if type == "string" then .
+      elif type == "array" then (map(.text // "") | join(""))
+      else "" end' <<<"$last_assistant")
+  if [[ ! "$TEXT" =~ [^[:space:]] ]]; then
+    echo "pi run produced no assistant text" >&2
+    return 3
+  fi
   # Usage is per LLM call: pi puts it on EVERY assistant message_end (one per
   # turn of the agent loop), so the run's total is the SUM over all of them.
   # Taking only the last one reported a single turn's tokens and cost for a
@@ -165,23 +186,12 @@ run_once() {
   COST=$(jq -r '.cost // empty' <<<"$usage")
   [ -n "$COST" ] && COST=$(pi_cost_fmt "$COST")
   SID=$(jq -rs '[.[] | select(.type == "session") | (.id // empty)] | first // ""' "$clean")
-  DONE=$(jq -s '[.[] | select(.type == "agent_end")] | length' "$clean")
-  return $rc
 }
 
 PROMPT="$(cat "$RH_PROMPT_FILE")"
 [ -n "${RH_JSON_SCHEMA:-}" ] && PROMPT="${PROMPT}$(schema_prompt_suffix "$RH_JSON_SCHEMA")"
 
-run_once "$PROMPT"
-rc=$?
-if [ $rc -ne 0 ] && [ -z "${TEXT:-}" ]; then
-  echo "pi exited $rc with no output" >&2
-  exit $rc
-fi
-if [ "${DONE:-0}" -eq 0 ] && [ -z "$TEXT" ]; then
-  echo "pi run ended without agent_end and produced no output" >&2
-  exit 3
-fi
+run_once "$PROMPT" || exit $?
 
 # structured output: validate; one corrective retry
 if [ -n "${RH_JSON_SCHEMA:-}" ]; then
@@ -190,7 +200,7 @@ if [ -n "${RH_JSON_SCHEMA:-}" ]; then
     echo "structured output failed validation — retrying once" >&2
     # The retry is a second billed pi run: add its usage to the first one's.
     P_TIN=$TIN P_TOUT=$TOUT P_TCR=$TCR P_TCC=$TCC P_COST=$COST
-    run_once "${PROMPT}$(schema_retry_suffix)" || true
+    run_once "${PROMPT}$(schema_retry_suffix)" || exit $?
     TIN=$((P_TIN + TIN)) TOUT=$((P_TOUT + TOUT)) TCR=$((P_TCR + TCR)) TCC=$((P_TCC + TCC))
     if [ -n "$P_COST" ] || [ -n "$COST" ]; then
       COST=$(pi_cost_fmt "$(awk -v a="${P_COST:-0}" -v b="${COST:-0}" 'BEGIN { printf "%.10f", a + b }')")

@@ -99,6 +99,30 @@ ENV_OUT=$(run_pi "$TMP/nousage.jsonl")
 [ "$(got .usage.input_tokens):$(got .usage.output_tokens)" = "0:0" ] && [ "$(got 'has("total_cost_usd")')" = false ] \
   && ok "no usage reported -> zeros, no cost key" || bad "no-usage envelope: $ENV_OUT"
 
+cat > "$TMP/provider-error.jsonl" <<'JSONL'
+{"type":"message_end","message":{"role":"assistant","content":[],"stopReason":"error","errorMessage":"401 Unauthorized: sensitive provider details"}}
+{"type":"agent_end","messages":[]}
+JSONL
+cat > "$TMP/empty.jsonl" <<'JSONL'
+{"type":"message_end","message":{"role":"assistant","content":"  \n","stopReason":"stop"}}
+{"type":"agent_end","messages":[]}
+JSONL
+if ENV_OUT=$(run_pi "$TMP/provider-error.jsonl"); then
+  bad "provider error must fail even though pi exited zero"
+elif [ -z "$ENV_OUT" ] && grep -q 'pi model request failed (authentication rejected)' "$TMP/stderr" \
+  && ! grep -q 'sensitive provider details' "$TMP/stderr"; then
+  ok "provider authentication error is reported without exposing provider details"
+else
+  bad "expected a safe authentication diagnostic"
+fi
+if ENV_OUT=$(run_pi "$TMP/empty.jsonl"); then
+  bad "agent_end without assistant text must fail"
+elif [ -z "$ENV_OUT" ] && grep -q 'produced no assistant text' "$TMP/stderr"; then
+  ok "agent_end without assistant text is rejected"
+else
+  bad "expected a missing assistant text diagnostic"
+fi
+
 # The structured-output retry is a second billed run: its usage adds on top.
 cat > "$TMP/bad-json.jsonl" <<'JSONL'
 {"type":"message_end","message":{"role":"assistant","content":"not json","usage":{"input":100,"output":10,"cost":{"total":0.001}}}}
