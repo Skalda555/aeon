@@ -65,7 +65,20 @@ ARGS=(-p - --output-format json --permission-mode default)
 ARGS+=(--add-dir /tmp)
 [ -n "${RUNNER_TEMP:-}" ] && [ "$RUNNER_TEMP" != /tmp ] && ARGS+=(--add-dir "$RUNNER_TEMP")
 [ -n "${RH_MODEL:-}" ] && ARGS+=(--model "$RH_MODEL")
-[ -n "${RH_ALLOWED_TOOLS:-}" ] && ARGS+=(--allowedTools "$RH_ALLOWED_TOOLS")
+ALLOWED_TOOLS="${RH_ALLOWED_TOOLS:-}"
+if [ "${AEON_LAST30_ANALYSIS:-}" = 1 ] && [ "${RH_MODE:-}" = read-only ] &&
+   [[ ",$ALLOWED_TOOLS," == *,WebSearch,* ]] && [ "${RH_NO_TOOLS:-}" != 1 ]; then
+  # Native hosted fetch, limited to public research domains. No shell or MCP.
+  ARGS+=(--tools "Read,Glob,Grep,WebSearch,WebFetch" --strict-mcp-config)
+  for domain in www.reddit.com old.reddit.com news.ycombinator.com hn.algolia.com \
+                polymarket.com gamma-api.polymarket.com kalshi.com external-api.kalshi.com \
+                arxiv.org export.arxiv.org www.bis.org www.ecb.europa.eu economics.mit.edu \
+                apnews.com www.reuters.com substack.com openai.com www.anthropic.com \
+                blog.cloudflare.com solana.com www.anza.xyz www.coinbase.com; do
+    ALLOWED_TOOLS+=",WebFetch(domain:$domain)"
+  done
+fi
+[ -n "$ALLOWED_TOOLS" ] && ARGS+=(--allowedTools "$ALLOWED_TOOLS")
 # Blocked MCP tools (run-harness --disallowed-tools): a deny wins over the
 # mcp__<srv> allow, so the rest of that server stays usable.
 [ -n "${RH_DISALLOWED_TOOLS:-}" ] && ARGS+=(--disallowedTools "$RH_DISALLOWED_TOOLS")

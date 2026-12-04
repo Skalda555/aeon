@@ -107,6 +107,7 @@ grep -q "grep '^::warning::claude denied' /tmp/harness-stderr.txt" .github/workf
 mkdir -p "$TMP/bin"
 cat > "$TMP/bin/claude" <<'SH'
 #!/usr/bin/env bash
+printf '%s\n' "$@" > "$FAKE_CLAUDE_ARGS"
 cat >/dev/null
 cat "$FAKE_CLAUDE_OUT"
 SH
@@ -114,7 +115,7 @@ chmod +x "$TMP/bin/claude"
 printf 'do the thing' > "$TMP/prompt"
 run_claude() {
   mkdir -p "$TMP/rh"
-  FAKE_CLAUDE_OUT="$1" PATH="$TMP/bin:$PATH" RH_LIB="$ROOT/harness-adapter/lib" \
+  FAKE_CLAUDE_OUT="$1" FAKE_CLAUDE_ARGS="$TMP/claude-args" PATH="$TMP/bin:$PATH" RH_LIB="$ROOT/harness-adapter/lib" \
     RH_TMPDIR="$TMP/rh" RH_PROMPT_FILE="$TMP/prompt" RH_MODE=read-only \
     bash harness-adapter/adapters/claude.sh 2>"$TMP/stderr" >"$TMP/stdout"
 }
@@ -144,6 +145,24 @@ grep -q '::warning::' "$TMP/stderr" && bad "no warning without denials" || pass 
 jq -cn '{type:"result", result:"done", usage:{}}' > "$TMP/nofield.json"
 run_claude "$TMP/nofield.json"
 grep -q '::warning::' "$TMP/stderr" && bad "no warning when the field is absent" || pass "no warning when the field is absent"
+
+AEON_LAST30_ANALYSIS=1 RH_ALLOWED_TOOLS=Read,Glob,Grep,WebSearch run_claude "$TMP/clean.json"
+TOOLS=$(sed -n '/^--tools$/{n;p;}' "$TMP/claude-args")
+ALLOW=$(sed -n '/^--allowedTools$/{n;p;}' "$TMP/claude-args")
+[ "$TOOLS" = Read,Glob,Grep,WebSearch,WebFetch ] \
+  && grep -q 'WebFetch(domain:hn.algolia.com)' <<<"$ALLOW" \
+  && grep -q 'WebFetch(domain:external-api.kalshi.com)' <<<"$ALLOW" \
+  && ! grep -Eq '(^|,)WebFetch(,|$)' <<<"$ALLOW" \
+  && grep -qx -- '--strict-mcp-config' "$TMP/claude-args" \
+  && pass "Last30 grants scoped hosted reads without shell or MCP" || bad "Last30 hosted research tool scope"
+
+AEON_LAST30_ANALYSIS=1 RH_ALLOWED_TOOLS=Read run_claude "$TMP/clean.json"
+! grep -q WebFetch "$TMP/claude-args" \
+  && pass "Last30 scoring does not gain hosted research tools" || bad "Last30 scoring gained WebFetch"
+
+AEON_LAST30_ANALYSIS=0 RH_ALLOWED_TOOLS=Read,Glob,Grep,WebSearch run_claude "$TMP/clean.json"
+! grep -q WebFetch "$TMP/claude-args" \
+  && pass "other skills do not gain hosted fetch" || bad "other skills gained WebFetch"
 
 echo "---"
 [ "$fail" = "0" ] && echo "ALL PASS" || echo "SOME FAILED"
