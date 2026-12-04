@@ -13,7 +13,7 @@ Pro Xquik použijte `XQUIK_API_KEY`, pro TwexAPI `TWEXAPI_KEY`. Pro přímé vyh
 
 ## Metodika reportu
 
-V plném režimu doplňuje veřejný sběr komentáře z Hacker News a po dostupném širokém hledání na Redditu zkouší nejvýše dvě nalezené komunity a dvě relevantní vlákna. Quick tento doplňující sběr přeskočí. Výběr rozkládá relevantní položky mezi zastoupené platformy a týdny. Shodný cílový článek dostane společný identifikátor. Jednotlivé názory v diskusích zůstávají dohledatelné přes přímé odkazy.
+V plném režimu doplňuje veřejný sběr komentáře z Hacker News ve dvou částech období. Po dostupném širokém hledání na Redditu zkouší nejvýše dvě nalezené komunity a dvě relevantní vlákna. Quick tento doplňující sběr přeskočí. Výběr rozkládá relevantní položky mezi zastoupené platformy a týdny. V rámci platformy zachovává komentáře vedle příspěvků. Shodný cílový článek dostane společný identifikátor. Jednotlivé názory v diskusích zůstávají dohledatelné přes přímé odkazy.
 
 Analýza upřednostňuje doložené rozpory mezi platformami a využívá GitHub, arXiv, Yahoo Finance, StockTwits, YouTube a predikční trhy podle tématu. Běžný WebSearch může doplnit datované výsledky k delším analýzám, primárním datům a kritice. Provádí nejvýše dva dotazy v quick a čtyři v plném režimu, bez otevírání URL výsledků. Report začíná verdiktem, časovým oknem a případnými mezerami. Obsahuje narativy s citacemi, historické změny, mapu sentimentu, menšinový pohled, datové body, jednotlivé signály, výrazné hlasy a otevřené otázky. Trhy se zařazují při relevanci.
 

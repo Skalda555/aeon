@@ -9,7 +9,7 @@ import time
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import budget
@@ -240,11 +240,14 @@ def coverage_order(rows, start):
     for row in rows:
         platform = platform_name(row)
         week = (date.fromisoformat(row["date"]) - start).days // 7 if row["date"] else None
-        bucket = (platform, week)
+        discussion = row.get("kind") == "komentář"
+        bucket = (platform, week, discussion)
         platforms[platform].append((week_slots[bucket], row))
         week_slots[bucket] += 1
     interleaved = [(slot, row) for batch in platforms.values()
-                   for slot, (_, row) in enumerate(sorted(batch, key=lambda item: item[0]))]
+                   for slot, (_, row) in enumerate(sorted(batch, key=lambda item: (
+                       item[0], not item[1]["text"], -item[1]["relevance"],
+                   )))]
     return [row for _, row in sorted(interleaved, key=lambda item: (item[0], -item[1]["relevance"]))]
 
 
@@ -273,14 +276,24 @@ def research(value, env, cache):
         tasks = {name: pool.submit(source_result, lambda search=search: search(topic, start, end))
                  for name, search in PLATFORMS.items()}
         tasks["YouTube"] = pool.submit(source_result, lambda: sources.youtube(topic, start, end, env.get("YOUTUBE_API_KEY")))
-        hn_comments = None if quick else pool.submit(source_result, lambda: sources.hn(topic, start, end, comments=True))
+        hn_comments = []
+        if not quick:
+            first, last = date.fromisoformat(start), date.fromisoformat(end)
+            middle = first + (last - first) // 2
+            windows = [(start, middle.isoformat())]
+            if middle < last:
+                windows.append(((middle + timedelta(days=1)).isoformat(), end))
+            hn_comments = [pool.submit(source_result, lambda a=a, b=b: sources.hn(topic, a, b, comments=True))
+                           for a, b in windows]
         x_task = pool.submit(x_result, settings, topic, start, end, env, cache)
         for name, future in tasks.items():
             state, rows = future.result()
             status[name] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
             gathered.extend(rows)
         if hn_comments:
-            state, rows = hn_comments.result()
+            batches = [task.result() for task in hn_comments]
+            state = ", ".join(sorted({state for state, _ in batches}))
+            rows = [row for _, batch in batches for row in batch]
             status["Hacker News (komentáře)"] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
             gathered.extend(rows)
         if status.get("Reddit", {}).get("stav") == "HTTP 403":

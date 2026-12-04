@@ -115,7 +115,9 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(report["api"]["reservedMicroUsd"], 0)
         scoped.assert_called_once_with("Bitcoin ETF", START, END, "Bitcoin")
         comments.assert_called_once_with(post)
-        hacker_news.assert_called_once_with("Bitcoin ETF", START, END, comments=True)
+        self.assertEqual(hacker_news.call_count, 2)
+        self.assertEqual({call.args[1:] for call in hacker_news.call_args_list},
+                         {(START, "2026-11-18"), ("2026-11-19", END)})
         reserve.assert_not_called()
         paid.assert_not_called()
 
