@@ -23,15 +23,15 @@
     "last_failed": "2026-12-04T05:57:10Z"
   },
   "last30": {
-    "last_status": "failed",
-    "last_success": "2026-12-03T21:44:25Z",
-    "total_runs": 17,
-    "total_successes": 5,
+    "last_status": "success",
+    "last_success": "2026-12-04T11:18:53Z",
+    "total_runs": 18,
+    "total_successes": 6,
     "total_failures": 12,
-    "consecutive_failures": 6,
-    "success_rate": 0.29,
-    "last_error": "codex: codex exited 1: {\"type\":\"thread.started\",\"thread_id\":\"01a240bd-d074-7b63-96fa-6e4a6983a554\"} {\"type\":\"turn.started\"} {\"type\":\"error\",\"messag",
-    "last_quality_score": 4,
+    "consecutive_failures": 0,
+    "success_rate": 0.33,
+    "last_error": null,
+    "last_quality_score": 2,
     "last_failed": "2026-12-04T11:08:45Z"
   },
   "fleet-control": {
