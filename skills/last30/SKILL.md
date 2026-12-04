@@ -147,10 +147,10 @@ Use only comparable windows and source coverage. A same-window rerun is a differ
 
 ### 9. Write the report
 
-Return the complete report in Czech. Preserve proper names and label translations of short direct quotes. Use this structure:
+Return the complete report in Czech. Use the exact `title` from the evidence as the top-level heading. Preserve proper names and label translations of short direct quotes. Use this structure:
 
 ```markdown
-# Last 30 Days – <téma>
+# <title>
 
 Období: <od–do>
 

@@ -7,7 +7,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from research import DEFAULT_DAYS, EVIDENCE, ROOT, report_stem
+from research import DEFAULT_DAYS, EVIDENCE, ROOT, display_title, report_stem
 
 MAX_REPORT_BYTES = 96_000
 HISTORY_SECTIONS = ("Narativy", "Mapa sentimentu", "Otevřené otázky")
@@ -98,7 +98,7 @@ def atomic_write(path, text):
         Path(temporary).unlink(missing_ok=True)
 
 
-def update_snapshot(snapshot, evidence, report):
+def update_snapshot(snapshot, evidence, report, title):
     rows = [row for row in evidence.get("evidence", [])
             if isinstance(row, dict) and row.get("date") and row.get("text")
             and row["text"] != "[úryvek vyřazen bezpečnostním filtrem]"]
@@ -131,7 +131,7 @@ def update_snapshot(snapshot, evidence, report):
     start = evidence.get("start", "")
     if not isinstance(start, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start):
         start = evidence["end"]
-    atomic_write(snapshot, f"---\ntitle: {json.dumps(evidence['topic'], ensure_ascii=False)}\n"
+    atomic_write(snapshot, f"---\ntitle: {json.dumps(title, ensure_ascii=False)}\n"
                  f"timestamp: {evidence['end']}T00:00:00Z\nstart: {start}\n"
                  f"coverage: {json.dumps(sorted(coverage), ensure_ascii=False)}\n---\n\n{summary}\n")
 
@@ -139,7 +139,8 @@ def update_snapshot(snapshot, evidence, report):
 def publish(evidence, markdown, dispatch_id="", root=ROOT):
     if "error" in evidence:
         return None
-    stem = report_stem(evidence["slug"], evidence.get("days", DEFAULT_DAYS))
+    days = evidence.get("days", DEFAULT_DAYS)
+    stem = report_stem(evidence["slug"], days)
     end = evidence["end"]
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", end):
         raise ValueError("Invalid report identity")
@@ -148,6 +149,9 @@ def publish(evidence, markdown, dispatch_id="", root=ROOT):
     report = report_sources(sanitize(markdown), evidence.get("evidence", []), evidence.get("sources", {}))
     if not report:
         raise ValueError("Empty sanitized Last30 report")
+    title = display_title(evidence["topic"], days)
+    body = re.sub(r"\A# [^\n]*(?:\n+|$)", "", report, count=1)
+    report = f"# {sanitize(title)}\n\n{body}".rstrip()
     if re.fullmatch(r"chain-[a-f0-9]{32}", dispatch_id):
         report += f"\n\nIdentifikátor řetězce: `{dispatch_id}`"
     api = evidence["api"]
@@ -160,7 +164,7 @@ def publish(evidence, markdown, dispatch_id="", root=ROOT):
     )
     target = Path("output") / "articles" / f"{stem}-{end}.md"
     atomic_write(root / target, report)
-    update_snapshot(root / "memory" / "topics" / f"{stem}.md", evidence, report)
+    update_snapshot(root / "memory" / "topics" / f"{stem}.md", evidence, report, title)
     return target
 
 

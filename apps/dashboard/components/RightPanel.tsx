@@ -45,6 +45,7 @@ export function RightPanel({
 }: RightPanelProps) {
   const [rightTab, setRightTab] = useState<'feed' | 'runs' | 'analytics'>('feed')
   const [selectedRun, setSelectedRun] = useState<Run | null>(null)
+  const [selectedRunTitle, setSelectedRunTitle] = useState('')
   const [runLogs, setRunLogs] = useState('')
   const [runSummary, setRunSummary] = useState('')
   const [logsLoading, setLogsLoading] = useState(false)
@@ -70,6 +71,7 @@ export function RightPanel({
 
   const viewRunLogs = async (run: Run) => {
     setSelectedRun(run)
+    setSelectedRunTitle(runName(run))
     setRunLogs('')
     setRunSummary('')
     setShowFullLogs(false)
@@ -79,6 +81,7 @@ export function RightPanel({
       const r = await fetch(`/api/runs/${run.id}/logs`)
       if (r.ok) {
         const d = (await r.json()) as RunLogs
+        if (d.title.startsWith('Last ') && /^skill:\s*last30\b/.test(run.workflow)) setSelectedRunTitle(d.title)
         setRunSummary(d.summary || '')
         setRunLogs(d.logs || '')
       }
@@ -282,7 +285,7 @@ export function RightPanel({
                       <path d="M10 3.5 5.5 8l4.5 4.5" />
                     </svg>
                   </IconButton>
-                  <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{runName(selectedRun)}</span>
+                  <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{selectedRunTitle}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 px-1 pb-3">
                   <RunStatus run={selectedRun} />

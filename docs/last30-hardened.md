@@ -4,6 +4,8 @@ V Aeon HQ otevřete **Last30 → Skill settings**. V poli **Research period** vy
 
 Režim 30 dní dál používá dosavadní názvy reportů a snímků i dosavadní cache. Ostatní období mají vlastní cache a soubory s názvy ve tvaru `last30-14d--bitcoin-2026-12-04.md` v `output/articles` a `last30-14d--bitcoin.md` v `memory/topics`. Srovnání vychází z předchozího snímku stejného tématu a délky.
 
+Zobrazovaný název vychází z období a tématu, například **Last 14 Days – AI Bubble**. Tento název používá nadpis reportu, snímek historie a notifikace. Aeon HQ, CLI, plánovač a řetězce ho mohou předat jako zobrazované jméno do GitHub Actions. Při ručním spuštění přímo na GitHubu se název po zpracování objeví v souhrnu běhu.
+
 ## Konfigurace TwitterAPI.io
 
 1. V [TwitterAPI.io](https://twitterapi.io/) vytvořte klíč určený pro Aeon.

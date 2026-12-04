@@ -616,13 +616,14 @@ async function runSkillInner(
   }
   if (last30Evidence) {
     try {
-      await runLast30Python(
+      const report = await runLast30Python(
         repoRoot,
         analysisEnv,
         "publish.py",
         ["--local"],
         JSON.stringify({ evidence: last30Evidence, report: text }),
       );
+      text = readFileSync(join(repoRoot, report.trim()), "utf-8");
     } catch {
       return fail("Last30 completed analysis but could not publish the report.");
     }

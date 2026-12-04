@@ -49,6 +49,7 @@ class ResearchTests(unittest.TestCase):
                     hn.reset_mock()
                     data = research.research("Bitcoin ETF", {}, {})
                     self.assertEqual((data["days"], data["quick"]), (days, False))
+                    self.assertEqual(data["title"], f"Last {days} Days – Bitcoin ETF")
                     self.assertEqual((data["start"], data["end"]), fixed_dates(days, END))
                     self.assertEqual(hn.call_count, 2)
                     self.assertIn("Hacker News (komentáře)", data["sources"])
@@ -287,10 +288,16 @@ class ResearchTests(unittest.TestCase):
                 period_report = report if days == 30 else report.replace("Původní narativ.", f"Údaj za {days} dní.")
                 target = publish(dated, period_report, root=root)
                 self.assertEqual(target.as_posix(), f"output/articles/{stem}-{END}.md")
+                title = f"Last {days} Days – Bitcoin"
+                text = (root / target).read_text(encoding="utf-8")
+                self.assertEqual(text.splitlines()[0], f"# {title}")
+                self.assertNotIn("# Last30 – Bitcoin", text)
                 memory = root / f"memory/topics/{stem}.md"
-                self.assertIn(f"start: {dated['start']}", memory.read_text(encoding="utf-8"))
+                snapshot_text = memory.read_text(encoding="utf-8")
+                self.assertIn(f'title: "{title}"', snapshot_text)
+                self.assertIn(f"start: {dated['start']}", snapshot_text)
                 if days != 30:
-                    self.assertIn(f"Údaj za {days} dní.", memory.read_text(encoding="utf-8"))
+                    self.assertIn(f"Údaj za {days} dní.", snapshot_text)
             self.assertEqual(((root / legacy).read_bytes(), snapshot.read_bytes()), legacy_files)
             with self.assertRaises(ValueError):
                 publish({**data, "days": "../7"}, report, root=root)

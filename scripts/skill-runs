@@ -59,7 +59,7 @@ fi
 
 # Parse into a compact JSON array
 DATA=$(echo "$RUNS" | jq -s '[.[] | {
-  skill: (.name | ltrimstr("skill: ")),
+  skill: (.name | ltrimstr("skill: ") | sub("^last30 \\(Last [0-9]+ Days? – .*"; "last30")),
   status: .status,
   conclusion: (.conclusion // "pending"),
   created: .created_at,
