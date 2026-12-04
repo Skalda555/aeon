@@ -28,7 +28,7 @@ def sanitize(markdown):
     return re.sub(r"(?m)^( {0,3})&gt; ", r"\1> ", markdown).strip()
 
 
-def report_sources(report, rows):
+def report_sources(report, rows, statuses):
     rows_by_url = {row["url"].rstrip("/"): row for row in rows
                    if isinstance(row, dict) and isinstance(row.get("url"), str) and row.get("source")}
     headline_urls = {row["headline_url"].rstrip("/") for row in rows_by_url.values()
@@ -54,7 +54,7 @@ def report_sources(report, rows):
         return report
 
     report = re.sub(r"(?m)^(Období:[^\n]*?)\s*·\s*Použito [^.\n]+\.[ \t]*", r"\1. ", report)
-    report = re.sub(r"(?m)^\*\*(?:Vzorek evidence|Evidence kolektoru):\*\*[^\n]*\n?", "", report)
+    report = re.sub(r"(?m)^(?:- )?\*\*(?:Vzorek evidence|Evidence kolektoru):\*\*[^\n]*\n?", "", report)
     body, footer = re.split(r"(?m)^" + re.escape(SOURCES_HEADING) + r"$", report, maxsplit=1)
     cited = {url.rstrip("/") for _, url in LINK.findall(body)}
     web_links = {}
@@ -75,6 +75,9 @@ def report_sources(report, rows):
                  f"a počet platforem {len(platforms)}.")
     if counts_text:
         collector += f" {counts_text}."
+    availability = " · ".join(f"{name} ({info['stav']})" for name, info in statuses.items())
+    if availability:
+        collector += f"\n\n**Dostupnost kolektoru.** {availability}."
     web = f"{WEB_LABEL} {len(web_links)}."
     if web_links:
         web += " " + " · ".join(web_links.values())
@@ -141,7 +144,7 @@ def publish(evidence, markdown, dispatch_id="", root=ROOT):
         raise ValueError("Invalid report identity")
     if not isinstance(markdown, str) or not markdown.strip() or len(markdown.encode("utf-8")) > MAX_REPORT_BYTES:
         raise ValueError("Missing or oversized Last30 report")
-    report = report_sources(sanitize(markdown), evidence.get("evidence", []))
+    report = report_sources(sanitize(markdown), evidence.get("evidence", []), evidence.get("sources", {}))
     if not report:
         raise ValueError("Empty sanitized Last30 report")
     if re.fullmatch(r"chain-[a-f0-9]{32}", dispatch_id):

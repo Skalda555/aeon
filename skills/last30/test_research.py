@@ -223,13 +223,14 @@ class ResearchTests(unittest.TestCase):
             {"source": "Reddit (webový index)", "url": "https://www.reddit.com/r/Bitcoin/comments/abc/"},
         ]
         data = {"slug": "bitcoin", "topic": "Bitcoin", "end": END, "evidence": evidence,
+                "sources": {"Reddit": {"stav": "HTTP 403"}, "Reddit (webový index)": {"stav": "HTTP 429"}},
                 "api": dict(provider="web", requests=0, pages=0, postsFetched=0,
                             reservedMicroUsd=0, estimatedMicroUsd=0)}
         report = (
             "# Last 30 Days – Bitcoin\n\nObdobí: 4. 11.–4. 12. 2026 · Použito 5 platforem a 4 doplňkové výsledky WebSearch. "
             "Pokrytí je omezené.\n\n## Narativy\n\n"
             f"[HN: titulek]({comment}), [HN: komentář]({comment}), [HN: komentář]({headline}), [AP]({article}).\n\n"
-            "## Datové body\n\n**Vzorek evidence:** 34 položek.\n\n## Zdroje a spotřeba API\n\n"
+            "## Datové body\n\n- **Vzorek evidence:** 34 položek.\n\n## Zdroje a spotřeba API\n\n"
             f"**Evidence kolektoru:** 34 položek.\n\n**Doplněné výsledky WebSearch:** 7 výsledků. "
             f"[AP]({article}), [AP znovu]({article}), [Nepoužitý odkaz]({unused}), [Z kolektoru]({comment})."
         )
@@ -245,6 +246,8 @@ class ResearchTests(unittest.TestCase):
         self.assertNotIn("4 doplňkové výsledky", result)
         self.assertNotIn(unused, result)
         self.assertIn("Pokrytí je omezené", result)
+        self.assertIn("Reddit (HTTP 403)", result)
+        self.assertIn("Reddit (webový index) (HTTP 429)", result)
 
     def test_bitcoin_replay_compares_czech_reports_on_identical_evidence(self):
         fixture_path = research.ROOT / "docs" / "examples" / "last30-bitcoin-evidence.json"
