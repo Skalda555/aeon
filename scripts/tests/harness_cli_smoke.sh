@@ -336,7 +336,10 @@ case "$H" in
     check_envelope "$ENV_OUT" 1
     ANTHROPIC_BASE_URL="$FAKE_URL" ANTHROPIC_API_KEY=sk-ant-smoke-not-a-real-key \
       CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 DISABLE_AUTOUPDATER=1 \
-      run_harness_ro --max-turns 2 ;;
+      run_harness_ro --max-turns 2
+    AEON_LAST30_ANALYSIS=1 ANTHROPIC_BASE_URL="$FAKE_URL" ANTHROPIC_API_KEY=sk-ant-smoke-not-a-real-key \
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 DISABLE_AUTOUPDATER=1 \
+      run_harness_ro --max-turns 2 --allowed-tools "Read,Glob,Grep,WebSearch" ;;
   codex)
     # The generated config points at OpenRouter; aim the same config at the fake.
     sed -i.bak "s#https://openrouter.ai/api/v1#$FAKE_URL/api/v1#" "$HOME/.codex/config.toml"

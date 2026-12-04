@@ -275,6 +275,14 @@ class ResearchTests(unittest.TestCase):
         expected = ["Verdikt", "Co se změnilo", "Pět hlavních zjištění", "Narativy", "Menšinový pohled",
                     "Mapa sentimentu", "Datové body", "Samostatné signály", "Výrazné hlasy", "Predikční trhy",
                     "Otevřené otázky", "Fakta, interpretace a spekulace", "Praktická relevance", "Zdroje a spotřeba API"]
+        skill = Path(__file__).with_name("SKILL.md").read_text(encoding="utf-8")
+        instructions, template = skill.split("```markdown\n", 1)
+        report_template, remainder = template.split("```", 1)
+        self.assertEqual(re.findall(r"^## (.+)$", report_template, re.M), expected)
+        steps = re.findall(r"^### (\d+)\. ", instructions + remainder, re.M)
+        self.assertEqual(steps, [str(number) for number in range(11)])
+        self.assertIn("mode: read-only", skill)
+        self.assertNotRegex(skill, r"XAI_API_KEY|api\.x\.ai")
         self.assertEqual(re.findall(r"^## (.+)$", restored, re.M), expected)
         self.assertEqual(len(re.findall(r"^## (.+)$", baseline, re.M)), 7)
         urls = {row["url"]: row["text"] for row in selected}
