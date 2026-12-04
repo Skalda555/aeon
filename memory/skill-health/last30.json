@@ -1,10 +1,10 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T16:32:59Z",
-  "quality_score": 4,
-  "assessment": "Substantive, well-structured Czech report on the 30-day AI-bubble narrative across X, HN, Polymarket, and web, with explicit coverage limits (Reddit 403, unopened CFA/Fortune pages, cached X) and per-claim source links; minor weaknesses include a loosely comparable 400x reach ratio and a divergence claim resting on a second observation the agent admits it did not make itself.",
+  "last_analyzed": "2026-12-04T17:00:45Z",
+  "quality_score": 3,
+  "assessment": "Substantive narrative analysis with source links and careful separation of evidence from interpretation, but missing X, thin Reddit coverage, and reliance on HN snippets limit cross-platform completeness and confidence.",
   "flags": [],
-  "avg_score": 3.31,
+  "avg_score": 3.29,
   "history": [
     {
       "date": "2026-11-22",
@@ -90,6 +90,13 @@
       "score": 4,
       "ts": "2026-12-04T16:32:59Z",
       "harness": "claude"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 3,
+      "ts": "2026-12-04T17:00:45Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
     }
   ]
 }
