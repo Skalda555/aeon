@@ -1,5 +1,5 @@
 {
   "provider": "twitterapi",
-  "maxPosts": 15,
+  "maxPosts": 50,
   "monthlyBudgetCents": 0
 }
