@@ -7,6 +7,10 @@ V Aeon HQ otevřete **Last30 → Skill settings**. Vyberte zdroj pro X, limit 1�
 1. V [TwitterAPI.io](https://twitterapi.io/) vytvořte klíč určený pro Aeon.
 2. V repozitáři otevřete **Settings → Secrets and variables → Actions → New repository secret**. Vložte klíč jako `TWITTERAPI_IO_KEY`.
 3. V Aeon HQ zvolte **TwitterAPI.io** a nastavte limit příspěvků i kladný rozpočet. Stejné nastavení lze verzovat v `skills/last30/settings.json`. Pole `monthlyBudgetCents` používá celé americké centy.
+
+TwitterAPI.io vyhledává v režimu `Top`. Pro běžný 30denní běh rozdělí období na pět souvislých oken v UTC a přidělí jim stejné kvóty s rozdílem nejvýše jednoho příspěvku. Případný zbytek připadne nejnovějším oknům. Okno s nulovou kvótou se přeskočí. Stránkování střídá okna a započítává jen jedinečné příspěvky z daného okna. Pokud okno neposkytne dost výsledků, jeho kvóta se jinam nepřevádí.
+
+V rámci jednoho sběru je mezi začátky požadavků nejméně šest sekund. Po HTTP 429 se stejná stránka zkusí nejvýše ještě dvakrát, s odstupy nejméně šest a dvanáct sekund. Každý pokus vyžaduje samostatnou rezervaci a podléhá stávajícím časovým a stránkovacím limitům. Dokončený výsledek režimu `Top` má vlastní klíč cache.
 4. Spusťte Last30 s veřejným tématem. V reportu zkontrolujte dostupnost X, počet výsledků a rozpočtovou rezervaci. Placené volání může provádět jen nasazený workflow na výchozí větvi. GitHub token workflow potřebuje stávající oprávnění `contents: write` pro rozpočtovou evidenci.
 
 Pro Xquik použijte `XQUIK_API_KEY`, pro TwexAPI `TWEXAPI_KEY`. Pro přímé vyhledávání na YouTube lze přidat `YOUTUBE_API_KEY` omezený na YouTube Data API v3. Volba WebSearch kontaktuje pouze vyhledávací nástroj harnessu, je-li k dispozici. Místní i webové HQ spouští stejný workflow. Samostatnou keyless diagnostiku spustíte z kořene repozitáře příkazem `python3 -ESB skills/last30/research.py 'bitcoin --quick'`.

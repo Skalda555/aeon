@@ -7,7 +7,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
@@ -29,6 +29,9 @@ POSITIVE = {"buy", "bullish", "growth", "improved", "upgrade", "success", "optim
 NEGATIVE = {"sell", "bearish", "loss", "failure", "risk", "broken", "pessimistic", "pokles", "riziko"}
 MAX_X_PAGES = 20
 X_DEADLINE_SECONDS = 120
+TWITTERAPI_WINDOWS = 5
+TWITTERAPI_REQUEST_INTERVAL = 6
+TWITTERAPI_MAX_RETRIES = 2
 
 
 def parse_topic(value):
@@ -76,6 +79,71 @@ def source_result(call):
         return "Neočekávaný formát odpovědi", []
 
 
+def twitterapi_windows(start, end, limit):
+    first, last = date.fromisoformat(start), date.fromisoformat(end)
+    days = (last - first).days + 1
+    windows = min(TWITTERAPI_WINDOWS, days)
+    width, extra_days = divmod(days, windows)
+    quota, extra_posts = divmod(limit, windows)
+    for index in range(windows):
+        earliest = last - timedelta(days=width + (index < extra_days) - 1)
+        posts = quota + (index < extra_posts)
+        if posts:
+            yield earliest.isoformat(), last.isoformat(), posts, "", {""}
+        last = earliest - timedelta(days=1)
+
+
+def twitterapi_pages(key, topic, start, end, limit, reserve_page, deadline, usage):
+    windows = deque(twitterapi_windows(start, end, limit))
+    unique = {}
+    next_request = time.monotonic()
+    status = "Dostupný"
+    while windows:
+        window_start, window_end, remaining, cursor, seen_cursors = windows.popleft()
+        for retry in range(TWITTERAPI_MAX_RETRIES + 1):
+            if usage["requests"] >= MAX_X_PAGES:
+                return "Dosažen bezpečnostní limit stránek X", list(unique.values())
+            now = time.monotonic()
+            if max(now, next_request) >= deadline:
+                return "Dosažen časový limit X", list(unique.values())
+            if next_request > now:
+                time.sleep(next_request - now)
+            try:
+                reserve_page()
+            except SourceError as error:
+                return str(error), list(unique.values())
+            usage["requests"] += 1
+            next_request = time.monotonic() + TWITTERAPI_REQUEST_INTERVAL
+            try:
+                rows, fetched, next_cursor = sources.x_search(
+                    "twitterapi", key, topic, window_start, window_end, sources.PAGE_SIZE, cursor,
+                )
+                break
+            except SourceError as error:
+                if error.code == 429 and retry < TWITTERAPI_MAX_RETRIES:
+                    next_request += retry * TWITTERAPI_REQUEST_INTERVAL
+                    continue
+                return str(error), list(unique.values())
+            except (KeyError, TypeError, ValueError, ET.ParseError, OverflowError):
+                return "Neočekávaný formát odpovědi", list(unique.values())
+        usage["pages"] += 1
+        usage["postsFetched"] += fetched
+        usage["estimatedMicroUsd"] += max(1, fetched) * 150
+        for row in rows:
+            if row and window_start <= row["date"] <= window_end and row["url"] not in unique:
+                unique[row["url"]] = row
+                remaining -= 1
+                if not remaining:
+                    break
+        if remaining and next_cursor is not None:
+            if next_cursor in seen_cursors:
+                status = "Stránkování zastaveno kvůli neplatnému nebo opakovanému kurzoru"
+            else:
+                seen_cursors.add(next_cursor)
+                windows.append((window_start, window_end, remaining, next_cursor, seen_cursors))
+    return status, list(unique.values())
+
+
 def x_result(settings, topic, start, end, env, cache):
     provider, limit = settings["provider"], settings["maxPosts"]
     cap = settings["monthlyBudgetCents"] * 10_000
@@ -85,7 +153,10 @@ def x_result(settings, topic, start, end, env, cache):
     if provider == "web":
         return "Zvolen WebSearch", [], usage
     key = env.get(sources.KEYS[provider])
-    cache_id = hashlib.sha256(json.dumps([provider, topic, start, end, limit]).encode()).hexdigest()
+    cache_key = [provider, topic, start, end, limit]
+    if provider == "twitterapi":
+        cache_key.append("top-windows-v1")
+    cache_id = hashlib.sha256(json.dumps(cache_key).encode()).hexdigest()
     if cache:
         try:
             age, rows = cache.get(cache_id, (0, []))
@@ -103,26 +174,41 @@ def x_result(settings, topic, start, end, env, cache):
     # vary in price, so reserve 100 µUSD per row against its advertised 50 µUSD.
     cost = page_size * (100 if provider == "twexapi" else 150)
     deadline = time.monotonic() + X_DEADLINE_SECONDS
-    cursor, seen_cursors = "", {""}
-    unique = {}
-    status = "Dosažen bezpečnostní limit stránek X"
-    for _ in range(MAX_X_PAGES):
+
+    def reserve_page():
         if time.monotonic() >= deadline:
-            status = "Dosažen časový limit X"
-            break
+            raise SourceError("Dosažen časový limit X")
         try:
             reserved, total = budget.reserve(env.get("GITHUB_REPOSITORY", ""), env.get("LAST30_LEDGER_TOKEN", ""),
                                              env.get("GITHUB_SHA", ""), provider, cost, cap)
         except SourceError as error:
-            status = f"Rozpočtová evidence blokuje volání ({error})"
-            break
+            raise SourceError(f"Rozpočtová evidence blokuje volání ({error})") from None
         usage["monthReservedMicroUsd"] = total
         if reserved is None:
-            status = "Měsíční rozpočet vyčerpán"
-            break
+            raise SourceError("Měsíční rozpočet vyčerpán")
         usage["reservedMicroUsd"] += reserved
         if time.monotonic() >= deadline:
-            status = "Dosažen časový limit X po rezervaci"
+            raise SourceError("Dosažen časový limit X po rezervaci")
+
+    if provider == "twitterapi":
+        status, rows = twitterapi_pages(key, topic, start, end, limit, reserve_page, deadline, usage)
+    else:
+        status, rows = x_cursor_pages(provider, key, topic, start, end, limit, page_size, reserve_page, usage)
+    rows = redact(rows, [env[name] for name in COLLECTOR_KEYS if env.get(name)])
+    if status == "Dostupný":
+        cache[cache_id] = (time.time(), rows)
+    return status, rows, usage
+
+
+def x_cursor_pages(provider, key, topic, start, end, limit, page_size, reserve_page, usage):
+    cursor, seen_cursors = "", {""}
+    unique = {}
+    status = "Dosažen bezpečnostní limit stránek X"
+    for _ in range(MAX_X_PAGES):
+        try:
+            reserve_page()
+        except SourceError as error:
+            status = str(error)
             break
         usage["requests"] += 1
         status, payload = source_result(lambda: sources.x_search(provider, key, topic, start, end, page_size, cursor))
@@ -131,8 +217,7 @@ def x_result(settings, topic, start, end, env, cache):
         rows, fetched, next_cursor = payload
         usage["pages"] += 1
         usage["postsFetched"] += fetched
-        billed_rows = max(1, fetched) if provider == "twitterapi" else fetched
-        usage["estimatedMicroUsd"] += billed_rows * (50 if provider == "twexapi" else 150)
+        usage["estimatedMicroUsd"] += fetched * (50 if provider == "twexapi" else 150)
         for row in rows:
             if row and start <= row["date"] <= end:
                 unique.setdefault(row["url"], row)
@@ -144,11 +229,7 @@ def x_result(settings, topic, start, end, env, cache):
         seen_cursors.add(next_cursor)
         cursor = next_cursor
         status = "Dosažen bezpečnostní limit stránek X"
-    rows = list(unique.values())[:limit]
-    rows = redact(rows, [env[name] for name in COLLECTOR_KEYS if env.get(name)])
-    if status == "Dostupný":
-        cache[cache_id] = (time.time(), rows)
-    return status, rows, usage
+    return status, list(unique.values())[:limit]
 
 
 def rank(topic, start, end, days, collected, limit, x_limit=0):

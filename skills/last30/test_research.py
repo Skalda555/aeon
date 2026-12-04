@@ -1,11 +1,12 @@
 import base64
+import hashlib
 import json
 import re
 import tempfile
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from threading import Barrier, Lock
 from unittest.mock import patch
@@ -142,8 +143,15 @@ class ResearchTests(unittest.TestCase):
                 self.assertEqual(http.call_args.kwargs["header"][0], header)
                 if provider == "twexapi":
                     self.assertEqual(http.call_args.kwargs["body"]["next_cursor"], "old")
+                    self.assertEqual(http.call_args.kwargs["body"]["sortBy"], "Latest")
                 else:
-                    self.assertEqual(http.call_args.args[1]["cursor"], "old")
+                    params = http.call_args.args[1]
+                    self.assertEqual(params["cursor"], "old")
+                    self.assertEqual(params["queryType"], "Top" if provider == "twitterapi" else "Latest")
+                    if provider == "twitterapi":
+                        since = int(datetime.fromisoformat(START).replace(tzinfo=timezone.utc).timestamp())
+                        until = int((datetime.fromisoformat(END).replace(tzinfo=timezone.utc) + timedelta(days=1)).timestamp())
+                        self.assertEqual(params["query"], f'"Bitcoin ETF" since_time:{since} until_time:{until}')
 
     def test_xml_and_citation_guards(self):
         with patch.object(sources, "request", return_value=b'<!DOCTYPE feed [<!ENTITY x SYSTEM "file:///private">]><feed/>'):
@@ -301,6 +309,16 @@ class BudgetTests(unittest.TestCase):
         self.settings = {"provider": "twitterapi", "monthlyBudgetCents": 1, "maxPosts": 1}
         self.env = {"TWITTERAPI_IO_KEY": "fixture1", "XQUIK_API_KEY": "fixture2"}
 
+    def mock_clock(self):
+        clock = [0]
+        def sleep(seconds):
+            clock[0] += seconds
+        for mock in (patch.object(research.time, "monotonic", side_effect=lambda: clock[0]),
+                     patch.object(research.time, "sleep", side_effect=sleep)):
+            mock.start()
+            self.addCleanup(mock.stop)
+        return clock
+
     def test_exhaustion_disables_all_paid_providers(self):
         with patch.object(budget, "reserve", return_value=(None, 9000)) as reserve, patch.object(sources, "x_search") as paid:
             state, rows, usage = research.x_result(self.settings, "Bitcoin", START, END, self.env, {})
@@ -333,10 +351,10 @@ class BudgetTests(unittest.TestCase):
         for key, (_, value) in list(cache.items()):
             cache[key] = (time.time() - 21601, value)
         with patch.object(budget, "reserve", return_value=(3000, 6000)), patch.object(
-            sources, "x_search", side_effect=SourceError("HTTP 429")
+            sources, "x_search", side_effect=SourceError("HTTP 503", 503)
         ):
             state, _, usage = research.x_result(self.settings, "Bitcoin", START, END, self.env, cache)
-        self.assertEqual(state, "HTTP 429")
+        self.assertEqual(state, "HTTP 503")
         self.assertEqual(usage["reservedMicroUsd"], 3000)
 
     def test_ledger_conflict_rereads_before_reserving(self):
@@ -381,19 +399,23 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(version, 1)
 
     def test_200_post_cursor_chain_reserves_every_page_and_preserves_partial(self):
+        clock = self.mock_clock()
         settings = {**self.settings, "maxPosts": 200}
-        calls = []
+        calls, windows, request_times = [], [], []
 
         def reserve(*_):
             calls.append("reserve")
             return 3000, calls.count("reserve") * 3000
 
-        def search(_provider, _key, _topic, _start, _end, size, cursor):
+        def search(_provider, _key, _topic, start, end, size, cursor):
             self.assertEqual(calls[-1], "reserve")
             calls.append("search")
+            windows.append((start, end, cursor))
+            request_times.append(clock[0])
             page = int(cursor or 0)
             rows = [
-                sources.result("X", f"https://x.com/i/status/{page * size + i}", "", f"Bitcoin market report {page}-{i}", END)
+                sources.result("X", f"https://x.com/i/status/{date.fromisoformat(end).toordinal() * 100 + page * size + i}",
+                               "", f"Bitcoin market report {end}-{page}-{i}", end)
                 for i in range(size)
             ]
             return rows, size, str(page + 1)
@@ -402,6 +424,11 @@ class BudgetTests(unittest.TestCase):
             status, rows, usage = research.x_result(settings, "Bitcoin", START, END, self.env, {})
         self.assertEqual(status, "Dostupný")
         self.assertEqual(calls, ["reserve", "search"] * 10)
+        self.assertEqual(request_times, list(range(0, 60, 6)))
+        slices = [("2026-11-27", "2026-12-03"), ("2026-11-21", "2026-11-26"),
+                  ("2026-11-15", "2026-11-20"), ("2026-11-09", "2026-11-14"),
+                  ("2026-11-03", "2026-11-08")]
+        self.assertEqual(windows, [(*window, cursor) for cursor in ("", "1") for window in slices])
         self.assertEqual((len(rows), usage["requests"], usage["reservedMicroUsd"]), (200, 10, 30000))
         self.assertEqual(len(research.rank("Bitcoin", START, END, 30, rows, 15, 200)[0]), 200)
         calls[:] = ["reserve"]
@@ -429,13 +456,78 @@ class BudgetTests(unittest.TestCase):
                 self.assertEqual(usage["estimatedMicroUsd"], estimate)
 
     def test_cursor_loop_stops_and_keeps_distinct_results(self):
+        self.mock_clock()
         row = sources.result("X", "https://x.com/i/status/1", "", "Bitcoin", END)
         with patch.object(budget, "reserve", return_value=(3000, 6000)) as reserve, patch.object(
             sources, "x_search", return_value=([row], 1, "repeated"),
         ):
-            status, rows, usage = research.x_result({**self.settings, "maxPosts": 200}, "Bitcoin", START, END, self.env, {})
+            status, rows, usage = research.x_result({**self.settings, "maxPosts": 5}, "Bitcoin", END, END, self.env, {})
         self.assertIn("opakovanému", status)
         self.assertEqual((len(rows), reserve.call_count, usage["postsFetched"]), (1, 2, 2))
+
+    def test_twitterapi_distributes_quota_and_ignores_old_cache_and_duplicate_posts(self):
+        self.mock_clock()
+        limit = 53
+        old_key = hashlib.sha256(json.dumps(["twitterapi", "Bitcoin", START, END, limit]).encode()).hexdigest()
+        duplicate = sources.result("X", "https://x.com/i/status/1", "", "Bitcoin", END)
+        cache = {old_key: (time.time(), [duplicate])}
+        counts = {}
+
+        def search(_provider, _key, _topic, _start, end, _size, _cursor):
+            base = date.fromisoformat(end).toordinal() * 100
+            rows = [sources.result("X", f"https://x.com/i/status/{base + i}", "", "Bitcoin", end) for i in range(18)]
+            return [duplicate, duplicate, *rows], 20, None
+
+        with patch.object(budget, "reserve", return_value=(3000, 3000)), patch.object(
+            sources, "x_search", side_effect=search,
+        ) as paid:
+            config = {**self.settings, "maxPosts": limit}
+            status, rows, usage = research.x_result(config, "Bitcoin", START, END, self.env, cache)
+            for row in rows:
+                counts[row["date"]] = counts.get(row["date"], 0) + 1
+            self.assertEqual((status, usage["requests"], len(rows)), ("Dostupný", 5, limit))
+            self.assertEqual(list(counts.values()), [11, 11, 11, 10, 10])
+            self.assertEqual(len({row["url"] for row in rows}), limit)
+            self.assertEqual(research.x_result(config, "Bitcoin", START, END, self.env, cache)[1], rows)
+            self.assertEqual(paid.call_count, 5)
+
+    def test_twitterapi_retries_same_cursor_with_spacing_and_fresh_reservations(self):
+        clock = self.mock_clock()
+        events = []
+
+        def reserve(*_):
+            events.append(("reserve", clock[0]))
+            return 3000, 3000
+
+        def search(*args):
+            events.append((args[-1], clock[0]))
+            if len(events) <= 4:
+                raise SourceError("HTTP 429", 429)
+            return [], 0, None
+
+        with patch.object(budget, "reserve", side_effect=reserve), patch.object(sources, "x_search", side_effect=search):
+            status, rows, usage = research.x_result(self.settings, "Bitcoin", START, END, self.env, {})
+        self.assertEqual((status, rows), ("Dostupný", []))
+        self.assertEqual(events, [("reserve", 0), ("", 0), ("reserve", 6), ("", 6), ("reserve", 18), ("", 18)])
+        self.assertEqual((usage["requests"], usage["pages"], usage["reservedMicroUsd"]), (3, 1, 9000))
+
+    def test_twitterapi_stops_retry_at_rate_limit_budget_or_deadline(self):
+        self.mock_clock()
+        for seconds, reservations, expected_status, requests in (
+            (120, [(3000, 3000)] * 3, "HTTP 429", 3),
+            (120, [(3000, 3000), (None, 3000)], "Měsíční rozpočet vyčerpán", 1),
+            (6, [(3000, 3000)], "Dosažen časový limit X", 1),
+        ):
+            cache = {}
+            with self.subTest(expected_status=expected_status), patch.object(
+                research, "X_DEADLINE_SECONDS", seconds,
+            ), patch.object(budget, "reserve", side_effect=reservations) as reserve, patch.object(
+                sources, "x_search", side_effect=SourceError("HTTP 429", 429),
+            ) as paid:
+                status, _, usage = research.x_result(self.settings, "Bitcoin", START, END, self.env, cache)
+            self.assertEqual((status, usage["requests"], paid.call_count), (expected_status, requests, requests))
+            self.assertEqual(reserve.call_count, len(reservations))
+            self.assertEqual(cache, {})
 
     def test_first_run_and_future_or_corrupt_state(self):
         with patch.object(budget, "request", side_effect=[SourceError("HTTP 404", 404), {}, {}]) as http:
