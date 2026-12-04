@@ -1,5 +1,7 @@
 import base64
+import contextlib
 import hashlib
+import io
 import json
 import re
 import tempfile
@@ -334,7 +336,7 @@ class BudgetTests(unittest.TestCase):
         def reserve(*_):
             events.append("reserve")
             return 3000, 3000
-        def paid(*_):
+        def paid(*_, **_kwargs):
             self.assertEqual(events, ["reserve"])
             events.append("paid")
             return [tweet, tweet], 2, None
@@ -407,7 +409,7 @@ class BudgetTests(unittest.TestCase):
             calls.append("reserve")
             return 3000, calls.count("reserve") * 3000
 
-        def search(_provider, _key, _topic, start, end, size, cursor):
+        def search(_provider, _key, _topic, start, end, size, cursor, **_kwargs):
             self.assertEqual(calls[-1], "reserve")
             calls.append("search")
             windows.append((start, end, cursor))
@@ -473,7 +475,7 @@ class BudgetTests(unittest.TestCase):
         cache = {old_key: (time.time(), [duplicate])}
         counts = {}
 
-        def search(_provider, _key, _topic, _start, end, _size, _cursor):
+        def search(_provider, _key, _topic, _start, end, _size, _cursor, **_kwargs):
             base = date.fromisoformat(end).toordinal() * 100
             rows = [sources.result("X", f"https://x.com/i/status/{base + i}", "", "Bitcoin", end) for i in range(18)]
             return [duplicate, duplicate, *rows], 20, None
@@ -491,6 +493,66 @@ class BudgetTests(unittest.TestCase):
             self.assertEqual(research.x_result(config, "Bitcoin", START, END, self.env, cache)[1], rows)
             self.assertEqual(paid.call_count, 5)
 
+    def test_twitterapi_oversized_top_page_falls_back_in_same_window(self):
+        clock = self.mock_clock()
+        events = []
+        logs = io.StringIO()
+        tweet = {"id": "1", "text": "Bitcoin", "createdAt": END}
+        oversized = {"tweets": [{**tweet, "id": str(i)} for i in range(10, 31)],
+                     "has_next_page": True, "next_cursor": "rejected-cursor"}
+
+        def reserve(*args):
+            events.append(("reserve", clock[0]))
+            return args[-2], args[-2]
+
+        def search(_route, params, **_kwargs):
+            mode, query, cursor = (params[name] for name in ("queryType", "query", "cursor"))
+            events.append((mode, clock[0], query, cursor))
+            if len(events) == 2:
+                return {"tweets": [tweet], "has_next_page": True, "next_cursor": "top-cursor"}
+            if cursor == "top-cursor":
+                return oversized
+            if mode == "Latest":
+                return {"tweets": [tweet, {**tweet, "id": "2"}]}
+            return {"tweets": []}
+
+        config = {**self.settings, "maxPosts": 10}
+        with patch.object(budget, "reserve", side_effect=reserve), patch.object(
+            sources, "request", side_effect=search,
+        ), contextlib.redirect_stderr(logs):
+            status, rows, usage = research.x_result(config, "Bitcoin", START, END, self.env, {})
+
+        self.assertEqual(status, "Dostupný")
+        self.assertEqual([row["url"] for row in rows], ["https://x.com/i/status/1", "https://x.com/i/status/2"])
+        self.assertEqual((usage["requests"], usage["pages"], usage["reservedMicroUsd"]), (7, 6, 21000))
+        self.assertEqual((usage["postsFetched"], usage["estimatedMicroUsd"]), (24, 4200))
+        self.assertEqual(events[::2], [("reserve", seconds) for seconds in range(0, 42, 6)])
+        calls = events[1::2]
+        self.assertEqual(len({query for _, _, query, _ in calls[:5]}), 5)
+        first_query = calls[0][2]
+        self.assertEqual(calls[-2:], [("Top", 30, first_query, "top-cursor"), ("Latest", 36, first_query, "")])
+        self.assertIn("Top: 21 položek (limit 20)", logs.getvalue())
+
+    def test_twitterapi_fallback_respects_budget_and_rejects_oversized_latest(self):
+        self.mock_clock()
+        tweet = {"id": "1", "text": "Bitcoin", "createdAt": END}
+        oversized = {"tweets": [tweet] * 21, "has_next_page": True, "next_cursor": "ignored"}
+        cases = (
+            ((None, 3000), ["Top"], "Měsíční rozpočet vyčerpán"),
+            ((3000, 6000), ["Top", "Latest"], "TwitterAPI.io překročilo dokumentovaný limit stránky"),
+        )
+        for fallback_reservation, modes, expected_status in cases:
+            cache = {}
+            with self.subTest(modes=modes), patch.object(
+                budget, "reserve", side_effect=[(3000, 3000), fallback_reservation],
+            ) as reserve, patch.object(
+                sources, "request", return_value=oversized,
+            ) as paid, contextlib.redirect_stderr(io.StringIO()):
+                status, rows, usage = research.x_result(self.settings, "Bitcoin", START, END, self.env, cache)
+            self.assertEqual((status, rows, usage["pages"], cache), (expected_status, [], 0, {}))
+            self.assertEqual([call.args[1]["queryType"] for call in paid.call_args_list], modes)
+            self.assertEqual((usage["postsFetched"], reserve.call_count), (21 * len(modes), 2))
+
     def test_twitterapi_retries_same_cursor_with_spacing_and_fresh_reservations(self):
         clock = self.mock_clock()
         events = []
@@ -499,7 +561,7 @@ class BudgetTests(unittest.TestCase):
             events.append(("reserve", clock[0]))
             return 3000, 3000
 
-        def search(*args):
+        def search(*args, **_kwargs):
             events.append((args[-1], clock[0]))
             if len(events) <= 4:
                 raise SourceError("HTTP 429", 429)
