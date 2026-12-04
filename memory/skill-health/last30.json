@@ -1,14 +1,12 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T12:19:09Z",
+  "last_analyzed": "2026-12-04T12:31:31Z",
   "quality_score": 2,
-  "assessment": "Substantive, but key claims are unverifiable: the stated reporting period is in the future, and the Polymarket prices, Reddit result, and linked HN details are presented without opening their source pages. Coverage is also heavily limited to HN and GitHub, with X omitted.",
+  "assessment": "Substantive and carefully caveated, but several precise recent claims and citations are unverifiable from the output, including future-dated 2026 sources and specific Polymarket/X figures; the report also shows inconsistent collector totals, limiting confidence in its findings.",
   "flags": [
-    "unverifiable_claim",
-    "stale_data",
-    "low_quality"
+    "unverifiable_claim"
   ],
-  "avg_score": 2.6,
+  "avg_score": 2.5,
   "history": [
     {
       "date": "2026-11-22",
@@ -39,6 +37,13 @@
       "date": "2026-12-04",
       "score": 2,
       "ts": "2026-12-04T12:19:09Z",
+      "harness": "codex",
+      "model": "gpt-6-luna"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 2,
+      "ts": "2026-12-04T12:31:31Z",
       "harness": "codex",
       "model": "gpt-6-luna"
     }
