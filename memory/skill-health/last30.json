@@ -1,10 +1,10 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T13:05:23Z",
+  "last_analyzed": "2026-12-04T13:52:47Z",
   "quality_score": 4,
-  "assessment": "Substantive, source-linked narrative synthesis with clear distinctions between claims and evidence; limited Reddit coverage and a single day of X data weaken the 30-day cross-platform picture.",
+  "assessment": "Substantive, source-linked narrative research with useful cross-platform comparisons, deduplication, and careful separation of claims from evidence; missing X coverage and uneven source depth limit completeness.",
   "flags": [],
-  "avg_score": 2.71,
+  "avg_score": 2.88,
   "history": [
     {
       "date": "2026-11-22",
@@ -49,6 +49,13 @@
       "date": "2026-12-04",
       "score": 4,
       "ts": "2026-12-04T13:05:23Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T13:52:47Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
     }
