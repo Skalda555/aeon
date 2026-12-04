@@ -13,7 +13,7 @@ Pro Xquik použijte `XQUIK_API_KEY`, pro TwexAPI `TWEXAPI_KEY`. Pro přímé vyh
 
 ## Metodika reportu
 
-V plném režimu doplňuje veřejný sběr komentáře z Hacker News a po dostupném širokém hledání na Redditu zkouší nejvýše dvě nalezené komunity a dvě relevantní vlákna. Quick tento doplňující sběr přeskočí. Výběr rozkládá relevantní položky mezi zastoupené platformy a týdny. Shodný cílový článek dostane společný identifikátor; jednotlivé názory v diskusích zůstávají dohledatelné přes přímé odkazy.
+V plném režimu doplňuje veřejný sběr komentáře z Hacker News a po dostupném širokém hledání na Redditu zkouší nejvýše dvě nalezené komunity a dvě relevantní vlákna. Quick tento doplňující sběr přeskočí. Výběr rozkládá relevantní položky mezi zastoupené platformy a týdny. Shodný cílový článek dostane společný identifikátor. Jednotlivé názory v diskusích zůstávají dohledatelné přes přímé odkazy.
 
 Analýza upřednostňuje doložené rozpory mezi platformami a využívá GitHub, arXiv, Yahoo Finance, StockTwits, YouTube a predikční trhy podle tématu. Běžný WebSearch může doplnit datované výsledky k delším analýzám, primárním datům a kritice. Provádí nejvýše dva dotazy v quick a čtyři v plném režimu, bez otevírání URL výsledků. Report začíná verdiktem, časovým oknem a případnými mezerami. Obsahuje narativy s citacemi, historické změny, mapu sentimentu, menšinový pohled, datové body, jednotlivé signály, výrazné hlasy a otevřené otázky. Trhy se zařazují při relevanci.
 
@@ -21,7 +21,7 @@ Dosavadní snímky v `memory/topics/last30-<slug>.md` zůstávají čitelné. No
 
 ### Offline porovnání
 
-[Současná šablona](examples/last30-bitcoin-baseline.md) a [obnovená česká šablona](examples/last30-bitcoin.md) byly použity na [stejné syntetické podklady o Bitcoinu](../skills/last30/fixtures/bitcoin-replay.json) a stejný historický snímek. Dvojice ručně sestavených výstupů slouží jako reprodukovatelný test šablony. Nejde o nový živý výzkum ani měření kvality různých modelů. Původní surová evidence prosincového běhu není součástí repozitáře.
+[Současná šablona](examples/last30-bitcoin-baseline.md) a [obnovená česká šablona](examples/last30-bitcoin.md) byly použity na [stejné syntetické podklady o Bitcoinu](examples/last30-bitcoin-evidence.json) a stejný historický snímek. Dvojice ručně sestavených výstupů slouží jako reprodukovatelný test šablony. Původní surová evidence prosincového běhu není součástí repozitáře.
 
 Offline sada kontroluje 7 a 14 hlavních sekcí, dva doložené doslovné úryvky v obnoveném výstupu, citační odkazy omezené na společný vstup a nulové výdaje. Přehrání osmipoložkového vstupu proti řazení na `fe6bee78` zachovalo šest platforem a pět týdenních intervalů v plném výběru. Obnovené řazení navíc spojilo dvě odlišné reakce na tentýž článek. Po přidání 12 příspěvků HN z posledního dne původní výběr pěti položek pokryl jednu platformu a jeden týden. Obnovený výběr pokryl pět platforem a dva týdny. Pokrytí doplňujících komentářů a výpadky platformy se ověřují přes simulované odpovědi v existujícím `test_research.py`.
 

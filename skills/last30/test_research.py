@@ -209,7 +209,7 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(snapshot.read_text(encoding="utf-8"), baseline)
 
     def test_bitcoin_replay_compares_czech_reports_on_identical_evidence(self):
-        fixture_path = Path(__file__).with_name("fixtures") / "bitcoin-replay.json"
+        fixture_path = research.ROOT / "docs" / "examples" / "last30-bitcoin-evidence.json"
         fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
         start, end = fixture["start"], fixture["end"]
         rows = [{**row, "origin": sources.origin_id(row.get("originUrl"))} for row in fixture["rows"]]
