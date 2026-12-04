@@ -30,6 +30,14 @@ printf '%s\n' "\$@" >> "\$PKG_LOG"
 EOF
   chmod +x "$BIN/$tool"
 done
+cat > "$BIN/codex" <<'EOF'
+#!/usr/bin/env bash
+[ "$#" -eq 2 ] && [ "$1" = login ] && [ "$2" = --with-api-key ] || exit 2
+IFS= read -r key
+[ "$key" = sk-codex-native-fixture ] || exit 3
+printf 'codex login received the fixture on stdin\n' >> "$PKG_LOG"
+EOF
+chmod +x "$BIN/codex"
 # fx / cursor / droid / hermes are pinned downloads (curl -o, then a sha256 check), so a
 # fake curl serves local fixtures instead of the network and records each URL.
 FIX="$BIN/fixtures"; export FIX
@@ -107,7 +115,9 @@ if [ -f "$CFG" ]; then
     && pass "codex/openrouter: provider is a TOML table" || bad "codex provider table"
 else bad "codex/openrouter: no config written"; fi
 
-run codex AUTH_MODE=native-key
+run codex AUTH_MODE=native-key OPENAI_API_KEY=sk-codex-native-fixture \
+  && grep -qx 'codex login received the fixture on stdin' "$PKG_LOG" \
+  && pass "codex/native-key: signs in through stdin" || bad "codex/native-key login"
 CFG="$H_DIR/.codex/config.toml"
 if [ -f "$CFG" ]; then
   # native-key uses codex's built-in openai provider — an OpenRouter block here
@@ -115,6 +125,12 @@ if [ -f "$CFG" ]; then
   grep -q 'openrouter' "$CFG" && bad "codex/native-key must not write an OpenRouter block" \
     || pass "codex/native-key: no OpenRouter block"
 else bad "codex/native-key: no config written"; fi
+if run codex AUTH_MODE=native-key OPENAI_API_KEY=; then
+  bad "codex/native-key: missing key must fail"
+else
+  grep -q 'OPENAI_API_KEY' "$H_DIR/out.txt" \
+    && pass "codex/native-key: missing key is named" || bad "codex/native-key missing key message"
+fi
 
 # --- 3. kimi + vibe config generation --------------------------------------
 run kimi HM=moonshotai/kimi-k2.7-code AUTH_MODE=openrouter OPENROUTER_API_KEY=sk-test

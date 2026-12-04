@@ -98,7 +98,10 @@ ChatGPT plan does not serve every id, so when codex refuses the model the adapte
 retries once on the account default and warns
 `codex refused model <id>; retried on the account default`. The run records the
 model that actually ran, read from codex's session rollout. The workflow's *Install harness CLI* step restores/configures the
-selected provider; the CLI + dashboard flows share `lib/harness-auth-server.ts`.
+selected provider. For Codex native API-key auth, it passes `OPENAI_API_KEY` to
+`codex login --with-api-key` on standard input and stores the login in the
+ephemeral runner's Codex home. The CLI + dashboard flows share
+`lib/harness-auth-server.ts`.
 
 ### Credentials at a glance
 
