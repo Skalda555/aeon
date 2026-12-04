@@ -6,8 +6,10 @@ from urllib.parse import urlencode
 
 ROUTES = {
     "reddit": ("www.reddit.com", "GET", "/search.json"),
+    "reddit-community": ("www.reddit.com", "GET", "/r/{community}/search.json"),
+    "reddit-comments": ("www.reddit.com", "GET", "/comments/{thread}.json"),
     "reddit-index": ("api.you.com", "GET", "/v1/agents/search"),
-    "hn": ("hn.algolia.com", "GET", "/api/v1/search"),
+    "hn": ("hn.algolia.com", "GET", "/api/v1/search_by_date"),
     "github": ("api.github.com", "GET", "/search/repositories"),
     "polymarket": ("gamma-api.polymarket.com", "GET", "/public-search"),
     "arxiv": ("export.arxiv.org", "GET", "/api/query"),
@@ -76,7 +78,7 @@ def request(route, params=None, *, header=None, body=None, path_parts=None, xml=
                     payload = payload.replace(secret.encode(), b"[skryto]")
             return payload
         data = json.loads(chunks)
-        if not isinstance(data, dict):
+        if not isinstance(data, list if route == "reddit-comments" else dict):
             raise SourceError("Neočekávaný formát odpovědi")
         if route.startswith("ledger-"):
             return data
