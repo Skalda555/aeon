@@ -1,10 +1,13 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-11-24T14:45:40Z",
-  "quality_score": 4,
-  "assessment": "Substantive cross-platform 30-day narrative with a clear verdict, ranked stories, quotes, and links; core levels, dates, and citations check out, with one non-resolving tweet ID and a degraded-run note.",
-  "flags": [],
-  "avg_score": 3,
+  "last_analyzed": "2026-12-04T11:18:50Z",
+  "quality_score": 2,
+  "assessment": "Detailed and appropriately caveated, but the report’s key claims rely on sources it says it did not open, and several precise 2026 headlines, market figures, and repository claims are not verifiable from the output; coverage also omits X and has no Reddit collection.",
+  "flags": [
+    "unverifiable_claim",
+    "low_quality"
+  ],
+  "avg_score": 2.75,
   "history": [
     {
       "date": "2026-11-22",
@@ -23,6 +26,13 @@
       "score": 4,
       "ts": "2026-11-24T14:45:40Z",
       "harness": "grok"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 2,
+      "ts": "2026-12-04T11:18:50Z",
+      "harness": "codex",
+      "model": "gpt-6-luna"
     }
   ]
 }
