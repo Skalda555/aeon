@@ -2,6 +2,7 @@
 // timed out) or is happening now (running); smoke for everything else (done, queued, cancelled).
 import type { Run } from '@/lib/types'
 import { cn } from '@/lib/cn'
+import { last30RunLabel } from '@/lib/last30-settings'
 import { getSkillStatus, timeAgo } from '@/lib/utils'
 import { FOCUS, TAG, TAG_ATTN } from './recipes'
 
@@ -153,7 +154,7 @@ export function SkillRunTag({
 
 /** The skill's name from a run's workflow title ("skill: digest" -> "digest"). */
 export function runName(run: Pick<Run, 'workflow'>): string {
-  return run.workflow.replace(/^skill:\s*/, '')
+  return last30RunLabel(run.workflow) ?? run.workflow.replace(/^skill:\s*/, '')
 }
 
 /** One run in a list: status, name, time. A failed run gets a soft orange wash so it stands out

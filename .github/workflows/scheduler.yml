@@ -503,8 +503,13 @@ jobs:
             # before any run starts, so retry once without it.
             ARGS=(-f skill="$SKILL")
             [ -n "$VAR" ] && ARGS+=(-f var="$VAR")
+            TITLE_ARGS=()
+            if [ "$SKILL" = "last30" ] && [ -f skills/last30/research.py ]; then
+              LAST30_TITLE=$(SKILL_VAR="$VAR" python3 -ESB skills/last30/research.py --display-title) || LAST30_TITLE=""
+              [ -z "$LAST30_TITLE" ] || TITLE_ARGS=(-f last30_title="$LAST30_TITLE")
+            fi
             echo "Dispatching: $SKILL${VAR:+ (var: $VAR)}${SKILL_DEPS[$SKILL]:+ [depends_on: ${SKILL_DEPS[$SKILL]}]}"
-            if ! OUT=$(gh workflow run aeon.yml "${ARGS[@]}" -f trigger=cron 2>&1); then
+            if ! OUT=$(gh workflow run aeon.yml "${ARGS[@]}" "${TITLE_ARGS[@]}" -f trigger=cron 2>&1); then
               if printf '%s' "$OUT" | grep -qi 'unexpected inputs'; then
                 gh workflow run aeon.yml "${ARGS[@]}" || DISPATCH_OK=false
               else

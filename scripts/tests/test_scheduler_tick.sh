@@ -72,8 +72,11 @@ git clone -q "$TMP/origin.git" "$TMP/seed" 2>/dev/null
 cd "$TMP/seed" || exit 1
 git config user.name t; git config user.email t@example.com
 git checkout -q -b main
-mkdir -p scripts memory
+mkdir -p scripts memory skills/last30
 for f in cron-due.sh breaker.sh reactive_when.sh parse-aeon-config.sh; do cp "$REPO/scripts/$f" scripts/; done
+cp "$REPO/skills/last30/"{research,budget,sources,http_client}.py skills/last30/
+cp -r "$REPO/skills/last30/vendor" skills/last30/
+printf '%s\n' '{"provider":"web","maxPosts":50,"monthlyBudgetCents":0,"days":7}' > skills/last30/settings.json
 cat > aeon.yml <<'EOF'
 skills:
   digest: { enabled: true, schedule: "0 6 * * *" }
@@ -169,8 +172,8 @@ dispatched "workflow run chain-runner.yml -f chain=morning" && ok "scheduled cha
 grep -q 'chain=dev-loop' "$TMP/gh.log" && bad "commented schedule leaked into dev-loop" || ok "dev-loop (workflow_dispatch) not dispatched"
 grep -q 'skill=digest' "$TMP/gh.log" && bad "chain-covered digest also dispatched standalone" || ok "chain-covered skill not dispatched standalone"
 dispatched "workflow run aeon.yml -f skill=solo -f trigger=cron" && ok "solo dispatched (commented chain does not cover it)" || bad "solo not dispatched"
-dispatched "workflow run aeon.yml -f skill=last30 -f var=stock --days=14 --quick -f trigger=cron" &&
-  ok "Last30 cron dispatch preserves the topic and flags" || bad "Last30 cron dispatch lost its topic or flags"
+dispatched "workflow run aeon.yml -f skill=last30 -f var=stock --days=14 --quick -f last30_title=Last 14 Days – stock -f trigger=cron" &&
+  ok "Last30 cron dispatch preserves the topic and flags and labels the explicit period" || bad "Last30 cron dispatch lost its input or title"
 SOLO_AT=$(grep -nxF "workflow run aeon.yml -f skill=solo -f trigger=cron" "$TMP/gh.log" | cut -d: -f1)
 AFTER_AT=$(grep -nxF "workflow run aeon.yml -f skill=after-solo -f trigger=cron" "$TMP/gh.log" | cut -d: -f1)
 [ -n "$SOLO_AT" ] && [ -n "$AFTER_AT" ] && [ "$SOLO_AT" -lt "$AFTER_AT" ] \

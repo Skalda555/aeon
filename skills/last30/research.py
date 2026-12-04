@@ -83,6 +83,11 @@ def report_stem(slug, days):
     return prefix + slug
 
 
+def display_title(topic, days):
+    unit = "Day" if days == 1 else "Days"
+    return f"Last {days} {unit} – {topic}"
+
+
 def source_result(call):
     try:
         return "Dostupný", call()
@@ -432,7 +437,8 @@ def research(value, env, cache):
         else:
             status[name]["vybrané"] = sum(row["source"] == name and
                                            (name != "Hacker News" or row.get("kind") != "komentář") for row in items)
-    return {"topic": topic, "slug": slug, "days": days, "start": start, "end": end, "quick": quick,
+    return {"topic": topic, "title": display_title(topic, days),
+            "slug": slug, "days": days, "start": start, "end": end, "quick": quick,
             "snapshot": f"memory/topics/{report_stem(slug, days)}.md",
             "youtubeRequests": int(bool(env.get("YOUTUBE_API_KEY"))),
             "redditIndexRequests": int("Reddit (webový index)" in status),
@@ -444,14 +450,18 @@ def main():
     parser.add_argument("topic", nargs="?")
     parser.add_argument("--ci", action="store_true")
     parser.add_argument("--cache-prefix", action="store_true")
+    parser.add_argument("--display-title", action="store_true")
     args = parser.parse_args()
-    if args.cache_prefix:
+    if args.cache_prefix or args.display_title:
         try:
             settings = read_settings()
-            _, _, days, _ = parse_topic(os.environ.get("SKILL_VAR", ""), settings.get("days", DEFAULT_DAYS))
+            topic, _, days, _ = parse_topic(os.environ.get("SKILL_VAR", ""), settings.get("days", DEFAULT_DAYS))
         except (ValueError, OSError):
             return
-        print("last30-x-v1-" if days == DEFAULT_DAYS else f"last30-x-{days}d-v1-")
+        if args.display_title:
+            print(display_title(topic, days))
+        else:
+            print("last30-x-v1-" if days == DEFAULT_DAYS else f"last30-x-{days}d-v1-")
         return
     cache = {}
     env = {}

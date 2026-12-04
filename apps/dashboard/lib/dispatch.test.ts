@@ -12,6 +12,7 @@ import { sanitizeModel } from "./dispatch";
 import { buildSkillRunArgs } from "./run-skill";
 import { buildSoul, buildStrategy } from "./builders";
 import { HARNESSES, modelsForHarness } from "./constants";
+import { last30RunLabel } from "./last30-settings";
 
 describe("sanitizeModel", () => {
   it("keeps every model id the dashboard offers, byte for byte", () => {
@@ -69,6 +70,31 @@ describe("sanitizeModel", () => {
 });
 
 describe("dispatch argv keeps slashed model ids", () => {
+  it("uses the actual Last30 period without changing the skill id or stripping the --days argument", () => {
+    assert.deepEqual(buildSkillRunArgs("last30", { var: "AI Bubble --days=14 --quick" }, 7), [
+      "workflow",
+      "run",
+      "aeon.yml",
+      "-f",
+      "skill=last30",
+      "-f",
+      "var=AI Bubble --days=14 --quick",
+      "-f",
+      "last30_title=Last 14 Days – AI Bubble",
+    ]);
+    assert.equal(buildSkillRunArgs("last30", { var: "AI Bubble" }, 7).at(-1), "last30_title=Last 7 Days – AI Bubble");
+    assert.equal(buildSkillRunArgs("last30", { var: "AI Bubble" }).at(-1), "var=AI Bubble");
+  });
+
+  it("shows a period-aware title while preserving the original GitHub run title for identification", () => {
+    assert.equal(
+      last30RunLabel("skill: last30 (Last 7 Days – AI Bubble (US)) [dispatch: chain-7]"),
+      "Last 7 Days – AI Bubble (US)",
+    );
+    assert.equal(last30RunLabel("skill: last30 (AI Bubble --days=14)"), "Last 14 Days – AI Bubble");
+    assert.equal(last30RunLabel("skill: last30 (AI Bubble)"), undefined);
+  });
+
   it("buildSkillRunArgs (dashboard run + aeon skills run)", () => {
     const args = buildSkillRunArgs("digest", { model: "openai/gpt-5.1-codex-mini" });
     assert.deepEqual(args.slice(-2), ["-f", "model=openai/gpt-5.1-codex-mini"]);

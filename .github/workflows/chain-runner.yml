@@ -99,18 +99,28 @@ jobs:
             local expected_title="skill: $skill"
             [ -n "$var" ] && expected_title+=" ($var)"
             expected_title+=" [dispatch: $dispatch_id]"
+            local legacy_title="$expected_title" last30_title
+            local title_args=()
+            if [ "$skill" = "last30" ] && [ -f skills/last30/research.py ]; then
+              last30_title=$(SKILL_VAR="$var" python3 -ESB skills/last30/research.py --display-title) || last30_title=""
+              if [ -n "$last30_title" ]; then
+                title_args=(-f last30_title="$last30_title")
+                expected_title="skill: $skill ($last30_title) [dispatch: $dispatch_id]"
+              fi
+            fi
 
             echo "  Dispatching: $skill"
             # trigger=chain labels the run as a chain step (Langfuse trigger). An
             # aeon.yml without the trigger input rejects the field before any run
             # starts, so retry once without it.
             local out
-            if ! out=$(gh workflow run aeon.yml "${args[@]}" -f trigger=chain 2>&1); then
+            if ! out=$(gh workflow run aeon.yml "${args[@]}" "${title_args[@]}" -f trigger=chain 2>&1); then
               if ! { printf '%s' "$out" | grep -qi 'unexpected inputs' && gh workflow run aeon.yml "${args[@]}"; }; then
                 printf '%s\n' "$out" >&2
                 echo "::error::gh workflow run failed for skill: $skill"
                 return 1
               fi
+              expected_title="$legacy_title"
             fi
 
             # Poll for the run to appear (up to 60s). Match the exact run-name

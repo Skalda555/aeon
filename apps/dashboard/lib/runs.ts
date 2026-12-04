@@ -1,5 +1,6 @@
 import { execFileSync } from 'child_process'
 import { REPO_ROOT, ghArgsRepo } from './gh'
+import { last30RunLabel } from './last30-settings'
 import type { GhRunJson, Run } from './types'
 
 type GhRunListItem = Pick<
@@ -88,11 +89,16 @@ export function getRunLogs(id: string): RunLogs {
   // Extract the "Run" step output from Claude. Lines look like: "job<TAB>step<TAB>line".
   const lines = logs.split('\n')
   const runStepLines: string[] = []
+  let publishedTitle: string | undefined
   let inRunStep = false
   for (const line of lines) {
     const parts = line.split('\t')
     if (parts.length >= 3) {
       const stepName = parts[1]
+      if (stepName === 'Publish Last30 report' && /^skill:\s*last30\b/.test(info.displayTitle)) {
+        const heading = parts[2].replace(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s?/, '').trim()
+        if (/^# Last [0-9]+ Days? – .+/.test(heading)) publishedTitle = heading.slice(2)
+      }
       if (stepName === 'Run' || stepName === 'Collect and dispatch messages') {
         inRunStep = true
         runStepLines.push(parts.slice(2).join('\t'))
@@ -128,7 +134,7 @@ export function getRunLogs(id: string): RunLogs {
 
   return {
     id,
-    title: info.displayTitle,
+    title: publishedTitle ?? last30RunLabel(info.displayTitle) ?? info.displayTitle,
     status: info.status,
     conclusion: info.conclusion,
     logs: trimmed,
