@@ -7,7 +7,9 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 
 import budget
@@ -156,7 +158,8 @@ def rank(topic, start, end, days, collected, limit, x_limit=0):
         if not isinstance(row, dict) or row.get("source") not in sources.CITATIONS:
             continue
         row = sources.result(row["source"], row.get("url"), row.get("title"), row.get("text"),
-                             row.get("date"), row.get("engagement"), context=row["source"] == "Polymarket")
+                             row.get("date"), row.get("engagement"), context=row["source"] == "Polymarket",
+                             author=row.get("author"), kind=row.get("kind"), origin=row.get("origin"))
         if not row or (row["date"] and not start <= row["date"] <= end):
             continue
         text = f'{row["title"]} {row["text"]}'
@@ -164,40 +167,98 @@ def rank(topic, start, end, days, collected, limit, x_limit=0):
         if match < relevance.RELEVANCE_FLOOR:
             continue
         tokens = set(cjk.segment(text))
-        signal = len(tokens & POSITIVE) - len(tokens & NEGATIVE)
-        row["sentiment"] = "kladný" if signal > 0 else "záporný" if signal < 0 else "neutrální / smíšený"
+        positive, negative = bool(tokens & POSITIVE), bool(tokens & NEGATIVE)
+        row["sentiment"] = ("smíšený" if positive and negative else "kladný" if positive
+                            else "záporný" if negative else "neurčený")
         row["relevance"] = round(
             0.8 * match + 0.15 * dates.recency_score(row["date"], days, end) / 100
             + 0.05 * min(1, math.log1p(row["engagement"]) / 10), 3)
         ranked.append(row)
     ranked.sort(key=lambda row: (-row["relevance"], row["url"]))
     seen_urls, seen_text = set(), set()
-    kept = []
-    caps = {"X": x_limit, "Reddit (webový index)": 10, "ostatní": limit}
-    counts = dict.fromkeys(caps, 0)
+    unique = []
     for row in ranked:
-        source = row["source"] if row["source"] in caps else "ostatní"
-        if counts[source] >= caps[source]:
-            continue
         url = row["url"].rstrip("/")
         text = " ".join(cjk.segment(row["title"] + " " + row["text"]))
         if url in seen_urls or (len(text) >= 25 and text in seen_text):
             continue
         seen_urls.add(url)
         seen_text.add(text)
+        unique.append(row)
+
+    kept = []
+    caps = {"X": x_limit, "Reddit (webový index)": 10, "ostatní": limit}
+    counts = dict.fromkeys(caps, 0)
+    for row in coverage_order(unique, start):
+        source = row["source"] if row["source"] in caps else "ostatní"
+        if counts[source] >= caps[source]:
+            continue
         kept.append(row)
         counts[source] += 1
+    kept.sort(key=lambda row: (-row["relevance"], row["url"]))
+
     groups = []
+    origins = {}
     for index, row in enumerate(kept, 1):
         row["id"] = index
         words = relevance.tokenize(row["title"] + " " + row["text"]) - query.q_tokens - relevance.LOW_SIGNAL_QUERY_TOKENS
-        for anchor, ids in groups:
-            if len(words & anchor) >= 2 and len(words & anchor) / len(words | anchor) >= 0.3:
-                ids.append(index)
-                break
-        else:
-            groups.append((words, [index]))
-    return kept, sorted((ids for _, ids in groups if len(ids) > 1), key=len, reverse=True)
+        origin = row.get("origin")
+        group = origins.get(origin)
+        if group is None:
+            group = next((ids for anchor, ids in groups
+                          if len(words & anchor) >= 2 and len(words & anchor) / len(words | anchor) >= 0.3), None)
+            if group is None:
+                group = []
+                groups.append((words, group))
+            if origin:
+                origins[origin] = group
+        group.append(index)
+
+    def priority(ids):
+        rows = [kept[index - 1] for index in ids]
+        platforms = {platform_name(row) for row in rows}
+        stances = defaultdict(set)
+        for row in rows:
+            if row["text"]:
+                stances[row["sentiment"]].add(platform_name(row))
+        disputed = any(left != right for left in stances["kladný"] for right in stances["záporný"])
+        engagement = sum(math.log1p(row["engagement"]) for row in rows)
+        return len(platforms), disputed, engagement, max(row["date"] or "" for row in rows)
+
+    clustered = sorted((ids for _, ids in groups if len(ids) > 1), key=priority, reverse=True)
+    return kept, clustered
+
+
+def platform_name(row):
+    return "Reddit" if row["source"] == "Reddit (webový index)" else row["source"]
+
+
+def coverage_order(rows, start):
+    start = date.fromisoformat(start)
+    platforms = defaultdict(list)
+    week_slots = Counter()
+    for row in rows:
+        platform = platform_name(row)
+        week = (date.fromisoformat(row["date"]) - start).days // 7 if row["date"] else None
+        bucket = (platform, week)
+        platforms[platform].append((week_slots[bucket], row))
+        week_slots[bucket] += 1
+    interleaved = [(slot, row) for batch in platforms.values()
+                   for slot, (_, row) in enumerate(sorted(batch, key=lambda item: item[0]))]
+    return [row for _, row in sorted(interleaved, key=lambda item: (item[0], -item[1]["relevance"]))]
+
+
+def reddit_discussions(pool, topic, start, end, posts):
+    rows = [row for row in posts if row and start <= row["date"] <= end]
+    query = relevance.PreparedQuery(topic)
+    rows = [row for row in rows if relevance.token_overlap_relevance(
+        query, row["title"] + " " + row["text"]) >= relevance.RELEVANCE_FLOOR]
+    rows.sort(key=lambda row: row["engagement"], reverse=True)
+    communities = list(dict.fromkeys(row["url"].split("/")[4] for row in rows))[:2]
+    calls = [pool.submit(source_result, lambda name=name: sources.reddit(topic, start, end, name))
+             for name in communities]
+    calls.extend(pool.submit(source_result, lambda row=row: sources.reddit_comments(row)) for row in rows[:2])
+    return [call.result() for call in calls]
 
 
 def research(value, env, cache):
@@ -212,22 +273,44 @@ def research(value, env, cache):
         tasks = {name: pool.submit(source_result, lambda search=search: search(topic, start, end))
                  for name, search in PLATFORMS.items()}
         tasks["YouTube"] = pool.submit(source_result, lambda: sources.youtube(topic, start, end, env.get("YOUTUBE_API_KEY")))
+        hn_comments = None if quick else pool.submit(source_result, lambda: sources.hn(topic, start, end, comments=True))
         x_task = pool.submit(x_result, settings, topic, start, end, env, cache)
         for name, future in tasks.items():
             state, rows = future.result()
             status[name] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
             gathered.extend(rows)
+        if hn_comments:
+            state, rows = hn_comments.result()
+            status["Hacker News (komentáře)"] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
+            gathered.extend(rows)
         if status.get("Reddit", {}).get("stav") == "HTTP 403":
             state, rows = source_result(lambda: sources.reddit_index(topic, start, end))
             status["Reddit (webový index)"] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
             gathered.extend(rows)
+        elif not quick and "Reddit" in tasks:
+            _, posts = tasks["Reddit"].result()
+            additions = reddit_discussions(pool, topic, start, end, posts)
+            if additions:
+                reports = Counter(state for state, _ in additions)
+                rows = [row for _, batch in additions for row in batch]
+                status["Reddit (cílený sběr)"] = {
+                    "stav": ", ".join(f"{state} ×{count}" for state, count in sorted(reports.items())),
+                    "normalizované": sum(row is not None for row in rows),
+                }
+                gathered.extend(rows)
         state, rows, usage = x_task.result()
         status["X"] = {"stav": state, "normalizované": len(rows)}
         gathered.extend(rows)
     items, groups = rank(topic, start, end, days, redact(gathered, secrets),
                          15 if quick else 40, settings["maxPosts"])
     for name in status:
-        status[name]["vybrané"] = sum(row["source"] == name for row in items)
+        if name == "Reddit (cílený sběr)":
+            continue
+        if name == "Hacker News (komentáře)":
+            status[name]["vybrané"] = sum(row["source"] == "Hacker News" and row.get("kind") == "komentář" for row in items)
+        else:
+            status[name]["vybrané"] = sum(row["source"] == name and
+                                           (name != "Hacker News" or row.get("kind") != "komentář") for row in items)
     return {"topic": topic, "slug": slug, "start": start, "end": end, "quick": quick,
             "youtubeRequests": int(bool(env.get("YOUTUBE_API_KEY"))),
             "redditIndexRequests": int("Reddit (webový index)" in status),

@@ -9,6 +9,7 @@ from pathlib import Path
 from research import EVIDENCE, ROOT
 
 MAX_REPORT_BYTES = 96_000
+HISTORY_SECTIONS = ("Narativy", "Mapa sentimentu", "Otevřené otázky")
 
 
 def sanitize(markdown):
@@ -18,7 +19,8 @@ def sanitize(markdown):
     )
     markdown = re.sub(r"!\[[^\]\n]*\](?:\([^\n]*?\)|\[[^\]\n]*\])", "", markdown)
     markdown = re.sub(r"(?m)^[ \t]*::[^\n]*\n?", "", markdown)
-    return markdown.replace("![", "[").replace("<", "&lt;").replace(">", "&gt;").strip()
+    markdown = markdown.replace("![", "[").replace("<", "&lt;").replace(">", "&gt;")
+    return re.sub(r"(?m)^( {0,3})&gt; ", r"\1> ", markdown).strip()
 
 
 def atomic_write(path, text):
@@ -32,6 +34,44 @@ def atomic_write(path, text):
         os.replace(temporary, path)
     finally:
         Path(temporary).unlink(missing_ok=True)
+
+
+def update_snapshot(snapshot, evidence, report):
+    rows = [row for row in evidence.get("evidence", [])
+            if isinstance(row, dict) and row.get("date") and row.get("text")
+            and row["text"] != "[úryvek vyřazen bezpečnostním filtrem]"]
+    coverage = {row["source"].split(" (", 1)[0] for row in rows}
+    if len(rows) < 5 or len(coverage) < 2:
+        return
+    sections = dict(re.findall(r"(?ms)^## ([^\n]+)\n(.*?)(?=^## |\Z)", report))
+    if not all(sections.get(name, "").strip() for name in HISTORY_SECTIONS[:2]):
+        return
+    if snapshot.parent.resolve() != snapshot.parent or snapshot.is_symlink():
+        raise ValueError("Unsafe snapshot path")
+    if snapshot.exists():
+        with snapshot.open(encoding="utf-8") as file:
+            previous = file.read(MAX_REPORT_BYTES)
+        metadata = previous.split("\n---\n", 1)[0] if previous.startswith("---\n") else ""
+        stamp = re.search(r"(?m)^timestamp: (\d{4}-\d{2}-\d{2})T", metadata)
+        if stamp and stamp[1] > evidence["end"]:
+            return
+        previous_coverage = re.search(r"(?m)^coverage: (\[[^\n]*\])$", metadata)
+        if previous_coverage:
+            try:
+                previous_sources = json.loads(previous_coverage[1])
+            except json.JSONDecodeError:
+                return
+            previous_core = {name for name in previous_sources if isinstance(name, str)} & {"Reddit", "Hacker News", "X"}
+            if previous_core - coverage:
+                return
+    summary = "\n\n".join(f"## {name}\n\n{sections[name].strip()}"
+                          for name in HISTORY_SECTIONS if sections.get(name, "").strip())
+    start = evidence.get("start", "")
+    if not isinstance(start, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start):
+        start = evidence["end"]
+    atomic_write(snapshot, f"---\ntitle: {json.dumps(evidence['topic'], ensure_ascii=False)}\n"
+                 f"timestamp: {evidence['end']}T00:00:00Z\nstart: {start}\n"
+                 f"coverage: {json.dumps(sorted(coverage), ensure_ascii=False)}\n---\n\n{summary}\n")
 
 
 def publish(evidence, markdown, dispatch_id="", root=ROOT):
@@ -57,10 +97,7 @@ def publish(evidence, markdown, dispatch_id="", root=ROOT):
     )
     target = Path("output") / "articles" / f"last30-{slug}-{end}.md"
     atomic_write(root / target, report)
-    if evidence.get("evidence"):
-        snapshot = root / "memory" / "topics" / f"last30-{slug}.md"
-        atomic_write(snapshot, f"---\ntitle: {json.dumps(evidence['topic'], ensure_ascii=False)}\n"
-                               f"timestamp: {end}T00:00:00Z\n---\n\n{report}")
+    update_snapshot(root / "memory" / "topics" / f"last30-{slug}.md", evidence, report)
     return target
 
 

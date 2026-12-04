@@ -1,0 +1,16 @@
+{
+  "topic": "Bitcoin",
+  "start": "2026-11-04",
+  "end": "2026-12-04",
+  "previous": "Syntetický snímek 5. 10.–4. 11. 2026. Reddit zvažuje náklady na uzel, Hacker News doporučuje měřit stav po synchronizaci.",
+  "rows": [
+    {"source":"Hacker News","url":"https://news.ycombinator.com/item?id=999001","title":"Bitcoin náklady uzlu a archivace","text":"Provoz plného archivu je drahý; pro ověření měřme stav po synchronizaci.","date":"2026-11-07","author":"test-hn","kind":"komentář","originUrl":"https://example.org/bitcoin-node?from=hn"},
+    {"source":"Reddit","url":"https://www.reddit.com/r/Bitcoin/comments/zztest/_/testa/","title":"Bitcoin náklady uzlu doma","text":"Pruned režim je přijatelný, pokud domácí uzel nemusí poskytovat celý archiv.","date":"2026-11-12","author":"test-reddit","kind":"komentář","originUrl":"https://example.org/bitcoin-node?from=reddit"},
+    {"source":"GitHub","url":"https://github.com/example-fixture/bitcoin-node-benchmark","title":"Bitcoin benchmark domácího uzlu","text":"Benchmark porovnává archivní a pruned konfiguraci na jednom disku; neuvádí údaje o adopci.","date":"2026-11-18","kind":"příspěvek"},
+    {"source":"Hacker News","url":"https://news.ycombinator.com/item?id=999002","title":"Bitcoin archivní uzel potřebuje měření","text":"První synchronizace a běžný provoz mají odlišné požadavky na disk.","date":"2026-11-20","author":"test-storage","kind":"komentář"},
+    {"source":"arXiv","url":"https://arxiv.org/abs/9999.00001","title":"Bitcoin test latence potvrzení","text":"Modelový abstrakt uvádí 12 scénářů pro porovnání latence a citlivost na špičky.","date":"2026-11-25","kind":"příspěvek"},
+    {"source":"Reddit","url":"https://www.reddit.com/r/Bitcoin/comments/zztest/_/testb/","title":"Bitcoin archivace a dostupnost starých bloků","text":"Menšinový argument požaduje archivní uzly kvůli dostupnosti starých bloků. Netvrdí, že archiv potřebuje každý uživatel.","date":"2026-12-01","author":"test-archive","kind":"komentář"},
+    {"source":"Polymarket","url":"https://polymarket.com/event/bitcoin-fixture","title":"Bitcoin testovací cenová otázka","text":"V syntetickém snímku z 2. prosince je tržní cena Ano 55 %. Předchozí cena není k dispozici.","date":"2026-12-02","kind":"příspěvek"},
+    {"source":"Yahoo Finance","url":"https://finance.yahoo.com/news/bitcoin-replay-fixture","title":"Bitcoin testovací titulek o volatilitě","text":"","date":"2026-12-04","kind":"příspěvek"}
+  ]
+}
