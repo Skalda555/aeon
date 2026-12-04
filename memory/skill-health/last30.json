@@ -1,10 +1,10 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T15:18:39Z",
+  "last_analyzed": "2026-12-04T15:32:28Z",
   "quality_score": 4,
-  "assessment": "Substantive, well-structured report that discloses its coverage gaps (Reddit 403, X 429, unopened sources) and cites URLs for most claims, though it is not independently checkable here and has a minor inconsistency (three vs. five HN threads read).",
+  "assessment": "Substantive, well-structured Czech report on the 4 Dec 2026 AI-bubble discourse with linked sources and Polymarket prices; it openly flags thin coverage, missing Reddit data, and unverified X claims rather than overstating them.",
   "flags": [],
-  "avg_score": 3.1,
+  "avg_score": 3.18,
   "history": [
     {
       "date": "2026-11-22",
@@ -70,6 +70,12 @@
       "date": "2026-12-04",
       "score": 4,
       "ts": "2026-12-04T15:18:39Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T15:32:28Z",
       "harness": "claude"
     }
   ]
