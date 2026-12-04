@@ -89,7 +89,7 @@ def twitterapi_windows(start, end, limit):
         earliest = last - timedelta(days=width + (index < extra_days) - 1)
         posts = quota + (index < extra_posts)
         if posts:
-            yield earliest.isoformat(), last.isoformat(), posts, "", {""}
+            yield earliest.isoformat(), last.isoformat(), posts, "Top", "", {""}
         last = earliest - timedelta(days=1)
 
 
@@ -99,7 +99,8 @@ def twitterapi_pages(key, topic, start, end, limit, reserve_page, deadline, usag
     next_request = time.monotonic()
     status = "Dostupný"
     while windows:
-        window_start, window_end, remaining, cursor, seen_cursors = windows.popleft()
+        window_start, window_end, remaining, query_type, cursor, seen_cursors = windows.popleft()
+        page = None
         for retry in range(TWITTERAPI_MAX_RETRIES + 1):
             if usage["requests"] >= MAX_X_PAGES:
                 return "Dosažen bezpečnostní limit stránek X", list(unique.values())
@@ -115,9 +116,18 @@ def twitterapi_pages(key, topic, start, end, limit, reserve_page, deadline, usag
             usage["requests"] += 1
             next_request = time.monotonic() + TWITTERAPI_REQUEST_INTERVAL
             try:
-                rows, fetched, next_cursor = sources.x_search(
+                page = sources.x_search(
                     "twitterapi", key, topic, window_start, window_end, sources.PAGE_SIZE, cursor,
+                    query_type=query_type,
                 )
+                break
+            except sources.TwitterAPIPageTooLarge as error:
+                usage["postsFetched"] += error.count
+                usage["estimatedMicroUsd"] += error.count * 150
+                if query_type == "Top":
+                    windows.appendleft((window_start, window_end, remaining, "Latest", "", {""}))
+                else:
+                    status = str(error)
                 break
             except SourceError as error:
                 if error.code == 429 and retry < TWITTERAPI_MAX_RETRIES:
@@ -126,6 +136,9 @@ def twitterapi_pages(key, topic, start, end, limit, reserve_page, deadline, usag
                 return str(error), list(unique.values())
             except (KeyError, TypeError, ValueError, ET.ParseError, OverflowError):
                 return "Neočekávaný formát odpovědi", list(unique.values())
+        if page is None:
+            continue
+        rows, fetched, next_cursor = page
         usage["pages"] += 1
         usage["postsFetched"] += fetched
         usage["estimatedMicroUsd"] += max(1, fetched) * 150
@@ -140,7 +153,7 @@ def twitterapi_pages(key, topic, start, end, limit, reserve_page, deadline, usag
                 status = "Stránkování zastaveno kvůli neplatnému nebo opakovanému kurzoru"
             else:
                 seen_cursors.add(next_cursor)
-                windows.append((window_start, window_end, remaining, next_cursor, seen_cursors))
+                windows.append((window_start, window_end, remaining, query_type, next_cursor, seen_cursors))
     return status, list(unique.values())
 
 

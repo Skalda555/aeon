@@ -1,6 +1,7 @@
 import hashlib
 import json
 import re
+import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
@@ -277,13 +278,19 @@ def youtube(topic, start, end, key):
     return rows
 
 
-def x_search(provider, key, topic, start, end, page_size, cursor=""):
+class TwitterAPIPageTooLarge(SourceError):
+    def __init__(self, count):
+        super().__init__("TwitterAPI.io překročilo dokumentovaný limit stránky")
+        self.count = count
+
+
+def x_search(provider, key, topic, start, end, page_size, cursor="", *, query_type="Top"):
     query = f'"{topic}" {x_date_filters(start, end)}'
     if provider == "twitterapi":
         since = int(datetime.fromisoformat(start).replace(tzinfo=timezone.utc).timestamp())
         until = int(datetime.combine(date.fromisoformat(end) + timedelta(days=1), datetime.min.time(), timezone.utc).timestamp())
         query = f'"{topic}" since_time:{since} until_time:{until}'
-        data = request(provider, {"query": query, "queryType": "Top", "cursor": cursor},
+        data = request(provider, {"query": query, "queryType": query_type, "cursor": cursor},
                        header=("X-API-Key", key))
         raw = data["tweets"]
     elif provider == "xquik":
@@ -300,7 +307,12 @@ def x_search(provider, key, topic, start, end, page_size, cursor=""):
         raw = data["data"]
     if not isinstance(raw, list):
         raise SourceError("Neočekávaný formát výsledků X")
-    if len(raw) > page_size:
+    count = len(raw)
+    if provider == "twitterapi":
+        print(f"TwitterAPI.io {query_type}: {count} položek (limit {page_size})", file=sys.stderr)
+        if count > page_size:
+            raise TwitterAPIPageTooLarge(count)
+    elif count > page_size:
         raise SourceError("Poskytovatel překročil dokumentovaný limit stránky")
     rows = []
     for row in records(raw):
@@ -321,4 +333,4 @@ def x_search(provider, key, topic, start, end, page_size, cursor=""):
             next_cursor = candidate
         else:
             next_cursor = ""
-    return rows, len(raw), next_cursor
+    return rows, count, next_cursor
