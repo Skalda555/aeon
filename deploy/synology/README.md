@@ -2,6 +2,8 @@
 
 Postup je určený pro DS220+ s DSM 7.4.1, procesorem x86-64 a 6 GB RAM. Projekt `aeon-dashboard` poběží odděleně v Container Manageru. Dashboard upravuje konfiguraci Aeonu a odesílá požadavky na spuštění. Výzkum, plánování a výstupy nadále zajišťují GitHub Actions ve vašem forku.
 
+Obraz je ověřený lokálně na Linuxu x86-64. Node.js 24 uvádí pro podporované prostředí x86-64 s glibc jádro Linux 4.18 nebo novější. Na DS220+ s jádrem 4.4.302+ proto při prvním spuštění ověřte, že kontejner přejde do stavu `healthy`. [Podporované platformy Node.js 24](https://github.com/nodejs/node/blob/v24.x/BUILDING.md#platform-list)
+
 ## 1. Připravte projekt a přihlašovací údaje
 
 1. Rozbalte zdrojový archiv zvoleného commitu Aeonu do samostatné soukromé složky na NASu, například `/volume1/docker/aeon-dashboard`. Kořen této složky musí obsahovat `Dockerfile` a `docker-compose.yml`. První build stahuje obrazy, balíčky npm a buildové fonty. Na DS220+ může trvat několik minut.
