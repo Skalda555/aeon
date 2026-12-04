@@ -1,123 +1,190 @@
 # Last 30 Days – AI Bubble
 
-Období: **4. 11.–4. 12. 2026**
+Období: **4. listopadu až 4. prosince 2026**
 
-Pokrytí je neúplné: Reddit skončil HTTP 403 a jeho webový index HTTP 429; X vrátil HTTP 429, ale podklady obsahují 18 vybraných příspěvků z 20 stažených. arXiv nemá vybrané položky, Yahoo Finance rovněž; StockTwits vyžaduje ticker a YouTube neměl dostupný klíč. Závěry proto popisují tento výběrový vzorek, nikoli obecný názor investorů či veřejnosti.
+**Omezení pokrytí:** Vzorek není reprezentativním průzkumem trhu. Příspěvky X pocházejí pouze ze 4. prosince; většina relevantních položek HN je z druhé poloviny období. Reddit při přímém sběru vrátil HTTP 403 a jeho index HTTP 429; níže jej doplňují datované výsledky WebSearch. Finanční tvrzení v příspěvcích nejsou auditovanými údaji.
 
 ## Verdikt
 
-Oproti předchozímu snímku přibyl silnější, ale stále neověřený důraz na financování: nová debata se točí kolem kapitálových potřeb OpenAI a financování datacenter, zatímco ceny Polymarketu ukazují rozdílné tržní odhady podle firmy a horizontu. [HN: komentář k financování OpenAI](https://news.ycombinator.com/item?id=50756653), [zpráva Bank of England](https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-november-2026.pdf#page=30), [kontrakt na defaulty](https://polymarket.com/event/which-ai-companies-default-before-2028)
+**Vzorek dokládá spor o finanční udržitelnost AI investic: vedle tvrzení o praskající bublině obsahuje argumenty o užitečnosti technologie, zatímco zachycená cena kontraktu Polymarketu na prasknutí v roce 2026 činí 18 % „Ano“.** [HN: komentář o financování](https://news.ycombinator.com/item?id=50756653), [HN: protinázor](https://news.ycombinator.com/item?id=50756997), [Polymarket](https://polymarket.com/event/ai-bubble-burst-by)
 
 ## Co se změnilo
 
-Předchozí snímek zahrnoval GitHub, Hacker News a Polymarket; srovnávat lze jen tyto společné zdroje. Tehdy už se objevovalo téma financování infrastruktury a spor, zda bublina praská, nebo pouze defluje. Nový vzorek přidává další komentáře k možným potížím OpenAI s kapitálem a větší počet příspěvků X, které tvrdí, že bublina praská nebo zatěžuje ekonomiku. Tyto příspěvky jsou názory, ne ověřené finanční údaje.
+Uložená srovnávací základna má stejné datum 4. prosince a stejný začátek období. **Nejde o předchozí měsíční okno**, proto nelze doložit meziměsíční zesílení, ústup ani obrat sentimentu.
 
-Ceny Polymarketu **nelze označit za změnu postoje v čase**: podklady poskytují jednotlivé hodnoty, ale ne srovnatelnou řadu z minulého okna. Přibyly také nové repozitáře s nástroji pro sledování bubliny; jejich přítomnost dokládá zájem o měření, nikoli stav trhu.
+Přetrvávají stejné motivy: financování OpenAI, návratnost infrastruktury, úvěrové riziko a oddělení technologické užitečnosti od investiční návratnosti. Aktuální evidence obsahuje jiné příspěvky X; rozdíl ve výběru není důkazem změny postoje. Institucionální tvrzení ze starého reportu zde nepřebírám jako nově ověřená fakta.
 
 ## Pět hlavních zjištění
 
-1. **Diskuse na Hacker News zůstává rozdělená.** Titulky z 23.–24. listopadu mluví o praskání či úniku vzduchu z bubliny; jiný titulek tvrdí, že bublina „výrazně deflovala“, ale nepraskla. [HN: „Buckle Up the AI Bubble Is Popping“](https://news.ycombinator.com/item?id=50614037), [HN: „Air Is Easing Out of the AI Bubble“](https://news.ycombinator.com/item?id=50631574), [HN: „The AI bubble hasn't burst, but it has significantly deflated“](https://news.ycombinator.com/item?id=50620992)
+1. **Ani titulky HN nenabízejí jednotnou diagnózu.** Dne 23. listopadu se objevují formulace „bublina praská“ i „výrazně splaskla, ale nepraskla“. Jde o rámování odkazovaných textů, nikoli o zjištěný konsenzus komentujících. [HN: titulek „Buckle Up…“](https://news.ycombinator.com/item?id=50614037), [HN: titulek „significantly deflated“](https://news.ycombinator.com/item?id=50620992)
 
-2. **Komentáře o OpenAI spojují ocenění, získávání kapitálu a závazky na výpočetní kapacitu.** Jeden komentář předpovídá nucenou správu; jiný odmítá, že kritika bubliny vyvrací užitečnost AI. Jde o protichůdné názory pod jedním vláknem, nikoli o potvrzený stav financování. [HN: komentář k financování OpenAI](https://news.ycombinator.com/item?id=50756653), [HN: protinázor v komentáři](https://news.ycombinator.com/item?id=50756997)
+2. **Obavy o OpenAI mají konkrétnější podobu než obecné heslo o bublině:** komentující spojují příjmy, platící zákazníky a závazky na výpočetní kapacitu. Příspěvky však nedokládají skutečnou platební neschopnost. [HN: komentář woeirua](https://news.ycombinator.com/item?id=50756653), [X: TimYourCOO](https://x.com/i/status/2128835927472587238)
 
-3. **Institucionální zprávy popisují významné, ale různorodé finanční riziko výstavby datacenter.** Bank of England uvádí rozšiřování financování přes dluhopisy, pákové financování a soukromý úvěr; její zpráva cituje odhad, že soukromý úvěr může financovat 700 miliard USD kapitálových výdajů datacenter v letech 2026–2028. Jde o citovaný odhad, nikoli realizovaný součet. [Bank of England, Financial Stability Report, listopad 2026](https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-november-2026.pdf#page=30)
+3. **Opakování zprávy není nezávislé potvrzení.** Dvě položky HN z 26. a 27. listopadu o výzkumu předpovídajícím kolaps mají podle kolektoru shodný cílový zdroj. Jejich 9 a 41 bodů představuje odezvu dvou příspěvků na stejný podklad. [HN: první titulek](https://news.ycombinator.com/item?id=50656893), [HN: druhý titulek](https://news.ycombinator.com/item?id=50662153)
 
-4. **Polymarket odlišuje riziko podle firmy i délky horizontu.** Zachycené ceny „Ano“ pro snížení ratingu NVIDIA, CoreWeave a Meta před rokem 2028 jsou vyšší než ceny pro stejnou událost do 30. června 2027. Tyto ceny jsou momentkou kontraktů s různými termíny, nikoli vývojem jedné ceny v čase. [Před rokem 2028](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028), [do 30. června 2027](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-by-june-30-2027)
+4. **Predikční trhy rozlišují default a snížení ratingu.** Zachycených 8 % pro default OpenAI před rokem 2028 nelze přímo porovnávat s 54 % pro snížení ratingu NVIDIA ve stejném horizontu: jde o jiné firmy a jiné události. [Defaulty](https://polymarket.com/event/which-ai-companies-default-before-2028), [Ratingy](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028)
 
-5. **GitHubové projekty nabízejí vlastní sledování AI bubliny, ale jejich výsledky nebyly v podkladech ověřeny.** Některé popisy zmiňují valuace, kapitálové výdaje, financování a poptávku; nelze z nich vyvozovat, že bublina skutečně existuje nebo že dané metody fungují. [AI bubble dashboard](https://github.com/576657922/ai-bubble-dashboard), [AI bubble stress engine](https://github.com/ELMAJ22/ai-bubble-stress-engine), [AI bubble index](https://github.com/dshong12-hash/ai-bubble-index)
+5. **Existují projekty pro měření rizika, jejich přesnost ale doložena není.** GitHubové popisy zmiňují valuace, kapitálové výdaje, financování a poptávku; evidence neobsahuje ověřenou historii predikcí. [Stress engine](https://github.com/ELMAJ22/ai-bubble-stress-engine), [Dashboard](https://github.com/576657922/ai-bubble-dashboard)
 
 ## Narativy
 
-1. **„Bublina praská“ versus „jen defluje“** — Hacker News (23.–27. listopadu), X (4. prosince) a predikční trh. HN titulky rámují vývoj různě; několik příspěvků X tvrdí, že krach už probíhá, zatímco tržní kontrakt zachytil 18 % pro prasknutí bubliny v roce 2026. To nejsou srovnatelné typy důkazů: titulky a příspěvky zachycují rámování, cena kontraktu momentální tržní ocenění. [HN: „Buckle Up the AI Bubble Is Popping“](https://news.ycombinator.com/item?id=50614037), [HN: „The AI bubble hasn't burst, but it has significantly deflated“](https://news.ycombinator.com/item?id=50620992), [X: příspěvek o poklesu polovodičů](https://x.com/i/status/2128817994700669185), [Polymarket](https://polymarket.com/event/ai-bubble-burst-by)
+### 1. „Už praskla“ versus postupná korekce
 
-2. **Financování OpenAI a závazky za výpočetní kapacitu** — Hacker News, X a Redditový webový index. HN komentář spekuluje o nucené správě; příspěvek X klade otázky k budoucím závazkům a příjmům OpenAI. Redditový index uvádí vlákno z 1. prosince o údajných potížích s investičním kolem, ale přímé načtení Redditu selhalo. Tyto záznamy zachycují obavy, nikoli potvrzený stav financování. [HN: komentář](https://news.ycombinator.com/item?id=50756653), [X: příspěvek o závazcích OpenAI](https://x.com/i/status/2128822123384680902), [Reddit: vlákno podle webového indexu](https://www.reddit.com/r/AIBubble/comments/1ya14xd/this-is-how-the-ai-circular-financing-loop-starts/)
+**Platformy a období:** Reddit podle indexu, 6. listopadu; HN, 23.–27. listopadu; X, 4. prosince.
 
-3. **Financování datacenter může být citlivé na cenu dluhu a kvalitu příjmů** — institucionální zprávy a X. Bank of England popisuje širší okruh zdrojů financování a citovaný odhad investic ze soukromého úvěru; podklady X obsahují tvrzení o kruhových finančních vazbách, která nejsou sama doloženým auditem. Záleží na tom, zda očekávané příjmy a využití kapacity unesou náklady financování. [Bank of England](https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-november-2026.pdf#page=30), [X: tvrzení o kruhovém dluhu](https://x.com/i/status/2128817512380862754)
+Redditový titulek „The bubble has popped!“ zachycuje jednoznačně pesimistický rámec. HN nabízí mírnější variantu „significantly deflated“. Příspěvek DeepInference na X naopak používá sérii katastrofických tvrzení ironicky a argumentuje odolností indexů.
 
-4. **Riziko se liší podle společnosti a typu události** — Polymarket. Cena defaultu OpenAI před rokem 2028 je v podkladech 8 %, zatímco pro snížení ratingu NVIDIA je 54 %. Různé události a různé podmínky kontraktů nelze sloučit do jediného odhadu „rizika AI“. [Defaulty](https://polymarket.com/event/which-ai-companies-default-before-2028), [snížení ratingu](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028)
+**Krátká citace:** „The bubble has popped!“ — Reddit: titulek, datum vlákna podle indexu 6. listopadu. [Reddit](https://www.reddit.com/r/AIBubble/comments/1xpjoik/the_bubble_has_popped/)
 
-5. **Vznikají nástroje, které se snaží riziko bubliny měřit** — GitHub. Repozitáře popisují dashboardy a indexy, některé zmiňují valuace, kapitálové výdaje, financování a poptávku. Evidence neobsahuje jejich výstupy ani ověřené metodiky, takže jde o samostatný signál zájmu o měření. [Dashboard](https://github.com/576657922/ai-bubble-dashboard), [stress engine](https://github.com/ELMAJ22/ai-bubble-stress-engine)
+**Rozpor:** [HN: titulek o splasknutí](https://news.ycombinator.com/item?id=50620992), [X: DeepInference](https://x.com/i/status/2128829436107612457).
 
-6. **Tržní korekce sama neříká, zda AI jako technologie zůstane užitečná** — komentáře Hacker News a příspěvky X. V HN zaznívá argument, že AI může být užitečná i při finančním poklesu; jiní komentující tvrdí, že přehnaná očekávání automatizace podporují bublinový příběh. To odděluje technologickou adopci od návratnosti konkrétních investic. [HN: komentář o užitečnosti AI](https://news.ycombinator.com/item?id=50756997), [HN: komentář o vládním financování výzkumu](https://news.ycombinator.com/item?id=50565264), [HN: diskuse o automatizaci programování](https://news.ycombinator.com/item?id=50723971)
+Význam spočívá v nejednotné definici „prasknutí“: korekce cen, zhoršení financování a zánik firem jsou různé jevy.
 
-7. **Příspěvky X spojují AI investice s širším makroekonomickým rizikem, ale nepředkládají ověřitelnou analýzu.** Jeden příspěvek tvrdí, že AI bublina spolu s konfliktem na Blízkém východě ohrožuje globální ekonomiku; samotný příspěvek není náhradou za zprávu OECD. [X: příspěvek o dvojím šoku](https://x.com/i/status/2128821045352419681), [OECD Economic Outlook, prosinec 2026](https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/7d1b78b8-en.pdf#page=42)
+### 2. Monetizace a financování OpenAI
+
+**Platformy a období:** HN a X, 4. prosince.
+
+Komentář woeirua spojuje konkurenční tlak a výpočetní závazky s očekáváním nucené správy. TimYourCOO interpretuje údajné nenaplnění příjmových očekávání jako problém adopce a pracovních postupů. Jeho finanční čísla jsou zprostředkovaným tvrzením, nikoli zde ověřeným výsledkem společnosti.
+
+**Krátká citace:** „I do think they end up in receivership soon.“ — HN: komentář. [woeirua](https://news.ycombinator.com/item?id=50756653)
+
+**Protinázor:** Ve stejné diskusi mosfets argumentuje dosud nevyužitým potenciálem AI. Nevyvrací tím finanční rizika; zpochybňuje závěr o vyčerpané poptávce. [HN: komentář mosfets](https://news.ycombinator.com/item?id=50756997)
+
+### 3. Investiční cyklus jako síť finančních závazků
+
+**Platformy a období:** HN, 3. prosince; X a GitHub, záznamy ze 4. prosince.
+
+Show HN představuje mapování finančních vazeb údajně ze SEC filings. Projekt stress engine deklaruje sledování valuací, výdajů, financování a poptávky. Příspěvek X zmiňuje riziko kruhového financování.
+
+**Krátká citace:** „Who owes whom in the AI buildout“ — HN: titulek. [Show HN](https://news.ycombinator.com/item?id=50746400)
+
+Tyto položky dokládají zájem o mechanismus přenosu problémů mezi firmami. Samotné podklady však neobsahují ověřenou mapu expozic ani důkaz nastávajícího řetězového selhání. [GitHub](https://github.com/ELMAJ22/ai-bubble-stress-engine), [X: scénář 0x8104](https://x.com/i/status/2128834075335024766)
+
+### 4. Užitečnost AI a návratnost investic se mohou rozcházet
+
+**Platformy a období:** HN, 2.–4. prosince; X, 4. prosince.
+
+Ask HN zpochybňuje extrapolaci dílčí automatizace na úplné převzetí vývoje softwaru. Příspěvek ahzeejawhar naopak popisuje výraznou úsporu času při konkrétní zákaznické práci. Jde o osobní zkušenost, nikoli kontrolované měření.
+
+**Krátká citace:** „Now it takes about 10 minutes.“ — X, tvrzení autora. [ahzeejawhar](https://x.com/i/status/2128831683986100512)
+
+**Rozpor:** [HN: otázka k mezím automatizace](https://news.ycombinator.com/item?id=50723971).
+
+Praktická hodnota jednotlivého použití sama neurčuje přiměřenou valuaci dodavatele ani návratnost celé infrastruktury.
+
+### 5. Obava z veřejné záchrany sektoru
+
+**Platforma a období:** HN, 19. listopadu.
+
+jerf očekává, že strategická soutěž přiměje vlády udržet výzkumné laboratoře při životě. boshalfoshal v jiné diskusi zpochybňuje samotný předpoklad bubliny a ptá se, jaký bailout kritici myslí.
+
+**Krátká citace:** „Also what bailout are they referring to?“ — HN: komentář. [boshalfoshal](https://news.ycombinator.com/item?id=50566856)
+
+**Opačný scénář:** [HN: komentář jerf](https://news.ycombinator.com/item?id=50565264).
+
+Jde o spor o budoucí politickou reakci. Evidence nedokládá schválený záchranný program.
 
 ## Menšinový pohled
 
-V komentářích HN se objevuje názor, že kritici bubliny mohou podceňovat již dosaženou užitečnost AI a že technologický přínos může přetrvat i při finanční korekci. Je to doložený menšinový názor v dostupném vzorku, nikoli měření jeho četnosti. [HN: komentář](https://news.ycombinator.com/item?id=50756997)
+V převážně varovném výběru zaznívá názor, že skeptici podceňují praktickou sílu AI a prostor pro další adopci. Konkrétním příkladem je [HN: komentář mosfets](https://news.ycombinator.com/item?id=50756997). Je to doložený protinázor ve vzorku; jeho četnost v širší komunitě neznáme.
 
 ## Mapa sentimentu
 
-| Narativ | Hacker News | GitHub | Polymarket | X | Reddit |
+Postoj se vztahuje ke konkrétnímu narativu. Ceny kontraktů nejsou sentimentem komunity.
+
+| Narativ | Hacker News | X | Reddit – index | GitHub | Polymarket |
 |---|---|---|---|---|---|
-| Bublina praská / defluje | Smíšené titulky a reakce | Neurčitelný | 18 % „Ano“ pro prasknutí v roce 2026 | Převážně varovné příspěvky v malém vzorku | Nedostatečné podklady; HTTP 403, index HTTP 429 |
-| Financování OpenAI | Pesimistický komentář i protinázor | Nedostatečné podklady | 8 % „Ano“ pro default před 2028 | Obavy o závazky a příjmy | Jedno relevantní vlákno indexováno; přímé načtení nedostupné |
-| Riziko financování datacenter | Varovné titulky a komentáře | Nástroje pro sledování, postoj neurčitelný | Různé ceny podle firmy a horizontu | Tvrzení o dluhu a širších rizicích | Nedostatečné podklady |
-| Užitečnost AI při korekci | Smíšené komentáře | Neurčitelný | Nedostatečné podklady | Jeden příspěvek odmítá velkou bublinu; nelze zobecnit | Nedostatečné podklady |
+| Bublina již praská | Smíšené titulky | Varování i ironická polemika | Pesimistický vybraný titulek | Neurčitelný | 18 % „Ano“ pro rok 2026 |
+| Financování OpenAI | Pesimistický komentář i protinázor | Obavy o monetizaci | Nedostatek použitých podkladů | Neurčitelný | 8 % pro default před 2028 |
+| Síť finančních závazků | Neutrální titulkový signál | Záporný scénář | Nedostatek podkladů | Deklarovaný zájem o měření | Kontrakty rozlišují typ rizika |
+| Praktická užitečnost AI | Smíšený | Kladná osobní zkušenost | Nedostatek podkladů | Neurčitelný | Bez odpovídajícího podkladu |
+| Veřejná záchrana | Protichůdné spekulace | Nedostatek použitých podkladů | Nedostatek podkladů | Bez podkladů | Bez podkladů |
 
 ## Datové body
 
-- **18 % „Ano“** pro kontrakt „AI bubble burst in 2026?“ v zachyceném snímku z 4. prosince. Jde o cenu kontraktu v daném okamžiku; podklady neobsahují další časový bod. [Polymarket](https://polymarket.com/event/ai-bubble-burst-by)
-- **8 % pro OpenAI, 6 % pro Anthropic a 9 % pro Oracle** u kontraktů na default před rokem 2028; zachycené 4. prosince. Nejde o potvrzený výsledek ani jistou pravděpodobnost. [Polymarket](https://polymarket.com/event/which-ai-companies-default-before-2028)
-- U snížení ratingu před rokem 2028 jsou zachyceny ceny **54 % pro NVIDIA, 48 % pro CoreWeave a 38 % pro Meta**. Pro kontrakty do 30. června 2027 jsou to **44 %, 34 % a 27 %**. Jde o rozdílné termíny, nikoli měření vývoje jedné ceny. [Před rokem 2028](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028), [do 30. června 2027](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-by-june-30-2027)
-- Bank of England cituje odhad, že **700 miliard USD** výdajů na datacentra v letech **2026–2028** by mohlo být financováno soukromým úvěrem. Jde o odhad připsaný analytikům Morgan Stanley, ne o již vynaloženou částku. [Bank of England](https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-november-2026.pdf#page=30)
-- HN vlákno z 4. prosince tvrdí, že v daném čtvrtletí dosáhly komentáře v náborovém vlákně maxima; autor připouští možné zkreslení boty či AI agenty. Jde o tvrzení autora vlákna bez nezávislého ověření. [HN: náborové komentáře](https://news.ycombinator.com/item?id=50756320)
-- Kolektor X zaznamenal **2 požadavky, 1 úspěšnou stránku a 20 stažených příspěvků**; vybral 18. Rezervace činila **0,006 USD**, odhad nákladů **0,003 USD**. Cache byla vypnutá; faktura poskytovatele není součástí podkladů.
+- **41 a 9 bodů HN**, 27. a 26. listopadu: dvě položky odkazující na stejný výzkumný podklad; body nesčítám do ukazatele důvěryhodnosti. [41 bodů](https://news.ycombinator.com/item?id=50662153), [9 bodů](https://news.ycombinator.com/item?id=50656893)
+- **35 versus 11 bodů HN**, 23. listopadu: titulky o praskání a splasknutí. Nejde o hlasování mezi těmito interpretacemi. [Praskání](https://news.ycombinator.com/item?id=50614037), [Splasknutí](https://news.ycombinator.com/item?id=50620992)
+- **30–45 minut versus přibližně 10 minut na zákazníka**, příspěvek X ze 4. prosince: neověřená osobní zkušenost autora. [Zdroj](https://x.com/i/status/2128831683986100512)
+- **0 hvězdiček v zachycené metrice** u uvedeného stress enginu a dashboardu: evidence neposkytuje důkaz širšího přijetí. [Stress engine](https://github.com/ELMAJ22/ai-bubble-stress-engine), [Dashboard](https://github.com/576657922/ai-bubble-dashboard)
 
 ## Samostatné signály
 
-- X obsahuje několik jednotlivých příspěvků, které tvrdí, že možné prasknutí bubliny by dopadlo na širší ekonomiku nebo pracovní trh. Jde o názory autorů bez nezávislého potvrzení v těchto záznamech. [X: ekonomické dopady](https://x.com/i/status/2128828036657091024), [X: dopad na širší trh](https://x.com/i/status/2128828091933815036)
-- Jeden příspěvek X odmítá tezi o velké bublině a tvrdí, že datacentrový výpočetní výkon nemusí být vhodný pro těžbu Bitcoinu. Téma propojuje AI infrastrukturu s kryptoměnami, ale příspěvek není technickým srovnáním. [X](https://x.com/i/status/2128825527649906696)
-- Několik repozitářů GitHub popisuje nástroje pro sledování bubliny nebo finanční křehkosti. Jejich zdrojová data, výpočty ani výsledky nebyly v evidenci ověřeny. [AI bubble monitor](https://github.com/GunDamnBoy/ai-bubble-monitor), [AI bubble oracle](https://github.com/BigBandaid2/ai-bubble-oracle)
+- **Trh práce:** Autor Tell HN tvrdí, že počet komentářů v „Who Wants To Be Hired“ dosáhl čtvrtletního maxima; sám připouští vliv botů. Bez časové řady a očištění nelze určit vývoj zaměstnanosti. Dosud nepotvrzeno jinou použitou platformou. [HN: příspěvek](https://news.ycombinator.com/item?id=50756320)
+- **Energetika:** Příspěvek X očekává rušení plánovaných plynových elektráren při prasknutí bubliny. Neuvádí doložený seznam zrušených projektů. Dosud nepotvrzený scénář. [X](https://x.com/i/status/2128836474501996838)
 
 ## Výrazné hlasy
 
-- **Keith McCullough** zveřejnil příspěvek rámující pohyb polovodičů jako medvědí odraz; příspěvek uvádí pokles „42,5 % od červnového vrcholu“, ale podklady toto číslo nezávisle neověřují. [X](https://x.com/i/status/2128817994700669185)
-- **Joseph_Invests** položil otázky ohledně závazků a příjmů OpenAI. Čísla v příspěvku jsou jeho tvrzení, nikoli ověřená fakta. [X](https://x.com/i/status/2128822123384680902)
-- **rykam** představil na Hacker News projekt mapující finanční vztahy v AI výstavbě podle podání SEC; evidence neobsahuje výstupy projektu. [HN](https://news.ycombinator.com/item?id=50746400)
+- **woeirua:** konkrétní pesimistická argumentace o financování OpenAI. [HN: komentář](https://news.ycombinator.com/item?id=50756653)
+- **mosfets:** protinázor založený na nevyužitém potenciálu adopce. [HN: komentář](https://news.ycombinator.com/item?id=50756997)
+- **TimYourCOO:** rozlišuje výkon modelu a změnu firemních procesů. [X](https://x.com/i/status/2128835927472587238)
+- **rykam:** představuje projekt mapování finančních vazeb. [HN: příspěvek](https://news.ycombinator.com/item?id=50746400)
+
+Jde o autorské účty uvedené v evidenci; jejich identita ani odbornost nebyly ověřovány.
 
 ## Predikční trhy
 
-Relevantní kontrakty se týkají prasknutí AI bubliny v roce 2026, defaultů vybraných společností před rokem 2028 a snížení ratingů do dvou termínů. U každého kontraktu jsou k dispozici pouze zachycené ceny z jednoho časového bodu, takže nelze popsat trend. Cena „Ano“ je tržní cena kontraktu, ne jistá pravděpodobnost skutečné události.
+Snímek kolektoru z **4. prosince 2026**, bez přesného času a údajů o likviditě:
+
+| Kontrakt | Zachycená cena „Ano“ |
+|---|---:|
+| Prasknutí AI bubliny v roce 2026 | 18 % |
+| Default před 2028: OpenAI / Anthropic / Oracle | 8 % / 6 % / 9 % |
+| Snížení ratingu před 2028: NVIDIA / CoreWeave / Meta | 54 % / 48 % / 38 % |
+| Snížení ratingu do 30. 6. 2027: NVIDIA / CoreWeave / Meta | 44 % / 34 % / 46 % |
+
+Zdroje: [Bublina](https://polymarket.com/event/ai-bubble-burst-by), [Defaulty](https://polymarket.com/event/which-ai-companies-default-before-2028), [Ratingy před 2028](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-before-2028), [Ratingy do června 2027](https://polymarket.com/event/which-ai-companies-get-a-credit-downgrade-by-june-30-2027).
+
+U Meta je kratší horizont oceněn výše než delší. Bez pravidel kontraktů, likvidity a synchronizovaného času nelze vysvětlit příčinu tohoto rozdílu ani ceny chápat jako konzistentní prognózu. Jediný snímek neumožňuje určit trend.
 
 ## Otevřené otázky
 
-- Uzavře OpenAI popisované investiční kolo a za jakých podmínek? Rozhodly by veřejné informace od společnosti, investorů nebo regulatorní dokumentace.
-- Odpovídají závazky na výpočetní kapacitu očekávaným příjmům? Byly by potřeba srovnatelné údaje o smlouvách, využití infrastruktury, příjmech a peněžních tocích.
-- Promítá se zpřísnění financování datacenter do skutečných projektů? Rozhodly by údaje o schválených a odložených půjčkách, cenách úvěrů a zrušených či pozastavených projektech.
-- Jak reprezentativní jsou příspěvky X a komentáře HN pro širší trh? Bylo by potřeba větší, časově srovnatelný vzorek s jasným výběrem příspěvků.
-- Jsou GitHubové indexy reprodukovatelné a užitečné? Rozhodly by zveřejněná metodika, původ dat, historie předpovědí a srovnání s výsledky.
+- **Unese monetizace investiční závazky?** Rozhodnou srovnatelné údaje o příjmech, maržích, peněžních tocích a smluvních závazcích.
+- **Přenáší se tlak mezi firmami?** Potřebná je ověřitelná mapa úvěrů, záruk, investic a odběratelských vztahů.
+- **Jaké úspory přináší AI po započtení kontroly a oprav?** Rozhodnou opakovaná měření skutečných pracovních postupů.
+- **Změnil se sentiment?** Je třeba stejné platformy vzorkovat stejnou metodou v následujícím nepřekrývajícím se okně.
 
 ## Fakta, interpretace a spekulace
 
-**Doložená fakta:** Evidence obsahuje příspěvky X, záznamy HN, repozitáře GitHubu a ceny kontraktů Polymarketu. Zpráva Bank of England uvádí citovaný odhad financování datacenter. Zdroje mají různé pokrytí; Reddit a X měly při sběru chyby.
+**Fakta doložená podklady:** Evidence zaznamenává uvedené titulky, komentáře, popisy repozitářů a ceny kontraktů. Dvě výzkumné položky HN sdílejí cílový zdroj.
 
-**Interpretace:** Vzorek ukazuje, že debata o AI bublině se vedle cen akcií soustředí na financování, úvěrové riziko a návratnost infrastruktury. Rozdílné ceny kontraktů naznačují, že trh rozlišuje mezi firmami, událostmi a horizonty.
+**Interpretace:** Debata rozlišuje technologickou hodnotu AI, ekonomiku konkrétních dodavatelů a financování infrastruktury. Tyto otázky mohou mít rozdílné odpovědi.
 
-**Spekulace:** Tvrzení o blížícím se defaultu OpenAI, konci konkrétních laboratoří či nevyhnutelném pádu celého sektoru jsou v podkladech názory nebo scénáře. Existence příspěvku, repozitáře ani kontraktu nepotvrzuje jejich pravdivost.
+**Spekulace:** Brzká nucená správa OpenAI, řetězové finanční selhání, vládní záchrana nebo rušení elektráren zůstávají v tomto vzorku scénáři autorů. Existence příspěvku jejich pravdivost nepotvrzuje.
 
 ## Praktická relevance
 
-- **Investor:** Oddělit riziko konkrétní firmy, cenu dluhu a valuaci celého sektoru. Ověřit skutečné závazky, peněžní toky a náklady financování; ceny predikčních trhů ani příspěvky na sociálních sítích nejsou potvrzením budoucích událostí.
-- **Vývojář:** Repozitáře mohou posloužit jako inspirace pro sledování výdajů a rizik, ale před použitím je třeba prověřit metodiku, zdroje dat a aktualizace.
-- **Kryptoměnový výzkum:** Téma není přímo o kryptoměnách. Jednotlivý příspěvek X zmiňuje, že AI výpočetní výkon nemusí být vhodný pro těžbu Bitcoinu; technické srovnání však chybí.
+- **Investor:** Ověřit závazky a peněžní toky konkrétních firem. Oddělit korekci akcií, snížení ratingu a default.
+- **Vývojář:** Měřit čas i kvalitu výsledku v konkrétním procesu, včetně lidské kontroly. GitHubové indexy prověřit podle metodiky a historie výstupů.
+- **Kryptoměnový výzkum:** Tento vzorek nedokládá příčinný vztah mezi AI finančním cyklem a cenami kryptoměn; takovou hypotézu by musely podpořit samostatné údaje.
 
 ## Zdroje a spotřeba API
 
-**Evidence kolektoru:** Počet položek je 58 a počet platforem 4. GitHub 18, Hacker News 10, Hacker News (komentáře) 8, Polymarket 4, X 18.
+**Evidence kolektoru:** Počet položek je 60 a počet platforem 4. GitHub 18, Hacker News 10, Hacker News (komentáře) 8, Polymarket 4, X 20.
 
 **Dostupnost kolektoru.** Reddit (HTTP 403) · Hacker News (Dostupný) · GitHub (Dostupný) · Polymarket (Dostupný) · arXiv (Dostupný) · Yahoo Finance (Dostupný) · StockTwits (Pro přímé vyhledávání zadejte ticker $SYMBOL) · YouTube (Chybí volitelný klíč YouTube) · Hacker News (komentáře) (Dostupný) · Reddit (webový index) (HTTP 429) · X (HTTP 429).
 
-**Doplněné výsledky WebSearch:** 3. [Reddit: AI circular financing](https://www.reddit.com/r/AIBubble/comments/1ya14xd/this-is-how-the-ai-circular-financing-loop-starts/) · [OECD Economic Outlook, prosinec 2026](https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/7d1b78b8-en.pdf#page=42) · [Bank of England, Financial Stability Report](https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-november-2026.pdf#page=30)
+**Doplněné výsledky WebSearch:** 1. [Reddit: The bubble has popped!](https://www.reddit.com/r/AIBubble/comments/1xpjoik/the_bubble_has_popped/)
 
-Kolektor vybral **40 položek**: GitHub 18, Hacker News 10, Hacker News (komentáře) 8, Polymarket 4 a X 18. Celkem bylo v evidenci **52 odlišných kolektorových URL**. Tato čísla popisují výběr kolektoru, ne celou veřejnou debatu.
+**Použité zdroje podle platforem:** Přímé odkazy jsou uvedeny u příslušných tvrzení výše.
 
-**Dostupnost kolektoru:** Reddit HTTP 403; Hacker News dostupný; GitHub dostupný; Polymarket dostupný; arXiv 0 vybraných položek; Yahoo Finance 0 vybraných položek; StockTwits vyžaduje ticker; YouTube bez volitelného klíče; Hacker News komentáře dostupné; Reddit webový index HTTP 429; X HTTP 429 s 20 normalizovanými a 18 vybranými položkami.
+- **Hacker News:** titulky z 23., 26. a 27. listopadu; komentáře k OpenAI, adopci a veřejné záchraně; příspěvky k automatizaci, finančním vazbám a trhu práce.
+- **X:** DeepInference, 0x8104, TimYourCOO, ahzeejawhar a jaygisselbrecht.
+- **GitHub:** ELMAJ22/ai-bubble-stress-engine a 576657922/ai-bubble-dashboard.
+- **Polymarket:** všechny čtyři kontraktové stránky uvedené v tabulce.
+- **Reddit:** jedno datované vlákno z výsledku webového indexu; přímé načtení neproběhlo.
+
+**Dostupnost kolektoru:** HN, komentáře HN, GitHub a Polymarket dostupné. Reddit HTTP 403, redditový index HTTP 429. X skončilo HTTP 429 po jedné úspěšné stránce. arXiv a Yahoo Finance dostupné bez vybraných výsledků; StockTwits vyžaduje ticker; YouTube bez volitelného klíče, počet požadavků 0. Kolektor provedl jeden požadavek na redditový index.
+
+**WebSearch:** Dostupný, použity **4 dotazy** včetně hledání analýz a kritiky. Jeden cílený dotaz na institucionální zprávu nevrátil výsledky. Do reportu byl přijat jeden doplňující výsledek; ostatní nebyly použity jako důkaz. Datum Redditového vlákna pochází z indexu.
 
 
-WebSearch byl dostupný; proběhly **4 dotazy**. Doplněné Redditové výsledky mají datum a obsah z webového indexu; Redditová vlákna nebyla přímo načtena. Zpráva Bank of England byla použita jako primární zdroj pro financování datacenter a zpráva OECD jako institucionální makroekonomický kontext.
+**X API:** Poskytovatel twitterapi; limit 50 příspěvků, 2 pokusy, 1 úspěšná stránka, 20 stažených položek. Rezervace běhu **0,006 USD**, odhad spotřeby **0,003 USD**. Měsíční rezervace **0,012 USD**, měsíční limit **5 USD**. Cache vypnutá. Faktura poskytovatele není součástí podkladů.
 
-**Evidence spotřeby X:** poskytovatel twitterapi; 2 požadavky, 1 úspěšná stránka, 20 stažených položek, 18 vybraných. Rezervace **0,006 USD**, odhad **0,003 USD**, měsíční limit **5 USD**; cache vypnutá. Faktura poskytovatele není v podkladech.
+## Summary
+
+- Zpracován český report a porovnání se stejně datovanou základnou; změnu mezi měsíci nelze doložit.
+- Soubory nebyly měněny. Publikaci a uložení zajišťuje navazující krok.
+- Další ověření: finanční závazky, skutečná monetizace a srovnatelný vzorek dalšího období.
 
 ## Evidence spotřeby X
 

@@ -1,12 +1,10 @@
 {
   "skill": "last30",
-  "last_analyzed": "2026-12-04T12:31:31Z",
-  "quality_score": 2,
-  "assessment": "Substantive and carefully caveated, but several precise recent claims and citations are unverifiable from the output, including future-dated 2026 sources and specific Polymarket/X figures; the report also shows inconsistent collector totals, limiting confidence in its findings.",
-  "flags": [
-    "unverifiable_claim"
-  ],
-  "avg_score": 2.5,
+  "last_analyzed": "2026-12-04T13:05:23Z",
+  "quality_score": 4,
+  "assessment": "Substantive, source-linked narrative synthesis with clear distinctions between claims and evidence; limited Reddit coverage and a single day of X data weaken the 30-day cross-platform picture.",
+  "flags": [],
+  "avg_score": 2.71,
   "history": [
     {
       "date": "2026-11-22",
@@ -46,6 +44,13 @@
       "ts": "2026-12-04T12:31:31Z",
       "harness": "codex",
       "model": "gpt-6-luna"
+    },
+    {
+      "date": "2026-12-04",
+      "score": 4,
+      "ts": "2026-12-04T13:05:23Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
     }
   ]
 }
