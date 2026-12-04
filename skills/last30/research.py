@@ -31,6 +31,10 @@ MAX_X_PAGES = 20
 X_DEADLINE_SECONDS = 120
 
 
+def resolved_topic(topic):
+    return "Solana" if topic.casefold() in {"sol", "$sol", "solana"} else topic
+
+
 def parse_topic(value):
     match = re.fullmatch(r"(.+?)(\s+--[^\r\n]*)?", value.strip())
     if not match:
@@ -76,7 +80,7 @@ def source_result(call):
         return "Neočekávaný formát odpovědi", []
 
 
-def x_result(settings, topic, start, end, env, cache):
+def x_result(settings, topic, start, end, env, cache, *, focus=False):
     provider, limit = settings["provider"], settings["maxPosts"]
     cap = settings["monthlyBudgetCents"] * 10_000
     usage = {"provider": provider, "postLimit": limit, "requests": 0, "pages": 0, "postsFetched": 0,
@@ -85,10 +89,13 @@ def x_result(settings, topic, start, end, env, cache):
     if provider == "web":
         return "Zvolen WebSearch", [], usage
     key = env.get(sources.KEYS[provider])
-    cache_id = hashlib.sha256(json.dumps([provider, topic, start, end, limit]).encode()).hexdigest()
-    if cache:
+    cache_id = hashlib.sha256(json.dumps([provider, topic, start, end, limit, focus]).encode()).hexdigest()
+    cache_ids = [cache_id]
+    if not focus or cap == 0:
+        cache_ids.append(hashlib.sha256(json.dumps([provider, topic, start, end, limit]).encode()).hexdigest())
+    for candidate in cache_ids:
         try:
-            age, rows = cache.get(cache_id, (0, []))
+            age, rows = cache.get(candidate, (0, []))
             if 0 <= time.time() - age <= 21600 and isinstance(rows, list) and len(rows) <= limit:
                 usage["cache"] = True
                 return "Dostupný z cache", rows, usage
@@ -105,6 +112,8 @@ def x_result(settings, topic, start, end, env, cache):
     deadline = time.monotonic() + X_DEADLINE_SECONDS
     cursor, seen_cursors = "", {""}
     unique = {}
+    handles = ()
+    broad_done = False
     status = "Dosažen bezpečnostní limit stránek X"
     for _ in range(MAX_X_PAGES):
         if time.monotonic() >= deadline:
@@ -125,7 +134,14 @@ def x_result(settings, topic, start, end, env, cache):
             status = "Dosažen časový limit X po rezervaci"
             break
         usage["requests"] += 1
-        status, payload = source_result(lambda: sources.x_search(provider, key, topic, start, end, page_size, cursor))
+        targeted = bool(handles)
+        if targeted:
+            status, payload = source_result(lambda: sources.x_search(
+                provider, key, topic, start, end, page_size, "", handles=handles,
+            ))
+            handles = ()
+        else:
+            status, payload = source_result(lambda: sources.x_search(provider, key, topic, start, end, page_size, cursor))
         if status != "Dostupný":
             break
         rows, fetched, next_cursor = payload
@@ -136,7 +152,20 @@ def x_result(settings, topic, start, end, env, cache):
         for row in rows:
             if row and start <= row["date"] <= end:
                 unique.setdefault(row["url"], row)
-        if len(unique) >= limit or next_cursor is None or (provider == "twexapi" and not fetched):
+        if len(unique) >= limit:
+            break
+        if targeted:
+            if broad_done:
+                break
+            continue
+        if focus and usage["pages"] == 1:
+            visible = sorted(unique.values(), key=lambda row: -row["engagement"])
+            handles = tuple(dict.fromkeys(row["author"] for row in visible
+                                          if re.fullmatch(r"[A-Za-z0-9_]{1,15}", row.get("author", ""))))[:3]
+        broad_done = next_cursor is None or (provider == "twexapi" and not fetched)
+        if broad_done:
+            if handles:
+                continue
             break
         if next_cursor in seen_cursors:
             status = "Stránkování zastaveno kvůli neplatnému nebo opakovanému kurzoru"
@@ -152,21 +181,27 @@ def x_result(settings, topic, start, end, env, cache):
 
 
 def rank(topic, start, end, days, collected, limit, x_limit=0):
-    query = relevance.PreparedQuery(topic)
+    canonical = resolved_topic(topic)
+    query = relevance.PreparedQuery(canonical)
     ranked = []
     for row in collected:
         if not isinstance(row, dict) or row.get("source") not in sources.CITATIONS:
             continue
+        date_source = row.get("date_source")
         row = sources.result(row["source"], row.get("url"), row.get("title"), row.get("text"),
                              row.get("date"), row.get("engagement"), context=row["source"] == "Polymarket",
                              author=row.get("author"), kind=row.get("kind"), origin=row.get("origin"),
-                             headline_url=row.get("headline_url"))
+                             headline_url=row.get("headline_url"), metrics=row.get("metrics"))
         if not row or (row["date"] and not start <= row["date"] <= end):
             continue
         text = f'{row["title"]} {row["text"]}'
         match = relevance.token_overlap_relevance(query, text)
+        if canonical == "Solana" and re.search(r"(?i)(?<!\w)\$SOL(?!\w)", text):
+            match = max(match, 1.0)
         if match < relevance.RELEVANCE_FLOOR:
             continue
+        if date_source in {"stránka", "index"}:
+            row["date_source"] = date_source
         tokens = set(cjk.segment(text))
         positive, negative = bool(tokens & POSITIVE), bool(tokens & NEGATIVE)
         row["sentiment"] = ("smíšený" if positive and negative else "kladný" if positive
@@ -231,7 +266,7 @@ def rank(topic, start, end, days, collected, limit, x_limit=0):
 
 
 def platform_name(row):
-    return "Reddit" if row["source"] == "Reddit (webový index)" else row["source"]
+    return row["source"].split(" (", 1)[0]
 
 
 def coverage_order(rows, start):
@@ -258,11 +293,37 @@ def reddit_discussions(pool, topic, start, end, posts):
     rows = [row for row in rows if relevance.token_overlap_relevance(
         query, row["title"] + " " + row["text"]) >= relevance.RELEVANCE_FLOOR]
     rows.sort(key=lambda row: row["engagement"], reverse=True)
-    communities = list(dict.fromkeys(row["url"].split("/")[4] for row in rows))[:2]
+    communities = list(dict.fromkeys(row["url"].split("/")[4] for row in rows))[:4]
     calls = [pool.submit(source_result, lambda name=name: sources.reddit(topic, start, end, name))
              for name in communities]
-    calls.extend(pool.submit(source_result, lambda row=row: sources.reddit_comments(row)) for row in rows[:2])
+    calls.extend(pool.submit(source_result, lambda row=row: sources.reddit_comments(row)) for row in rows[:3])
     return [call.result() for call in calls]
+
+
+def web_research(pool, topic, start, end, searches, quick):
+    results = [job.result() for job in searches]
+    by_url = {row["url"].rstrip("/"): row for _, rows in results for row in rows
+              if row and start <= row["date"] <= end}
+    query = relevance.PreparedQuery(topic)
+    relevant = [(relevance.token_overlap_relevance(query, row["title"] + " " + row["text"]), row)
+                for row in by_url.values()]
+    candidates = [row for score, row in sorted(relevant, key=lambda item: (-item[0], item[1]["url"]))
+                  if score >= relevance.RELEVANCE_FLOOR]
+    reads = [pool.submit(source_result, lambda row=row: sources.web_article(row, topic))
+             for row in candidates[:2 if quick else 5]]
+    read_results = [job.result() for job in reads]
+    read_pages = {row["url"].rstrip("/"): row for state, row in read_results if state == "Dostupný" and row}
+    articles = [row for row in read_pages.values() if start <= row["date"] <= end]
+    index = [row for key, row in by_url.items() if key not in read_pages]
+    status = {
+        "Web (index)": {"stav": ", ".join(sorted({state for state, _ in results})),
+                        "normalizované": len(by_url)},
+        "Web (článek)": {"stav": ", ".join(sorted({state if row else
+                                                  ("Bez použitelného textu" if state == "Dostupný" else state)
+                                                  for state, row in read_results})) or "Bez vhodných odkazů",
+                         "normalizované": len(articles)},
+    }
+    return status, index + articles
 
 
 def research(value, env, cache):
@@ -270,13 +331,23 @@ def research(value, env, cache):
     if any(secret in value for secret in secrets):
         raise ValueError("Téma obsahuje tajnou hodnotu.")
     topic, slug, days, quick = parse_topic(value)
+    subject = resolved_topic(topic)
     start, end = dates.get_date_range(days)
     settings = read_settings()
     status, gathered = {}, []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        tasks = {name: pool.submit(source_result, lambda search=search: search(topic, start, end))
+        tasks = {name: pool.submit(source_result, lambda name=name, search=search: search(
+            "$SOL" if name == "StockTwits" and subject == "Solana" else subject, start, end,
+        ))
                  for name, search in PLATFORMS.items()}
-        tasks["YouTube"] = pool.submit(source_result, lambda: sources.youtube(topic, start, end, env.get("YOUTUBE_API_KEY")))
+        tasks["YouTube"] = pool.submit(source_result, lambda: sources.youtube(subject, start, end, env.get("YOUTUBE_API_KEY")))
+        if re.search(r"(?i)\b(?:election|senate|congress|court case|regulation|volby|regulace|soud)\b", subject):
+            tasks["Kalshi"] = pool.submit(source_result, lambda: sources.kalshi(subject, start, end))
+        angles = ("analysis OR benchmark", "criticism OR limitations", "newsletter OR technical report", "data OR evidence")
+        publishers = ("site:solana.com OR site:anza.xyz OR site:coinbase.com" if subject == "Solana"
+                      else "site:bis.org OR site:anthropic.com OR site:openai.com OR site:cloudflare.com")
+        searches = [pool.submit(source_result, lambda angle=angle: sources.web_search(f'"{subject}" ({angle})', start, end))
+                    for angle in ((angles[0], publishers) if quick else (*angles[:3], f"({angles[3]}) AND ({publishers})"))]
         hn_comments = []
         if not quick:
             first, last = date.fromisoformat(start), date.fromisoformat(end)
@@ -284,9 +355,9 @@ def research(value, env, cache):
             windows = [(start, middle.isoformat())]
             if middle < last:
                 windows.append(((middle + timedelta(days=1)).isoformat(), end))
-            hn_comments = [pool.submit(source_result, lambda a=a, b=b: sources.hn(topic, a, b, comments=True))
+            hn_comments = [pool.submit(source_result, lambda a=a, b=b: sources.hn(subject, a, b, comments=True))
                            for a, b in windows]
-        x_task = pool.submit(x_result, settings, topic, start, end, env, cache)
+        x_task = pool.submit(x_result, settings, subject, start, end, env, cache, focus=not quick)
         for name, future in tasks.items():
             state, rows = future.result()
             status[name] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
@@ -298,12 +369,12 @@ def research(value, env, cache):
             status["Hacker News (komentáře)"] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
             gathered.extend(rows)
         if status.get("Reddit", {}).get("stav") == "HTTP 403":
-            state, rows = source_result(lambda: sources.reddit_index(topic, start, end))
+            state, rows = source_result(lambda: sources.reddit_index(subject, start, end))
             status["Reddit (webový index)"] = {"stav": state, "normalizované": sum(row is not None for row in rows)}
             gathered.extend(rows)
         elif not quick and "Reddit" in tasks:
             _, posts = tasks["Reddit"].result()
-            additions = reddit_discussions(pool, topic, start, end, posts)
+            additions = reddit_discussions(pool, subject, start, end, posts)
             if additions:
                 reports = Counter(state for state, _ in additions)
                 rows = [row for _, batch in additions for row in batch]
@@ -315,6 +386,9 @@ def research(value, env, cache):
         state, rows, usage = x_task.result()
         status["X"] = {"stav": state, "normalizované": len(rows)}
         gathered.extend(rows)
+        web_status, rows = web_research(pool, subject, start, end, searches, quick)
+        status.update(web_status)
+        gathered.extend(rows)
     items, groups = rank(topic, start, end, days, redact(gathered, secrets),
                          15 if quick else 40, settings["maxPosts"])
     for name in status:
@@ -325,7 +399,7 @@ def research(value, env, cache):
         else:
             status[name]["vybrané"] = sum(row["source"] == name and
                                            (name != "Hacker News" or row.get("kind") != "komentář") for row in items)
-    return {"topic": topic, "slug": slug, "start": start, "end": end, "quick": quick,
+    return {"topic": topic, "subject": subject, "slug": slug, "start": start, "end": end, "quick": quick,
             "youtubeRequests": int(bool(env.get("YOUTUBE_API_KEY"))),
             "redditIndexRequests": int("Reddit (webový index)" in status),
             "sources": status, "api": usage, "evidence": items, "clusters": groups}
