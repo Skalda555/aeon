@@ -283,7 +283,7 @@ def x_search(provider, key, topic, start, end, page_size, cursor=""):
         since = int(datetime.fromisoformat(start).replace(tzinfo=timezone.utc).timestamp())
         until = int(datetime.combine(date.fromisoformat(end) + timedelta(days=1), datetime.min.time(), timezone.utc).timestamp())
         query = f'"{topic}" since_time:{since} until_time:{until}'
-        data = request(provider, {"query": query, "queryType": "Latest", "cursor": cursor},
+        data = request(provider, {"query": query, "queryType": "Top", "cursor": cursor},
                        header=("X-API-Key", key))
         raw = data["tweets"]
     elif provider == "xquik":
