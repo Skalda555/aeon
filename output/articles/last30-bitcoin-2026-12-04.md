@@ -1,70 +1,103 @@
-## Omezení pokrytí
+# Last 30 Days – Bitcoin
 
-Vzorek je výrazně soustředěný na **2.–4. prosince**, přestože okno sahá od 4. listopadu do 4. prosince 2026. Reddit měl při přímém sběru HTTP 403; jeho webový index skončil HTTP 429. X se kvůli rozpočtu vůbec nehledalo. Proto nelze tento vzorek považovat za úplný přehled celého měsíce ani z něj spolehlivě odvozovat sentiment celé bitcoinové komunity.
+Období: 4. 11.–4. 12. 2026 · Použito 5 zdrojových platforem z podkladů a 4 doplňkové výsledky WebSearch. Pokrytí je omezené: Reddit při přímém sběru vrátil HTTP 403 a webový index HTTP 429; X se nehledalo, YouTube neměl volitelný klíč a StockTwits vyžadoval ticker.
+
+## Verdikt
+
+V závěru okna se mediální pokles BTC propojil s obavami z kvantové bezpečnosti, ale společné stanovisko amerických úřadů výslovně uvedlo, že nejde o bezprostřední a plošnou hrozbu; dostupné podklady nedokládají prolomení bitcoinové kryptografie. [AP](https://apnews.com/article/241e864d287230b0b68d809d508db46d), [Reuters](https://new.streetinsider.com/Reuters/Bitcoin%2Bslides%2Btowards%2B%2450%2C000%2Bas%2BAI%2Bthreat%2Bto%2Bencryption%2Bsends%2Binvestors%2Binto%2Bquantum-safe%2Bassets/27436404.html)
+
+## Co se změnilo
+
+Srovnávací soubor `memory/topics/last30-bitcoin.md` existuje, ale obsahuje report se stejným obdobím a datem jako tento běh. Nelze ho proto považovat za předchozí okno ani tvrdit, že jde o nový obrat či zesílení. V tomto snímku se vedle listopadového cenového tlaku a odlivů z ETF výrazně objevuje rámování poklesu kolem kryptografických obav. Z dostupného vzorku nelze určit, kdy tento narativ vznikl ani jak se vyvíjel během celého měsíce.
 
 ## Pět hlavních zjištění
 
-1. **Pozornost v závěru okna se soustředila na prudký pokles a obavy z kvantových či AI hrozeb pro kryptografii.** Objevují se v titulcích Hacker News, Yahoo Finance a ve výsledku webového vyhledávání AP. Jde o souběh titulků a příspěvků, nikoli o ověření, že AI skutečně prolomila bitcoinovou kryptografii. [HN: „Bitcoin plunges 13% as quantum security worries grow“](https://news.ycombinator.com/item?id=50744679), [Yahoo Finance](https://finance.yahoo.com/markets/crypto/articles/crypto-etfs-crushed-ai-encryption-025032009.html), [AP, výsledek z 4. 12.](https://apnews.com/article/241e864d287230b0b68d809d508db46d) *(doplněno WebSearch)*
+1. **Kvantové obavy se staly dominantním vysvětlením prudkého poklesu v závěru okna.** HN a Yahoo Finance přinesly související titulky; Reuters popsal pokles BTC směrem k 50 000 USD a přesuny investorů do aktiv prezentovaných jako kvantově bezpečná. Mediální souběh nedokládá, že obavy byly skutečnou nebo jedinou příčinou poklesu. [HN](https://news.ycombinator.com/item?id=50744679), [Yahoo Finance](https://finance.yahoo.com/markets/crypto/articles/crypto-etfs-crushed-ai-encryption-025032009.html), [Reuters](https://new.streetinsider.com/Reuters/Bitcoin%2Bslides%2Btowards%2B%2450%2C000%2Bas%2BAI%2Bthreat%2Bto%2Bencryption%2Bsends%2Binvestors%2Binto%2Bquantum-safe%2Bassets/27436404.html)
 
-2. **Zprávy o přesunech dlouho neaktivních bitcoinů tvoří opakující se, ale úzce propojenou skupinu.** Dva příspěvky HN popisují přesuny po téměř 17 letech; cluster `9, 35` je tedy kandidát na jeden narativ, ne dvě nezávislá potvrzení. [HN](https://news.ycombinator.com/item?id=50741833), [HN](https://news.ycombinator.com/item?id=50743778)
+2. **Oficiální vyjádření tlumí interpretaci, že hrozba je bezprostřední.** AP uvádí, že NSA a další americké úřady nepovažují popsaný vývoj za „immediate and widespread threat“. Zpráva dokládá stanovisko úřadů, nikoli úplnou technickou analýzu bitcoinových podpisů. [AP](https://apnews.com/article/241e864d287230b0b68d809d508db46d)
 
-3. **Tržní predikce působí pesimisticky pro krátký horizont, ale jsou to ceny predikčních trhů, ne jisté prognózy.** Polymarket uváděl u otázky na cenu BTC nad 50 000 USD dne 4. prosince 72 % pro „Ano“, nad 52 000 USD 37 % a nad 54 000 USD 12 %. Jde o snímek trhu zachycený v podkladu; bez dalších časových bodů nelze určit vývoj těchto očekávání. [Polymarket](https://polymarket.com/event/bitcoin-above-on-december-4-2026)
+3. **Listopadový tlak měl také tržní a ETF kontext.** Coinbase Research uvádí, že mezi 27. říjnem a 24. listopadem klesly držby ETF přibližně o 80 tisíc BTC a spekulativní pozice ve futures se změnily; tento výklad připisuje většinu prodejů přímému prodeji. Jde o analytickou interpretaci Coinbase, nikoli o důkaz jediné příčiny poklesu. [Coinbase Research](https://www.coinbase.com/it/institutional/research-insights/research/trading-insights/crypto-market-positioning-december-2026)
 
-4. **Vývojářský vzorek obsahuje praktické nástroje a experimenty, ale málo důkazů o jejich přijetí.** Mezi nalezenými projekty jsou bitcoinový node census, peněženka pro více L2 protokolů a výzkumná implementace postkvantové ochrany. Samotné zveřejnění repozitáře nedokládá funkčnost, bezpečnost ani používání. [Node census](https://github.com/LionThunderFingers/Bitcoin-Node-census), [wallet-engine](https://github.com/kaleidoswap/wallet-engine), [quantum-shield](https://github.com/yourmememachine/quantum-shield)
+4. **Výzkum upozorňuje na rozdíl mezi přesností predikce a výnosem po nákladech.** Abstrakt studie na arXivu uvádí, že při zvoleném nastavení všech sedm ročních obchodních postupů ztratilo kapitál po započtení nákladů. Výsledek se vztahuje k metodice a datům studie, nikoli ke všem strategiím. [arXiv](https://arxiv.org/abs/2612.03609v1)
 
-5. **Výzkumný výsledek z arXivu varuje před převodem predikční přesnosti na obchodní zisk.** Abstrakt popisuje vyhodnocení zmrazených modelů a uvádí ztráty všech sedmi postupů při zvolených nákladech obchodování. To je závěr konkrétní studie a jejího nastavení, nikoli obecný důkaz, že všechny bitcoinové obchodní strategie prodělávají. [arXiv](https://arxiv.org/abs/2612.03609v1)
+5. **Predikční trhy zachycují konkrétní cenové prahy, ale pouze v jednom časovém snímku.** Evidence uvádí pro 4. prosinec 69 % „Ano“ nad 50 000 USD, 36 % nad 52 000 USD a 11 % nad 54 000 USD. Bez dalších časových bodů nelze vyvozovat změnu očekávání. [Polymarket](https://polymarket.com/event/bitcoin-above-on-december-4-2026)
 
-## Narativy a jejich vývoj
+## Narativy
 
-- **Pokles ceny a kryptografická hrozba:** Téma se koncentruje do titulků z 3.–4. prosince. HN přináší několik formulací o AI, kvantových obavách a propadu; Yahoo Finance a AP poskytují další mediální výstupy. Jsou to různé vydavatelské zdroje, ale dostupné podklady neprokazují, že jde o nezávislá zjištění o technické hrozbě. AP výslovně popisuje obavy trhu; samotný titulek HN je jen odkaz na příspěvek. [HN 1](https://news.ycombinator.com/item?id=50743906), [HN 2](https://news.ycombinator.com/item?id=50749931), [AP](https://apnews.com/article/241e864d287230b0b68d809d508db46d)
+- **Pokles BTC a kvantová bezpečnost — HN, Yahoo Finance, AP, Reuters; 3.–4. prosince.** Titulky spojují pokles s obavami o šifrování. AP zároveň uvádí, že americké úřady nepovažují hrozbu za bezprostřední a plošnou. To je důležitý rozdíl mezi tržní reakcí a doloženým stavem hrozby. Citace AP: „do not present an immediate and widespread threat“ („nepředstavují bezprostřední a plošnou hrozbu“, překlad). [HN](https://news.ycombinator.com/item?id=50744679), [Yahoo Finance](https://finance.yahoo.com/markets/crypto/articles/crypto-etfs-crushed-ai-encryption-025032009.html), [AP](https://apnews.com/article/241e864d287230b0b68d809d508db46d), [Reuters](https://new.streetinsider.com/Reuters/Bitcoin%2Bslides%2Btowards%2B%2450%2C000%2Bas%2BAI%2Bthreat%2Bto%2Bencryption%2Bsends%2Binvestors%2Binto%2Bquantum-safe%2Bassets/27436404.html)
 
-- **Neaktivní peněženky se znovu pohybují:** Dvě položky HN ze 3. prosince jsou v clusteru `9, 35`. Mohou odkazovat na stejnou událost nebo příbuzné zprávy; bez otevření článků či transakcí je nelze počítat jako dvě potvrzení. [HN 1](https://news.ycombinator.com/item?id=50741833), [HN 2](https://news.ycombinator.com/item?id=50743778)
+- **Prodejní tlak a odlivy z ETF — Yahoo Finance, Coinbase Research; listopad až začátek prosince.** Coinbase uvádí pokles ETF držeb přibližně o 80 tisíc BTC v období 27. října až 24. listopadu. Vysvětlení, že šlo převážně o přímý prodej, je názor analytiků Coinbase; samotná změna držeb nevysvětluje celý cenový pohyb. [Coinbase Research](https://www.coinbase.com/it/institutional/research-insights/research/trading-insights/crypto-market-positioning-december-2026), [Yahoo Finance](https://finance.yahoo.com/markets/crypto/articles/bitfinex-lays-could-send-bitcoin-134902915.html)
 
-- **Predikce ceny:** Cluster `29–33` sdružuje pět tržních otázek na Polymarketu. V podkladech se krátkodobé ceny kolem 50–54 tisíc USD jeví pravděpodobněji než vzdálenější cíle 80–100 tisíc USD v prosinci. Jde o pravděpodobnosti trhu v jediném zachyceném okamžiku, nikoli o nezávislé analytické odhady. [Polymarket – 4. 12.](https://polymarket.com/event/bitcoin-above-on-december-4-2026), [Polymarket – prosinec](https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026)
+- **Predikce ceny — Polymarket; snapshot 4. prosince.** Tržní ceny „Ano“ klesají u vyšších denních prahů: 69 % nad 50 000 USD, 36 % nad 52 000 USD a 11 % nad 54 000 USD. Jde o ceny konkrétních kontraktů, nikoli jisté prognózy. [Polymarket](https://polymarket.com/event/bitcoin-above-on-december-4-2026)
 
-- **Vývojářská aktivita:** GitHub obsahuje projekty od indexování uzlů a peněženek po bitcoinové časové značky a postkvantové experimenty. Jejich zařazení do vzorku dokládá aktivitu v repozitářích, nikoli posun celého ekosystému. [NIST beacon injection](https://github.com/opentimestamps/nist-inject), [wallet-engine](https://github.com/kaleidoswap/wallet-engine), [quantum-shield](https://github.com/yourmememachine/quantum-shield)
+- **Přesuny starých mincí — Hacker News; 4. prosince.** Titulek HN tvrdí, že čtyři peněženky nečinné 17 let přesunuly po 50 BTC. V dostupném komentáři zaznívá obava, zda by rozluštění klíčů šlo poznat podle známých bitcoinových puzzle adres. Evidence neobsahuje on-chain transakce, které by tvrzení titulku ověřily. [HN: titulek](https://news.ycombinator.com/item?id=50755183), [HN: komentář](https://news.ycombinator.com/item?id=50755183)
 
-- **Doplňující Reddit výsledky z WebSearch:** Vlákno r/Bitcoin z 4. listopadu ukazuje směs běžného komentáře k ceně, nadsázky a skepticismu vůči dramatizaci pohybů. Výsledek r/BitcoinMarkets z 3. prosince shrnuje propad a tržní faktory, ale obsahuje řadu tvrzení a čísel, která zde nejsou nezávisle ověřena. Tyto výsledky doplňují vzorek, nenahrazují neúspěšný sběr Redditu. [Reddit, 4. 11.](https://www.reddit.com/r/Bitcoin/comments/1xnhm0h/daily_discussion_november_04_2026/), [Reddit, 3. 12.](https://www.reddit.com/r/u_SpecGroup/comments/1ybnmip/bitcoin_falls_to_56600_why_is_btc_sliding_before/) *(obojí doplněno WebSearch; data z indexu)*
+- **Predikční modely a obchodní náklady — arXiv; publikováno 2. prosince.** Studie vyhodnocuje 45 zmrazených predikčních toků a uvádí, že všech sedm ročně vybraných postupů při stanovených nákladech prodělalo. To je užitečný protinázor vůči představě, že samotná predikční přesnost zaručuje výnos; výsledek závisí na konkrétním testu. [arXiv](https://arxiv.org/abs/2612.03609v1)
 
-## Srovnání s předchozím reportem
+## Menšinový pohled
 
-Srovnávací základna chybí: soubor `memory/topics/last30-bitcoin.md` nebyl nalezen. Nelze proto určit, co oproti minulému reportu přibylo, zesílilo, zesláblo nebo zmizelo. Výsledky ukazují, že témata poklesu a kryptografických obav byla ve vzorku viditelná zejména 2.–4. prosince; neprokazují, kdy vznikla ani zda během celého měsíce sílila.
+Redditový výsledek z 4. prosince zachycuje skeptický postoj: jeden komentář zesměšňuje interpretaci varování jako důkazu, že „nic není bezpečné“, a zdůrazňuje teoretickou povahu potřebného kvantového výpočtu. Jde o jednotlivý komentář z webového indexu, nikoli reprezentativní názor Redditu. [Reddit, denní diskuse r/BitcoinMarkets](https://www.reddit.com/r/BitcoinMarkets/comments/1ycfmft/daily_discussion_friday_december_04_2026/)
 
-## Sentiment a protichůdné názory
+## Mapa sentimentu
 
-V 40 položkách evidence jsou strojová označení sentimentu jednotně „neutrální / smíšený“. To je orientační štítek enginu, nikoli čtenářský rozbor. Titulky HN a Yahoo Finance mají záporné ladění kvůli poklesu a obavám; samotné příspěvky HN ale nemají v evidenci text, takže nelze posoudit jejich komentáře, ironii, negaci ani míru souhlasu. [HN](https://news.ycombinator.com/item?id=50744679), [Yahoo Finance](https://finance.yahoo.com/markets/crypto/articles/crypto-etfs-crushed-ai-encryption-025032009.html)
+| Narativ | Hacker News | GitHub | Polymarket | arXiv | Yahoo Finance | Reddit (WebSearch) |
+|---|---|---|---|---|---|---|
+| Pokles a kvantové obavy | Záporný tón titulků; postoje komentujících převážně nedoloženy | Chybí podklady pro postoj k narativu | Chybí podklady pro postoj k narativu | Chybí podklady pro postoj k narativu | Záporné ladění titulků | Smíšený: obavy i skepse; malý vzorek |
+| Odlivy a tržní tlak | Záporné ladění některých titulků | Chybí podklady | Chybí podklady | Chybí podklady | Záporné ladění titulků | Diskusní příspěvky bez reprezentativního vzorku |
+| Cenové prahy a očekávání | Chybí podklady | Chybí podklady | Rozdělená cena podle prahu; nejde o komunitní sentiment | Chybí podklady | Chybí podklady | Smíšené komentáře v jednotlivých vláknech |
+| Vývojářská aktivita | Neutrální až nedoložený postoj | Neutrální popisy projektů | Chybí podklady | Neutrální výzkumné abstrakty | Chybí podklady | Chybí podklady |
 
-Redditové vlákno z 4. listopadu zachycuje i zlehčování cenové volatility a sarkastický tón, vedlejší komentář však nereprezentuje celou platformu. Predikční trhy vyjadřují rozdělená očekávání podle konkrétních cenových hranic, nikoli jednotný „sentiment“. [Reddit](https://www.reddit.com/r/Bitcoin/comments/1xnhm0h/daily_discussion_november_04_2026/), [Polymarket](https://polymarket.com/event/bitcoin-above-on-december-4-2026)
+## Datové body
 
-Procentní podíly pozitivních a negativních názorů nelze z dostupných metadat smysluplně spočítat: u většiny z 40 položek chybí text diskuse a všechna strojová skóre jsou stejná. Vzorek tvoří 12 položek HN, 18 GitHubu, 6 Polymarketu, 1 arXiv a 3 Yahoo Finance.
+- **4. 12. 2026:** Polymarket evidoval 69 % „Ano“ pro BTC nad 50 000 USD, 36 % nad 52 000 USD a 11 % nad 54 000 USD. Jde o snímek cen kontraktů v podkladech, ne o ověřenou pravděpodobnost výsledku. [Polymarket](https://polymarket.com/event/bitcoin-above-on-december-4-2026)
+- **27. 10.–24. 11. 2026:** Coinbase Research uvádí pokles držeb bitcoinových ETF asi o 80 000 BTC a snížení krátkých pozic správců s pákou přibližně o 21 000 BTC. [Coinbase Research](https://www.coinbase.com/it/institutional/research-insights/research/trading-insights/crypto-market-positioning-december-2026)
+- **Studie arXivu, 2018–2025:** 65 646 společných intervalů výnosů; všech sedm vybraných postupů podle abstraktu skončilo při 10 bazických bodech nákladů na změnu jednotky expozice se ztrátou. [arXiv](https://arxiv.org/abs/2612.03609v1)
+- **Vzorek evidence:** 34 vybraných položek podle souhrnných metadat kolektoru: Hacker News 5, GitHub 11, Polymarket 7, arXiv 5 a Yahoo Finance 6. Evidence obsahuje také komentáře HN; některé záznamy nemají text, takže z nich nelze odvodit postoj autora.
+
+## Samostatné signály
+
+- GitHub evidence obsahuje neúschovnou peněženku s podporou více blockchainů a projekt pro vkládání náhodných beaconů do bitcoinového časového razítkování. Popisy repozitářů nedokládají funkčnost, bezpečnost ani používání. [Unstoppable Wallet](https://github.com/horizontalsystems/unstoppable-wallet-android), [NIST inject](https://github.com/opentimestamps/nist-inject)
+- Jednotlivý komentář HN se ptá, zda uživatelé uchovávají seed fráze a jak se liší od soukromých klíčů. Je to signál uživatelské nejistoty, nikoli měření její rozšířenosti. [HN](https://news.ycombinator.com/item?id=50755734)
+- Redditový výsledek z 4. listopadu nabízí optimistický výklad ceny pomocí power-law modelu. Jde o argument autora příspěvku, ne o nezávisle ověřený cenový vzorec. [Reddit](https://www.reddit.com/r/Bitcoin/comments/1xnzsxp/i_checked_every_past_time_bitcoin_was_this_close/)
+
+## Výrazné hlasy
+
+- **Coinbase Research** poskytuje interpretaci změn pozic ve futures a ETF; v podkladu není uveden konkrétní autor. [Analýza trhu](https://www.coinbase.com/it/institutional/research-insights/research/trading-insights/crypto-market-positioning-december-2026)
+- **Autor studie na arXivu** hodnotí převod predikčních modelů na obchodní výsledky; autorovo jméno zde neuvádím, protože ho použitý abstrakt nedokládá. [Studie](https://arxiv.org/abs/2612.03609v1)
+- **Komentující `shagie` na HN** upozorňuje na bitcoinové puzzle adresy jako možný indikátor ohrožení klíčů. Jeho komentář vyjadřuje osobní úvahu, nikoli technický důkaz. [HN](https://news.ycombinator.com/item?id=50755183)
+
+## Predikční trhy
+
+Polymarket v evidenci zachytil 4. prosince ceny kontraktů pro denní uzavírací prahy: nad 50 000 USD 69 %, nad 52 000 USD 36 % a nad 54 000 USD 11 %. Další kontrakty uváděly 2 % pro dosažení 95 000 USD do konce roku a 1–2 % pro cíle 80 000–100 000 USD v prosinci. Jde o ceny trhu v jednom časovém bodě; nelze je zaměňovat za skutečný výsledek ani z nich odvozovat trend bez dalších měření. [Denní kontrakt](https://polymarket.com/event/bitcoin-above-on-december-4-2026), [roční cíl](https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027), [prosincové cíle](https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026)
+
+## Otevřené otázky
+
+- Jaké konkrétní kryptografické výsledky vedly k varování úřadů a týkají se bitcoinového podpisového schématu? Rozhodly by primární technické publikace a vyjádření autorů výzkumu.
+- Jakou část poklesu vysvětlují kryptografické obavy oproti ETF tokům, makroekonomickým podmínkám a nuceným likvidacím? Rozhodla by srovnatelná časová řada cen, toků a likvidací.
+- Ověřují on-chain data přesuny čtyř starých peněženek z titulku HN? Rozhodly by příslušné transakční identifikátory a nezávislé blockchainové záznamy.
+- Zůstává výsledek studie predikčních strategií při jiné periodě, nákladech a nezávislé replikaci? Rozhodl by celý článek a reprodukovatelný kód.
 
 ## Fakta, interpretace a spekulace
 
-**Fakta v podkladech:** Evidence obsahuje datované záznamy z uvedených zdrojů; arXiv položka je abstrakt studie publikované 2. prosince. Dvě položky HN jsou datované 3. prosince a zachycují titulky o přesunech starých bitcoinů. Polymarketové otázky uvádějí tehdejší ceny „Ano“. Tyto záznamy dokládají existenci příspěvků, studie a tržních kontraktů, nikoli pravdivost všech tvrzení v jejich titulcích či popisech.
+**Doložená fakta:** Evidence obsahuje datované záznamy z pěti platforem. Abstrakt arXivu popisuje test 45 predikčních toků a uvádí ztráty sedmi postupů při stanovených nákladech. Polymarketové kontrakty uvádějí tržní ceny „Ano“. AP referuje stanovisko amerických úřadů, podle něhož popsané pokroky nepředstavují okamžitou a plošnou hrozbu.
 
-**Interpretace:** Více zdrojů z konce období spojuje pokles BTC s obavami ohledně AI a kvantové kryptografie. To dokládá souběžné mediální rámování. Z dostupných výňatků nelze určit, jakou část poklesu způsobila tato obava, ani posoudit technickou naléhavost hrozby.
+**Interpretace:** Zpravodajství propojuje propad BTC s obavami o šifrování; současně existují samostatné zprávy o listopadovém tlaku na ETF a pozicích. Souběh zpráv neprokazuje příčinný podíl jednotlivých faktorů.
 
-**Spekulace a nejistota:** Titulky o „AI průlomech“ nebo „bitcoinovém doomsday“ nejsou důkazem, že byly prolomeny bitcoinové podpisy či klíče. Podobně pohyb starých mincí sám o sobě nedokládá identitu jejich vlastníka ani důvod přesunu. Cenové prognózy na GitHubu a Polymarketu nejsou potvrzené budoucí výsledky.
+**Otevřené hypotézy:** Není doloženo, že AI nebo současné kvantové počítače prolomily bitcoinové podpisy. Titulek o přesunu starých mincí sám nedokládá vlastnictví ani důvod transakcí. Ceny predikčních trhů nepředstavují jistý výsledek.
 
 ## Praktická relevance
 
-- **Investor:** Doložené jsou mediální obavy z poklesu, cenové otázky na Polymarketu a titulky o odlivech z ETF. Před rozhodnutím je třeba ověřit aktuální cenu, skutečné toky ETF, likvidace a příčiny pohybu z primárních tržních dat. Predikční trh není investiční doporučení.
-- **Vývojář:** Repozitáře ukazují zájem o měření uzlů, peněženky napříč L2 a experimentální postkvantové nástroje. Je nutné ověřit kód, stav údržby, audit a kompatibilitu; název či popis repozitáře nic z toho nezaručuje.
-- **Kryptoměnový výzkum:** Studie arXivu nabízí konkrétní testování predikčních modelů po započtení obchodních nákladů. Je třeba přečíst celý článek, ověřit metodiku, data a reprodukovatelnost; abstrakt sám nestačí k zobecnění. Zprávy o kvantové hrozbě vyžadují technické zdroje, ne pouze mediální titulky.
+- **Investor:** Oddělit cenové pohyby, ETF toky a titulky o kryptografii; ověřit je z časově srovnatelných primárních tržních dat. Jednorázová cena Polymarketu není zárukou výsledku.
+- **Vývojář:** Sledovat primární technické návrhy, implementační plán a konsensus Bitcoin Core kolem postkvantových podpisů. Popis GitHub repozitáře nestačí k posouzení bezpečnosti ani připravenosti.
+- **Kryptoměnový výzkum:** Prověřit metodiku, data a reprodukovatelnost arXiv studie a odlišovat teoretický kryptografický pokrok od praktické schopnosti útoku na bitcoinové klíče.
 
 ## Zdroje a spotřeba API
 
-Okno: **4. 11.–4. 12. 2026**. Evidence uvádí 40 vybraných položek z 83 normalizovaných: Reddit 0/0, HN 12/20, GitHub 18/20, Polymarket 6/10, arXiv 1/15 a Yahoo Finance 3/8. V této sadě jsou duplicitní či překrývající se témata, zejména HN položky o neaktivních peněženkách a několik predikčních otázek Polymarketu. Položky StockTwits nebyly vybrány, protože bylo vyžadováno tickerové vyhledávání; YouTube chyběl volitelný klíč.
+**Evidence kolektoru:** 34 vybraných položek z dostupných souhrnů. Hacker News 5/25, GitHub 11/20, Polymarket 7/10, arXiv 5/15 a Yahoo Finance 6/8. Reddit: přímý sběr HTTP 403, 0 položek; webový index HTTP 429, 0 položek. StockTwits: přímé hledání vyžaduje ticker. YouTube: chybí volitelný klíč. X: chybí klíč vybraného poskytovatele, sběr neproběhl.
 
-Reddit: přímý sběr **HTTP 403**, webový index **HTTP 429**. X: placené vyhledávání vypnuto rozpočtem. U doplňujících výsledků WebSearch proběhly **2 vyhledávací dotazy**; použity byly 3 datované výsledky s přímými veřejnými odkazy. Stránky odkazů jsem neotevíral, takže počet úspěšně stažených stránek je **0**; výsledky vyhledávání jsou označené výše a jejich datum je údaj indexu, pokud není výslovně uvedeno jinak.
+**Doplněné výsledky WebSearch:** 4 dotazy; v reportu použito 7 doplňkových výsledků: AP, Reuters, Coinbase Research, Reddit r/BitcoinMarkets z 4. prosince, Reddit r/Bitcoin z 4. listopadu a dvě další diskuse k cenovému poklesu. Data Redditu jsou údaje webového indexu; stránky výsledků nebyly otevírány. [AP](https://apnews.com/article/241e864d287230b0b68d809d508db46d), [Reuters](https://new.streetinsider.com/Reuters/Bitcoin%2Bslides%2Btowards%2B%2450%2C000%2Bas%2BAI%2Bthreat%2Bto%2Bencryption%2Bsends%2Binvestors%2Binto%2Bquantum-safe%2Bassets/27436404.html), [Coinbase Research](https://www.coinbase.com/it/institutional/research-insights/research/trading-insights/crypto-market-positioning-december-2026), [Reddit – r/BitcoinMarkets](https://www.reddit.com/r/BitcoinMarkets/comments/1ycfmft/daily_discussion_friday_december_04_2026/), [Reddit – r/Bitcoin](https://www.reddit.com/r/Bitcoin/comments/1xnzsxp/i_checked_every_past_time_bitcoin_was_this_close/), [Reddit – r/CryptoMarkets](https://www.reddit.com/r/CryptoMarkets/comments/1yc2lx0/bitcoin_btc_plunges_up_to_11_to_a_twoyear_low/), [Reddit – denní diskuse 3. prosince](https://www.reddit.com/r/BitcoinMarkets/comments/1yblarn/daily_discussion_thursday_december_03_2026/)
 
-API X (`twitterapi`): 0 požadavků, 0 stránek, 0 příspěvků, rezervace **0 mikro-USD (0 USD)**, odhad **0 mikro-USD (0 USD)**. Měsíční rezervace není dostupná, limit je 0 mikro-USD a cache byla vypnutá. Skutečná faktura není k dispozici; rezervace a odhad nejsou fakturace.
-
-## Summary
-
-- Sestavil jsem český report z dodané evidence a doplnil tři datované výsledky WebSearch s přímými odkazy.
-- Základna `memory/topics/last30-bitcoin.md` chybí; srovnání s předchozím reportem proto není možné.
-- Pokrytí je omezené hlavně neúspěšným sběrem Redditu a vypnutým placeným vyhledáváním X.
+**X API (`twitterapi`):** 0 pokusů, 0 úspěšných stránek, 0 stažených položek; rezervace 0 USD, odhad 0 USD; měsíční rezervace nedostupná, limit 0 USD, cache vypnutá. Фактура poskytovatele není v podkladech.
 
 ## Evidence spotřeby X
 
