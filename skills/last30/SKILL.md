@@ -32,7 +32,9 @@ Zástupný text „úryvek vyřazen bezpečnostním filtrem“ je bezpečnostní
 
 ## 3. Český report
 
-Začněte nadpisem `# Last 30 Days – <téma>` a řádkem s obdobím, počtem skutečně použitých zdrojů a výpadky pokrytí. Použijte následující nadpisy druhé úrovně v uvedeném pořadí.
+Začněte nadpisem `# Last 30 Days – <téma>`, řádkem s obdobím a případným samostatným odstavcem o výpadcích pokrytí. Souhrnné počty zdrojů doplní publikační krok. Použijte následující nadpisy druhé úrovně v uvedeném pořadí.
+
+U podkladu s `kind: komentář` odkazujte na `url` jen při citaci komentáře. Pokud odkazujete na titulek uvedený u komentáře, použijte jeho samostatné `headline_url`, pokud existuje. Označujte výslovné citace jako `HN: titulek`, `HN: komentář`, `Reddit: titulek` nebo `Reddit: komentář`. Chybějící odkaz na konkrétní komentář nebo titulek nenahrazujte adresou jiné položky.
 
 - **Verdikt** – Jedna konkrétní, ověřitelná věta o nejdůležitějším rozdílu, podpořená odkazy. Při slabém vzorku formulujte pouze to, co vzorek dokládá.
 - **Co se změnilo** – Porovnání s předchozím oknem podle kroku 4.
@@ -47,6 +49,6 @@ Začněte nadpisem `# Last 30 Days – <téma>` a řádkem s obdobím, počtem s
 - **Otevřené otázky** – Konkrétní nejistoty a jaký doklad by je v dalším okně rozhodl.
 - **Fakta, interpretace a spekulace** – Oddělte doložená fakta, vysvětlení a otevřené hypotézy. Existence příspěvku nedokládá pravdivost jeho tvrzení.
 - **Praktická relevance** – Vyberte dopady pro investora, vývojáře a kryptoměnový výzkum podle tématu. Uveďte, co má smysl ověřit.
-- **Zdroje a spotřeba API** – Úplný seznam skutečně použitých odkazů podle platforem, stavy zdrojů, pokrytí, oddělené výsledky WebSearch a údaje o cache. U X uveďte pokusy, úspěšné stránky, stažené položky, rezervaci a odhad v USD. Faktura poskytovatele není součástí podkladů.
+- **Zdroje a spotřeba API** – Úplný seznam skutečně použitých odkazů podle platforem, stavy zdrojů, pokrytí a údaje o cache. Odkazy z WebSearch skutečně citované v textu zopakujte beze změny URL na jediném řádku začínajícím `**Doplněné výsledky WebSearch:**`. Na řádku uveďte pouze odkazy. Informaci o dostupnosti a počtu vyhledávacích dotazů napište zvlášť. Souhrn položek kolektoru, včetně komentářů, a počet odlišných odkazů WebSearch vypočte publikační krok odděleně. U X uveďte pokusy, úspěšné stránky, stažené položky, rezervaci a odhad v USD. Faktura poskytovatele není součástí podkladů.
 
 Vraťte celý report česky bez dodatečného procesního shrnutí. Při nízkém pokrytí označte omezení hned pod titulkem. Při nulovém pokrytí vraťte krátký český report o dostupnosti zdrojů. Zápis výstupu, srovnávací základny a oznámení provádí důvěryhodný krok po analýze.

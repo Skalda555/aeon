@@ -71,7 +71,7 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue(any(row["sentiment"] == "kladný" for row in selected))
 
     def test_discussion_routes_preserve_author_origin_and_dates(self):
-        comment = {"objectID": "42", "story_title": "Bitcoin ETF", "comment_text": "Bitcoin ETF risk",
+        comment = {"objectID": "42", "story_id": 41, "story_title": "Bitcoin ETF", "comment_text": "Bitcoin ETF risk",
                    "created_at": END, "author": "sample-user", "story_url": "https://example.org/a?tracking=1"}
         with patch.object(sources, "request", return_value={"hits": [comment]}) as http:
             row, = sources.hn("Bitcoin ETF", START, END, comments=True)
@@ -79,6 +79,7 @@ class ResearchTests(unittest.TestCase):
         self.assertIn("created_at_i<", http.call_args.args[1]["numericFilters"])
         self.assertEqual(row["kind"], "komentář")
         self.assertEqual(row["author"], "sample-user")
+        self.assertEqual(row["headline_url"], "https://news.ycombinator.com/item?id=41")
         self.assertEqual(row["origin"], sources.origin_id("https://www.example.org/a/"))
         self.assertEqual(sources.origin_id("https://name:secret@example.org/a"), "")
         self.assertNotEqual(sources.origin_id("https://example.org/item?id=1"),
@@ -94,6 +95,7 @@ class ResearchTests(unittest.TestCase):
             row, = sources.reddit_comments(parent)
         self.assertEqual(http.call_args.kwargs["path_parts"], {"thread": "abc"})
         self.assertEqual(row["url"], "https://www.reddit.com/r/Bitcoin/comments/abc/_/def/")
+        self.assertEqual(row["headline_url"], "https://www.reddit.com/r/Bitcoin/comments/abc/")
         self.assertEqual(row["origin"], parent["origin"])
 
     def test_full_research_adds_bounded_discussion_without_x_spend(self):
@@ -209,6 +211,40 @@ class ResearchTests(unittest.TestCase):
             publish({**data, "end": "2026-12-01"}, report, root=root)
             publish({**data, "end": "2026-12-04", "evidence": rows[1:] + rows[2:3]}, report, root=root)
             self.assertEqual(snapshot.read_text(encoding="utf-8"), baseline)
+
+    def test_publisher_counts_actual_evidence_and_pairs_headline_with_parent(self):
+        comment = "https://news.ycombinator.com/item?id=50755183"
+        headline = "https://news.ycombinator.com/item?id=50744304"
+        article = "https://apnews.com/article/241e864d287230b0b68d809d508db46d"
+        unused = "https://example.org/unused"
+        evidence = [
+            {"source": "Hacker News", "kind": "komentář", "url": comment, "headline_url": headline},
+            {"source": "Hacker News", "kind": "vlákno", "url": headline},
+            {"source": "Reddit (webový index)", "url": "https://www.reddit.com/r/Bitcoin/comments/abc/"},
+        ]
+        data = {"slug": "bitcoin", "topic": "Bitcoin", "end": END, "evidence": evidence,
+                "api": dict(provider="web", requests=0, pages=0, postsFetched=0,
+                            reservedMicroUsd=0, estimatedMicroUsd=0)}
+        report = (
+            "# Last 30 Days – Bitcoin\n\nObdobí: 4. 11.–4. 12. 2026 · Použito 5 platforem a 4 doplňkové výsledky WebSearch. "
+            "Pokrytí je omezené.\n\n## Narativy\n\n"
+            f"[HN: titulek]({comment}), [HN: komentář]({comment}), [HN: komentář]({headline}), [AP]({article}).\n\n"
+            "## Datové body\n\n**Vzorek evidence:** 34 položek.\n\n## Zdroje a spotřeba API\n\n"
+            f"**Evidence kolektoru:** 34 položek.\n\n**Doplněné výsledky WebSearch:** 7 výsledků. "
+            f"[AP]({article}), [AP znovu]({article}), [Nepoužitý odkaz]({unused}), [Z kolektoru]({comment})."
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            result = (root / publish(data, report, root=root)).read_text(encoding="utf-8")
+        self.assertIn("Počet položek je 3 a počet platforem 2", result)
+        self.assertIn("Hacker News (komentáře) 1", result)
+        self.assertIn("Doplněné výsledky WebSearch:** 1.", result)
+        self.assertIn(f"[HN: titulek]({headline}), [HN: komentář]({comment})", result)
+        self.assertNotIn(f"[HN: komentář]({headline})", result)
+        self.assertNotIn("34 položek", result)
+        self.assertNotIn("4 doplňkové výsledky", result)
+        self.assertNotIn(unused, result)
+        self.assertIn("Pokrytí je omezené", result)
 
     def test_bitcoin_replay_compares_czech_reports_on_identical_evidence(self):
         fixture_path = research.ROOT / "docs" / "examples" / "last30-bitcoin-evidence.json"

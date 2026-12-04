@@ -159,7 +159,8 @@ def rank(topic, start, end, days, collected, limit, x_limit=0):
             continue
         row = sources.result(row["source"], row.get("url"), row.get("title"), row.get("text"),
                              row.get("date"), row.get("engagement"), context=row["source"] == "Polymarket",
-                             author=row.get("author"), kind=row.get("kind"), origin=row.get("origin"))
+                             author=row.get("author"), kind=row.get("kind"), origin=row.get("origin"),
+                             headline_url=row.get("headline_url"))
         if not row or (row["date"] and not start <= row["date"] <= end):
             continue
         text = f'{row["title"]} {row["text"]}'

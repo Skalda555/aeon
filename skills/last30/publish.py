@@ -4,12 +4,17 @@ import re
 import sys
 import tempfile
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 from research import EVIDENCE, ROOT
 
 MAX_REPORT_BYTES = 96_000
 HISTORY_SECTIONS = ("Narativy", "Mapa sentimentu", "Otevřené otázky")
+LINK = re.compile(r"\[([^\[\]\n]+)\]\((https://[^\s()<>]+)\)")
+DISCUSSION_LABEL = re.compile(r"(HN|Hacker News|Reddit)\s*:\s*(titulek|komentář)", re.I)
+SOURCES_HEADING = "## Zdroje a spotřeba API"
+WEB_LABEL = "**Doplněné výsledky WebSearch:**"
 
 
 def sanitize(markdown):
@@ -21,6 +26,60 @@ def sanitize(markdown):
     markdown = re.sub(r"(?m)^[ \t]*::[^\n]*\n?", "", markdown)
     markdown = markdown.replace("![", "[").replace("<", "&lt;").replace(">", "&gt;")
     return re.sub(r"(?m)^( {0,3})&gt; ", r"\1> ", markdown).strip()
+
+
+def report_sources(report, rows):
+    rows_by_url = {row["url"].rstrip("/"): row for row in rows
+                   if isinstance(row, dict) and isinstance(row.get("url"), str) and row.get("source")}
+    headline_urls = {row["headline_url"].rstrip("/") for row in rows_by_url.values()
+                     if row.get("headline_url")}
+
+    def discussion_citation(match):
+        label, url = match.groups()
+        kind = DISCUSSION_LABEL.fullmatch(label)
+        if not kind:
+            return match[0]
+        row = rows_by_url.get(url.rstrip("/"), {})
+        if kind[2].lower() == "titulek" and row.get("kind") == "komentář":
+            parent = row.get("headline_url")
+            return f"[{label}]({parent})" if parent else "(odkaz na titulek v podkladech chybí)"
+        if kind[2].lower() == "komentář" and (
+            row.get("kind") == "vlákno" or url.rstrip("/") in headline_urls
+        ):
+            return "(odkaz na komentář v podkladech chybí)"
+        return match[0]
+
+    report = LINK.sub(discussion_citation, report)
+    if SOURCES_HEADING not in report.splitlines():
+        return report
+
+    report = re.sub(r"(?m)^(Období:[^\n]*?)\s*·\s*Použito [^.\n]+\.[ \t]*", r"\1. ", report)
+    report = re.sub(r"(?m)^\*\*(?:Vzorek evidence|Evidence kolektoru):\*\*[^\n]*\n?", "", report)
+    body, footer = re.split(r"(?m)^" + re.escape(SOURCES_HEADING) + r"$", report, maxsplit=1)
+    cited = {url.rstrip("/") for _, url in LINK.findall(body)}
+    web_links = {}
+    source_lines = []
+    for line in footer.splitlines():
+        if line.startswith(WEB_LABEL):
+            for match in LINK.finditer(line):
+                url = match[2].rstrip("/")
+                if url in cited and url not in rows_by_url and url not in headline_urls:
+                    web_links.setdefault(url, match[0])
+        else:
+            source_lines.append(line)
+    platforms = {row["source"].split(" (", 1)[0] for row in rows_by_url.values()}
+    counts = Counter("Hacker News (komentáře)" if row["source"] == "Hacker News" and row.get("kind") == "komentář"
+                     else row["source"] for row in rows_by_url.values())
+    counts_text = ", ".join(f"{source} {count}" for source, count in sorted(counts.items()))
+    collector = (f"**Evidence kolektoru:** Počet položek je {len(rows_by_url)} "
+                 f"a počet platforem {len(platforms)}.")
+    if counts_text:
+        collector += f" {counts_text}."
+    web = f"{WEB_LABEL} {len(web_links)}."
+    if web_links:
+        web += " " + " · ".join(web_links.values())
+    remaining = "\n".join(source_lines).strip()
+    return "\n\n".join(part for part in (body.rstrip(), SOURCES_HEADING, collector, web, remaining) if part)
 
 
 def atomic_write(path, text):
@@ -82,7 +141,7 @@ def publish(evidence, markdown, dispatch_id="", root=ROOT):
         raise ValueError("Invalid report identity")
     if not isinstance(markdown, str) or not markdown.strip() or len(markdown.encode("utf-8")) > MAX_REPORT_BYTES:
         raise ValueError("Missing or oversized Last30 report")
-    report = sanitize(markdown)
+    report = report_sources(sanitize(markdown), evidence.get("evidence", []))
     if not report:
         raise ValueError("Empty sanitized Last30 report")
     if re.fullmatch(r"chain-[a-f0-9]{32}", dispatch_id):

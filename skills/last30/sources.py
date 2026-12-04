@@ -71,7 +71,7 @@ def origin_id(url):
 
 
 def result(source, url, title, text, published, engagement=0, context=False,
-           *, author="", kind="", origin=""):
+           *, author="", kind="", origin="", headline_url=""):
     if not isinstance(url, str) or not re.fullmatch(r"https://[A-Za-z0-9._~/?=&%-]{1,400}", url):
         return None
     address = urlsplit(url)
@@ -99,6 +99,12 @@ def result(source, url, title, text, published, engagement=0, context=False,
         item["kind"] = kind
     if isinstance(origin, str) and re.fullmatch(r"[a-f0-9]{64}", origin):
         item["origin"] = origin
+    pattern = {"Hacker News": r"https://news\.ycombinator\.com/item\?id=[0-9]{1,16}",
+               "Reddit": r"https://www\.reddit\.com/r/[A-Za-z0-9_]{2,21}/comments/[a-z0-9]{1,16}/"}
+    if (kind == "komentář" and title and title != "[úryvek vyřazen bezpečnostním filtrem]"
+            and source in pattern and isinstance(headline_url, str) and headline_url != url
+            and re.fullmatch(pattern[source], headline_url)):
+        item["headline_url"] = headline_url
     return item
 
 
@@ -152,7 +158,8 @@ def reddit_comments(parent):
             continue
         rows.append(result("Reddit", f"https://www.reddit.com{prefix}_/{ident}/",
                            parent["title"], body, comment.get("created_utc"), comment.get("score"),
-                           author=comment.get("author"), kind="komentář", origin=parent.get("origin", "")))
+                           author=comment.get("author"), kind="komentář", origin=parent.get("origin", ""),
+                           headline_url=f"https://www.reddit.com{prefix}"))
     return rows
 
 
@@ -184,7 +191,8 @@ def hn(topic, start, end, comments=False):
                    row.get("comment_text") if comments else row.get("story_text"),
                    row.get("created_at"), row.get("points"), author=row.get("author"),
                    kind="komentář" if comments else "vlákno",
-                   origin=origin_id(row.get("story_url") if comments else row.get("url")))
+                   origin=origin_id(row.get("story_url") if comments else row.get("url")),
+                   headline_url=f"https://news.ycombinator.com/item?id={row.get('story_id')}" if comments else "")
             for row in records(data["hits"]) if str(row.get("objectID", "")).isdigit()
             and (not comments or (isinstance(row.get("comment_text"), str) and row["comment_text"].strip()))]
 
