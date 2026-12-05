@@ -33,13 +33,20 @@ try {
     if ($compose -notmatch '(?m)^\s*image:\s*["'']?aeon-dashboard:synology["'']?\s*$' -or $compose -notmatch '(?m)^\s*dashboard_state:\s*$') { throw 'Neznama konfigurace Compose.' }
     $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot([IO.Path]::GetFullPath($target)))
     if ($drive.AvailableFreeSpace -lt (Get-Item -LiteralPath $tar).Length) { throw 'Na cili neni dost volneho mista.' }
+    $sshTarget = if ($env:AEON_SSH_TARGET) { $env:AEON_SSH_TARGET } else { Read-Host 'SSH prihlaseni na NAS (uzivatel@192.168.3.40)' }
+    if ($sshTarget -notmatch '^[A-Za-z0-9_][A-Za-z0-9_.-]*@[A-Za-z0-9][A-Za-z0-9.-]*$') { throw 'Neplatne SSH prihlaseni.' }
+    $remoteDir = if ($env:AEON_NAS_DIR) { $env:AEON_NAS_DIR } else { '/volume1/docker/aeon' }
+    if ($remoteDir -notmatch '^/[A-Za-z0-9_./-]+$' -or $remoteDir -match '(^|/)\.\.?(/|$)') { throw 'Neplatna cesta na NAS.' }
+    $remoteDir = $remoteDir.TrimEnd('/')
+    if (-not (Get-Command ssh.exe -ErrorAction SilentlyContinue)) { throw 'Chybi OpenSSH klient.' }
     $name = 'aeon-image-' + $meta.commit + '-' + [guid]::NewGuid().ToString('N') + '.tar'
     $destination = Join-Path $target $name
     $partial = "$destination.partial"
     Write-Host "Commit: $($meta.commit)"
     Write-Host "Cil: $destination"
-    Write-Host 'Prenese se pouze archiv obrazu a metadata. Compose, token a data zustanou beze zmeny.'
-    if ((Read-Host 'Prenest archiv? Napiste ANO') -cne 'ANO') { Write-Host 'Zruseno.'; exit 0 }
+    Write-Host "SSH: $sshTarget, projekt aeon, adresar $remoteDir"
+    Write-Host 'Obraz bude importovan a dashboard znovu vytvoren bez buildu. Compose, token a data zustanou zachovany.'
+    if ((Read-Host 'Nasadit tento obraz? Napiste ANO') -cne 'ANO') { Write-Host 'Zruseno.'; exit 0 }
     $inputStream = [IO.File]::OpenRead($tar)
     try { $outputStream = [IO.File]::Open($partial, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None); try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose() } } finally { $inputStream.Dispose() }
     if ((HashFile $partial) -cne $meta.sha256) { throw 'Kontrola preneseneho archivu selhala.' }
@@ -47,9 +54,62 @@ try {
     $partial = $null
     [IO.File]::Copy($metaPath, "$destination.json", $false)
     Write-Host "Preneseno a overeno: $destination"
-    Write-Host 'V Container Manageru rucne importujte obraz a zachovejte predchozi obraz pro navrat.'
-    Write-Host 'Compose pouziva aeon-dashboard:synology: novy obraz je nutne oznacit touto znackou a kontejner znovu vytvorit bez buildu.'
-    Write-Host 'Samotny restart existujiciho kontejneru jeho obraz nezmeni. Neodstranujte Compose ani svazek.'
+    $composeHash = HashFile (Join-Path $target 'docker-compose.yml')
+    $remoteScript = @'
+set -eu
+dir=$1
+archive=$2
+expected_hash=$3
+commit=$4
+compose_hash=$5
+cd "$dir"
+command -v docker >/dev/null
+command -v sha256sum >/dev/null
+docker compose version >/dev/null
+[ "$(sha256sum docker-compose.yml | cut -d ' ' -f1)" = "$compose_hash" ] || { echo 'Compose na NAS neodpovida sdilene slozce.' >&2; exit 1; }
+[ "$(sha256sum "$archive" | cut -d ' ' -f1)" = "$expected_hash" ] || { echo 'Nesouhlasi SHA256 archivu na NAS.' >&2; exit 1; }
+ids=$(docker ps -q --filter label=com.docker.compose.project=aeon --filter label=com.docker.compose.service=dashboard)
+set -- $ids
+[ "$#" -eq 1 ] || { echo 'Neni nalezen prave jeden bezici dashboard projektu aeon.' >&2; exit 1; }
+old_id=$(docker inspect --format '{{.Image}}' "$1")
+working_dir=$(docker inspect --format '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$1")
+config_files=$(docker inspect --format '{{index .Config.Labels "com.docker.compose.project.config_files"}}' "$1")
+[ "$working_dir" = "$dir" ] && [ "$config_files" = "$dir/docker-compose.yml" ] || { echo 'Bezi jiny Compose projekt nebo konfigurace.' >&2; exit 1; }
+images=$(docker compose -p aeon -f "$dir/docker-compose.yml" config --images)
+[ "$images" = 'aeon-dashboard:synology' ] || { echo 'Compose pouziva neocekavany obraz nebo dalsi sluzby.' >&2; exit 1; }
+suffix=${archive##*-}
+suffix=${suffix%.tar}
+backup="aeon-dashboard:rollback-$(date +%Y%m%d%H%M%S)-$suffix"
+docker image tag "$old_id" "$backup"
+echo "Predchozi obraz: $backup ($old_id)"
+docker load -i "$archive"
+new="aeon-dashboard:commit-$commit"
+[ "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$new")" = "$commit" ] || { echo 'Nesouhlasi commit obrazu.' >&2; exit 1; }
+[ "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$new")" = 'linux/amd64' ] || { echo 'Nesouhlasi platforma obrazu.' >&2; exit 1; }
+rollback() {
+  echo "Nasazeni selhalo; obnovuji $backup." >&2
+  docker image tag "$old_id" aeon-dashboard:synology && docker compose -p aeon -f "$dir/docker-compose.yml" up -d --no-deps --no-build --force-recreate dashboard || echo "Automaticky navrat selhal; zachovan $backup." >&2
+}
+trap 'rollback' 0
+docker image tag "$new" aeon-dashboard:synology
+docker compose -p aeon -f "$dir/docker-compose.yml" up -d --no-deps --no-build --force-recreate dashboard
+count=0
+while [ "$count" -lt 36 ]; do
+  id=$(docker compose -p aeon -f "$dir/docker-compose.yml" ps -q dashboard)
+  state=$(docker inspect --format '{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$id")
+  [ "$state" = 'running healthy' ] && break
+  case "$state" in *unhealthy*|exited*|dead*) echo "Dashboard: $state" >&2; exit 1;; esac
+  count=$((count+1))
+  sleep 5
+done
+[ "$state" = 'running healthy' ] || { echo 'Dashboard nedosahl healthy.' >&2; exit 1; }
+trap - 0
+echo "Nasazeno a healthy. Predchozi obraz: $backup"
+'@
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($remoteScript.Replace("`r", '')))
+    $command = "printf %s $encoded | base64 -d | sh -s -- '$remoteDir' '$remoteDir/$name' '$($meta.sha256)' '$($meta.commit)' '$composeHash'"
+    & ssh.exe -- $sshTarget $command
+    if ($LASTEXITCODE -ne 0) { throw 'SSH nasazeni selhalo. Zkontrolujte vystup a stav NAS; archiv zustava na sdileni.' }
     exit 0
 } catch { Write-Host "CHYBA: $($_.Exception.Message)" -ForegroundColor Red; exit 1 }
 finally { if ($partial -and [IO.File]::Exists($partial)) { [IO.File]::Delete($partial) } }
