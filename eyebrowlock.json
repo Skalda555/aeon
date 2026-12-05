@@ -4,6 +4,32 @@
   "generator": "eyebrow/0.4.1",
   "artifacts": [
     {
+      "id": "c696e13f9988a231",
+      "tool": "aeon",
+      "scope": "project:.",
+      "type": "skill",
+      "name": "us-equity-risk",
+      "source": {
+        "kind": "local",
+        "ref": "skills/us-equity-risk"
+      },
+      "capabilities": {
+        "network": [
+          "cdn-api.cboe.com",
+          "fred.stlouisfed.org",
+          "www.barchart.com"
+        ]
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "hash": "18adc721b76ddac54de7243e310f71ba9a3d3db04e97afd3bab92caf0ce22e93"
+        }
+      ],
+      "contentHash": "sha256-a8ced6be39197506d723d86f7d13e1061830b4184b86bee0815292717ee969a3",
+      "discoveredFrom": "skills/us-equity-risk/SKILL.md"
+    },
+    {
       "id": "1fb64745b1710fc6",
       "tool": "aeon",
       "scope": "project:.",
