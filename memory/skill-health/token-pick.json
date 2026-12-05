@@ -1,0 +1,19 @@
+{
+  "skill": "token-pick",
+  "last_analyzed": "2026-12-05T19:24:45Z",
+  "quality_score": 1,
+  "assessment": "The output only invites a follow-up and provides neither a scored, quantified token recommendation nor a prediction market pick or justified skip.",
+  "flags": [
+    "low_quality"
+  ],
+  "avg_score": 1,
+  "history": [
+    {
+      "date": "2026-12-05",
+      "score": 1,
+      "ts": "2026-12-05T19:24:45Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    }
+  ]
+}
