@@ -68,7 +68,7 @@ skills:
   flovia: { enabled: false, schedule: "workflow_dispatch", var: "" } # on-demand - live lookups via the Flovia MCP (Nansen smart money, CoinGecko, chain reads, Zerion wallets, Exa search; OAuth Connect or flv_ key in the dashboard). var: empty=allowance status | the lookup question
   taskmarket-delegate: { enabled: false, schedule: "workflow_dispatch", var: "" } # on-demand — browse/create/submit work on the TaskMarket agent-worker market (api.taskmarket.dev). var: browse[:query] | create "<title>" "<desc>" [reward] | submit <taskId> <message> [url]. Write actions need TASKMARKET_API_KEY + explicit operator authorization.
   autoresearch: { enabled: false, schedule: "workflow_dispatch", var: "" } # on-demand — set var to skill name to evolve
-  create-skill: { enabled: false, schedule: "workflow_dispatch", var: "Sleduj riziko širší korekce amerického akciového trhu pomocí makroekonomických indikátorů, valuací, market breadth a volatility. Porovnávej vývoj s předchozími reporty." } # one-shot skill creator — set var to a description prompt
+  create-skill: { enabled: true, schedule: "workflow_dispatch", var: "Sleduj riziko širší korekce amerického akciového trhu pomocí makroekonomických indikátorů, valuací, market breadth a volatility. Porovnávej vývoj s předchozími reporty." } # one-shot skill creator — set var to a description prompt
   install-skill: { enabled: false, schedule: "workflow_dispatch", var: "" } # on-demand — install a community skill pack and open a PR; var: owner/repo [skill...]
   pack-submit: { enabled: false, schedule: "workflow_dispatch", var: "" } # on-demand — publish a local skill as a community pack + submit registry PR; var: skill-slug [--repo o/r] [--no-register] [--dry-run]
 
