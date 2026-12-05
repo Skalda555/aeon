@@ -24,7 +24,7 @@ try {
     if ($sha -notmatch '^[0-9a-f]{40}$') { throw 'Neplatny commit.' }
     Write-Host "Aktualni origin/main: $sha"
     Write-Host 'Build pouzije pouze obsah tohoto commitu, nikoli rozpracovane soubory.'
-    if ((Read-Host 'Pro schvaleni napiste cely commit') -cne $sha) { throw 'Commit nebyl schvalen.' }
+    if ((Read-Host 'Sestavit zobrazeny commit? Napiste ANO') -cne 'ANO') { Write-Host 'Build zrusen.'; exit 0 }
     [void][IO.Directory]::CreateDirectory($stage)
     $archive = Join-Path $stage 'source.zip'
     Git @('archive','--format=zip',"--output=$archive",$sha) | Out-Null
