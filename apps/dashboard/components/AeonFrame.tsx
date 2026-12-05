@@ -11,8 +11,11 @@ import { cn } from '@/lib/cn'
 import { MenuActions, MenuOverlay, MenuToggle } from '@/components/glass/d/menu'
 import { Footer } from '@/components/glass/d/sections/footer'
 import { site } from '@/content/d-site'
+import { useI18n } from '@/lib/i18n'
+import { LanguageSwitcher } from './LanguageSwitcher'
 
 function AeonNav({ lead, extra }: { lead?: React.ReactNode; extra?: React.ReactNode }) {
+  const { t } = useI18n()
   const [scrolled, setScrolled] = useState(false)
   // Past the sky: the content columns can reach the strip above the bar.
   const [pastSky, setPastSky] = useState(false)
@@ -55,14 +58,14 @@ function AeonNav({ lead, extra }: { lead?: React.ReactNode; extra?: React.ReactN
         />
         <nav
           ref={navRef}
-          aria-label="Primary"
+          aria-label={t('nav.primaryAria')}
           data-solid={live || undefined}
           data-menu-open={open || undefined}
           className="group/nav g-nav mx-auto flex h-14 max-w-6xl items-center gap-2 rounded-full pr-2 pl-4 sm:pl-5"
         >
           <Link
             href="/"
-            aria-label="Aeon - dashboard home"
+            aria-label={t('nav.homeAria')}
             className="d-turn relative -ml-1 flex h-11 min-w-0 shrink-0 items-center gap-2.5 rounded-full px-1"
           >
             <MetalMark className="size-8" />
@@ -71,6 +74,7 @@ function AeonNav({ lead, extra }: { lead?: React.ReactNode; extra?: React.ReactN
           {lead && <div className="ml-3 flex min-w-0 items-center gap-2 group-data-[menu-open]/nav:hidden">{lead}</div>}
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <MenuActions open={open} />
+            <LanguageSwitcher />
             {extra}
             <MenuToggle ref={toggleRef} open={open} onClick={() => (open ? close() : setOpen(true))} />
           </div>
@@ -92,13 +96,14 @@ export function AeonFrame({
   navExtra?: React.ReactNode
   children: React.ReactNode
 }) {
+  const { t } = useI18n()
   return (
     <>
       <a
         href="#main"
         className="fixed top-3 left-3 z-50 -translate-y-24 rounded-full bg-foreground px-5 py-3 text-[15px] font-medium text-[var(--primary-foreground)] focus-visible:translate-y-0"
       >
-        {site.ui.skipToContent}
+        {t('nav.skipToContent')}
       </a>
       <AeonNav lead={navLead} extra={navExtra} />
       <main id="main">

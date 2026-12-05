@@ -13,6 +13,7 @@ import { ACTION, CHIP, CHIP_OFF, CHIP_ON, FOCUS, IconButton, Loading, SMALL_LABE
 import { useNarrow } from '@/lib/use-narrow'
 import { useFocusTrap } from './glass/connect/use-focus-trap'
 import { RunDiagnosis } from './RunDiagnosis'
+import { useI18n } from '@/lib/i18n'
 
 interface RightPanelProps {
   runs: Run[]
@@ -43,6 +44,7 @@ export function RightPanel({
   onFetchAnalytics,
   onConnect,
 }: RightPanelProps) {
+  const { locale, t } = useI18n()
   const [rightTab, setRightTab] = useState<'feed' | 'runs' | 'analytics'>('feed')
   const [selectedRun, setSelectedRun] = useState<Run | null>(null)
   const [runLogs, setRunLogs] = useState('')
@@ -100,8 +102,8 @@ export function RightPanel({
         <button
           type="button"
           onClick={() => toggleCollapsed(false)}
-          title="Expand panel"
-          aria-label="Expand feed, runs and analytics"
+          title={locale === 'cs' ? 'Rozbalit panel' : 'Expand panel'}
+          aria-label={t('nav.openActivity')}
           className={cn(
             'g-chip flex h-11 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full px-4 transition-[background-color] duration-150 xl:h-auto xl:w-11 xl:flex-col xl:py-5',
             FOCUS,
@@ -119,7 +121,9 @@ export function RightPanel({
           >
             <path d="M10 3.5 5.5 8l4.5 4.5" />
           </svg>
-          <span className={cn(SMALL_LABEL, 'xl:[writing-mode:vertical-rl]')}>Feed, runs, analytics</span>
+          <span className={cn(SMALL_LABEL, 'xl:[writing-mode:vertical-rl]')}>
+            {locale === 'cs' ? 'Feed, běhy, analytika' : 'Feed, runs, analytics'}
+          </span>
         </button>
       </div>
     )
@@ -152,7 +156,7 @@ export function RightPanel({
       >
         {/* Tabs, refresh, collapse */}
         <div className="relative z-[1] flex items-center gap-1.5 px-3 pt-3 pb-2">
-          <div role="tablist" aria-label="Activity" className="flex min-w-0 gap-0.5">
+          <div role="tablist" aria-label={t('nav.activity')} className="flex min-w-0 gap-0.5">
             {(['feed', 'runs', 'analytics'] as const).map(tab => (
               <button
                 key={tab}
@@ -165,11 +169,20 @@ export function RightPanel({
                 }}
                 className={cn(CHIP, 'h-9 px-2.5 text-[11px] tracking-[0.06em]', rightTab === tab ? CHIP_ON : CHIP_OFF)}
               >
-                {tab}
+                {tab === 'feed'
+                  ? t('rightPanel.feedTab')
+                  : tab === 'runs'
+                    ? t('rightPanel.runsTab')
+                    : t('rightPanel.analyticsTab')}
               </button>
             ))}
           </div>
-          <IconButton onClick={onRefresh} title="Refresh" aria-label="Refresh" className="ml-auto size-9">
+          <IconButton
+            onClick={onRefresh}
+            title={t('common.refresh')}
+            aria-label={t('common.refresh')}
+            className="ml-auto size-9"
+          >
             <svg
               aria-hidden
               viewBox="0 0 16 16"
@@ -185,8 +198,8 @@ export function RightPanel({
           </IconButton>
           <IconButton
             onClick={() => (narrow ? onCloseDrawer?.() : toggleCollapsed(true))}
-            title={narrow ? 'Close' : 'Collapse panel'}
-            aria-label={narrow ? 'Close panel' : 'Collapse panel'}
+            title={narrow ? t('common.close') : locale === 'cs' ? 'Sbalit panel' : 'Collapse panel'}
+            aria-label={narrow ? t('common.close') : locale === 'cs' ? 'Sbalit panel' : 'Collapse panel'}
             className="size-9"
           >
             {narrow ? (
@@ -222,9 +235,9 @@ export function RightPanel({
           {/* Feed */}
           {rightTab === 'feed' &&
             (feedLoading ? (
-              <Loading label="Loading the feed" />
+              <Loading label={locale === 'cs' ? 'Načítám feed' : 'Loading the feed'} />
             ) : feedError ? (
-              <PanelError label="the feed" onRetry={onRefresh} />
+              <PanelError label={locale === 'cs' ? 'feed' : 'the feed'} onRetry={onRefresh} />
             ) : outputs.length > 0 ? (
               <div className="space-y-4 px-1 pt-1">
                 {outputs.map(o => (
@@ -245,7 +258,9 @@ export function RightPanel({
             ) : (
               <div>
                 {!runs.length ? (
-                  <p className={cn(SMALL_LABEL, 'px-4 py-12 text-center')}>No activity yet</p>
+                  <p className={cn(SMALL_LABEL, 'px-4 py-12 text-center')}>
+                    {locale === 'cs' ? 'Zatím žádná aktivita' : 'No activity yet'}
+                  </p>
                 ) : (
                   <ul className="flex flex-col gap-0.5">
                     {runs.map(run => (
@@ -301,7 +316,8 @@ export function RightPanel({
                           rel="noopener noreferrer"
                           className={cn(ACTION, 'h-9 px-3 text-[13px]')}
                         >
-                          Open report<span className="sr-only"> (opens in a new tab)</span>
+                          {locale === 'cs' ? 'Otevřít report' : 'Open report'}
+                          <span className="sr-only"> ({t('common.openInNewTab')})</span>
                         </a>
                       )}
                     <a
@@ -310,7 +326,7 @@ export function RightPanel({
                       rel="noopener noreferrer"
                       className={cn(ACTION, 'h-9 px-3 text-[13px]')}
                     >
-                      Actions<span className="sr-only"> (opens in a new tab)</span>
+                      Actions<span className="sr-only"> ({t('common.openInNewTab')})</span>
                     </a>
                   </span>
                 </div>
@@ -321,7 +337,7 @@ export function RightPanel({
                     className="mb-3 rounded-[16px] bg-[oklch(0.65_0.23_32/0.07)] px-3 py-2.5"
                   />
                   {logsLoading ? (
-                    <Loading label="Reading the log" />
+                    <Loading label={locale === 'cs' ? 'Načítám log' : 'Reading the log'} />
                   ) : (
                     <div className="space-y-3">
                       {runSummary ? (
@@ -335,7 +351,13 @@ export function RightPanel({
                             aria-expanded={showFullLogs}
                             className={cn(ACTION, 'h-9 px-3 text-[13px]')}
                           >
-                            {showFullLogs ? 'Hide full log' : 'Show full log'}
+                            {showFullLogs
+                              ? locale === 'cs'
+                                ? 'Skrýt celý log'
+                                : 'Hide full log'
+                              : locale === 'cs'
+                                ? 'Zobrazit celý log'
+                                : 'Show full log'}
                           </button>
                           {showFullLogs && (
                             <pre className="g-code overflow-x-auto px-4 py-3 font-mono text-[12px] leading-[1.6] break-words whitespace-pre-wrap text-muted-foreground">
@@ -355,7 +377,7 @@ export function RightPanel({
             ) : (
               <div>
                 {!runs.length ? (
-                  <p className={cn(SMALL_LABEL, 'px-4 py-12 text-center')}>No runs</p>
+                  <p className={cn(SMALL_LABEL, 'px-4 py-12 text-center')}>{t('rightPanel.noRuns')}</p>
                 ) : (
                   <ul className="flex flex-col gap-0.5">
                     {runs.map(run => (
@@ -371,20 +393,20 @@ export function RightPanel({
           {/* Analytics */}
           {rightTab === 'analytics' &&
             (analyticsError ? (
-              <PanelError label="analytics" onRetry={onFetchAnalytics} />
+              <PanelError label={locale === 'cs' ? 'analytika' : 'analytics'} onRetry={onFetchAnalytics} />
             ) : !analyticsData ? (
-              <Loading label="Loading analytics" />
+              <Loading label={locale === 'cs' ? 'Načítám analytiku' : 'Loading analytics'} />
             ) : (
               <div className="space-y-4 px-1 pt-1">
                 <dl className="grid grid-cols-2 gap-2">
                   <div className="g-chip rounded-[18px] px-3.5 py-3">
-                    <dt className={SMALL_LABEL}>Runs</dt>
+                    <dt className={SMALL_LABEL}>{t('rightPanel.runsTab')}</dt>
                     <dd className="mt-1 font-display text-[2rem] leading-[0.95] font-light tracking-[-0.05em] tabular-nums">
                       <CountUp to={analyticsData.summary.totalRuns} />
                     </dd>
                   </div>
                   <div className="g-chip rounded-[18px] px-3.5 py-3">
-                    <dt className={SMALL_LABEL}>Succeeded</dt>
+                    <dt className={SMALL_LABEL}>{t('rightPanel.successRate')}</dt>
                     <dd
                       className={cn(
                         'mt-1 font-display text-[2rem] leading-[0.95] font-light tracking-[-0.05em] tabular-nums',
@@ -433,13 +455,15 @@ export function RightPanel({
                 )}
                 {!analyticsData.skills.length ? (
                   <p className="px-4 py-8 text-center text-[13px] leading-[1.5] text-muted-foreground">
-                    No runs yet. Success rates by skill show up here after the first runs.
+                    {locale === 'cs'
+                      ? 'Zatím žádné běhy. Úspěšnost podle skillů se zde zobrazí po prvních bězích.'
+                      : 'No runs yet. Success rates by skill show up here after the first runs.'}
                   </p>
                 ) : (
                   <div>
                     <p className={cn(SMALL_LABEL, 'mb-1.5 flex justify-between px-1')}>
-                      <span>By skill</span>
-                      <span>Success</span>
+                      <span>{locale === 'cs' ? 'Podle skillu' : 'By skill'}</span>
+                      <span>{locale === 'cs' ? 'Úspěch' : 'Success'}</span>
                     </p>
                     <ul className="space-y-0.5">
                       {analyticsData.skills.map(s => {

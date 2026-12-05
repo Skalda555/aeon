@@ -37,6 +37,7 @@ import {
 } from './glass/connect/ui'
 import { cn } from '@/lib/cn'
 import { LAST30_DEFAULT_DAYS, LAST30_PERIODS } from '@/lib/last30-settings'
+import { useI18n } from '@/lib/i18n'
 
 interface SkillDetailProps {
   skill: Skill
@@ -115,17 +116,27 @@ function KeyRow({
   harness: string
   onGoTo: (name: string) => void
 }) {
+  const { locale, t } = useI18n()
   const isSet = !!secret?.isSet
   // The harness may cover this key natively (Grok Build → XAI_API_KEY). Then the
   // row reads as satisfied even unset, but the key stays settable as an override
   // (it's what the Claude harness uses, and it also powers the grok gateway).
   const providedByHarness = !isSet && keyProvidedByHarness(kref.key, harness)
   const satisfied = isSet || providedByHarness
-  const desc = secret?.description || 'Third-party credential referenced by this skill.'
+  const desc =
+    secret?.description ||
+    (locale === 'cs'
+      ? 'Externí přihlašovací klíč používaný tímto skillem.'
+      : 'Third-party credential referenced by this skill.')
 
   return (
     <li>
-      <button type="button" onClick={() => onGoTo(kref.key)} title="Open in Keys to set this key" className={REQ_ROW}>
+      <button
+        type="button"
+        onClick={() => onGoTo(kref.key)}
+        title={locale === 'cs' ? 'Otevřít v Klíčích pro nastavení' : 'Open in Keys to set this key'}
+        className={REQ_ROW}
+      >
         <span className="min-w-0 flex-1 max-sm:basis-full">
           <span className="block font-mono text-[14px] font-medium [overflow-wrap:anywhere]">
             <KeyName name={kref.key} />
@@ -134,18 +145,30 @@ function KeyRow({
             <ReqState
               ok={satisfied}
               required={!kref.optional}
-              okLabel={isSet ? 'Set' : 'Covered by Grok Build'}
-              missingLabel="Not set"
+              okLabel={
+                isSet ? t('skillDetail.keySet') : locale === 'cs' ? 'Pokryto přes Grok Build' : 'Covered by Grok Build'
+              }
+              missingLabel={t('secrets.unsetBadge')}
             />
           </span>
           <span className="mt-1.5 block text-[14px] leading-[1.5] text-muted-foreground">
             {providedByHarness
-              ? 'Covered by the Grok Build harness via its built-in web search - set a key for the premium xAI x_search feed (used by both harnesses).'
+              ? locale === 'cs'
+                ? 'Pokryto harness nástrojem Grok Build přes vestavěné webové vyhledávání – vlastní klíč nastavte pro prémiový xAI x_search feed.'
+                : 'Covered by the Grok Build harness via its built-in web search - set a key for the premium xAI x_search feed (used by both harnesses).'
               : desc}
           </span>
         </span>
         <span className={REQ_GO}>
-          {isSet ? 'In vault' : providedByHarness ? 'Override' : 'Set key'}
+          {isSet
+            ? locale === 'cs'
+              ? 'V trezoru'
+              : 'In vault'
+            : providedByHarness
+              ? locale === 'cs'
+                ? 'Přepsat'
+                : 'Override'
+              : t('skillDetail.configureKey')}
           <ArrowRightLightIcon className="size-3.5 transition-[translate] duration-150 group-hover:translate-x-0.5" />
         </span>
       </button>
@@ -156,25 +179,38 @@ function KeyRow({
 // A single declared MCP server. Mirrors KeyRow: logo + name + installed state, the whole row
 // jumping to the MCP page to install it.
 function McpRow({ mref, installed, onGoTo }: { mref: SkillMcpRef; installed: boolean; onGoTo: () => void }) {
+  const { locale } = useI18n()
   const entry = MCP_BY_SLUG[mref.slug]
   const name = entry?.name || mref.slug
   const url = entry?.url || ''
-  const desc = entry?.description || 'MCP server this skill calls during a run.'
+  const desc =
+    entry?.description ||
+    (locale === 'cs' ? 'MCP server, který tento skill volá během běhu.' : 'MCP server this skill calls during a run.')
 
   return (
     <li>
-      <button type="button" onClick={onGoTo} title="Manage on the MCP page" className={REQ_ROW}>
+      <button
+        type="button"
+        onClick={onGoTo}
+        title={locale === 'cs' ? 'Spravovat na stránce MCP' : 'Manage on the MCP page'}
+        className={REQ_ROW}
+      >
         <McpLogo src={entry?.logo} size={36} className="mt-0.5 size-9 rounded-[10px]" />
         <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-3.25rem)]">
           <span className="block text-[15px] font-medium">{name}</span>
           <span className={cn(REQ_META, 'mt-1.5')}>
-            <ReqState ok={installed} required={!mref.optional} okLabel="Installed" missingLabel="Not installed" />
+            <ReqState
+              ok={installed}
+              required={!mref.optional}
+              okLabel={locale === 'cs' ? 'Nainstalováno' : 'Installed'}
+              missingLabel={locale === 'cs' ? 'Nenainstalováno' : 'Not installed'}
+            />
           </span>
           {url && <span className="mt-1.5 block truncate font-mono text-[12px] text-muted-foreground">{url}</span>}
           <span className="mt-1 block text-[14px] leading-[1.5] text-muted-foreground">{desc}</span>
         </span>
         <span className={cn(REQ_GO, 'max-sm:ml-[3.25rem]')}>
-          {installed ? 'Installed' : 'Install'}
+          {installed ? (locale === 'cs' ? 'Nainstalováno' : 'Installed') : locale === 'cs' ? 'Instalovat' : 'Install'}
           <ArrowRightLightIcon className="size-3.5 transition-[translate] duration-150 group-hover:translate-x-0.5" />
         </span>
       </button>
@@ -210,6 +246,7 @@ export function SkillDetail({
   onGoToMcp,
   onViewRun,
 }: SkillDetailProps) {
+  const { locale, t, skillDescription } = useI18n()
   // Per-skill model-override options must track the active harness, like the
   // global picker (TopBar/page.tsx) - otherwise a non-claude harness only offers
   // Claude models here, so an operator can't pin a skill to e.g. kimi-k3 and
@@ -255,12 +292,14 @@ export function SkillDetail({
   const busyToggle = !!busy[skill.name]
   const busyRun = !!busy[`r-${skill.name}`]
 
+  const localizedDescription = skill.description ? skillDescription(skill.name, skill.description) : ''
+
   return (
     <div className="space-y-[clamp(36px,4vw,56px)]">
       <header className="max-sm:text-center">
         <h1 className={TITLE}>{title}</h1>
-        {skill.description && (
-          <p className={cn('mt-4 max-w-[78ch] text-pretty max-sm:mx-auto', SUB)}>{skill.description}</p>
+        {localizedDescription && (
+          <p className={cn('mt-4 max-w-[78ch] text-pretty max-sm:mx-auto', SUB)}>{localizedDescription}</p>
         )}
 
         <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 max-sm:justify-center">
@@ -270,8 +309,16 @@ export function SkillDetail({
             onChange={next => {
               if (!busyToggle) onToggle(skill.name, next)
             }}
-            label={busyToggle ? 'Saving...' : skill.enabled ? 'Enabled' : 'Disabled'}
-            title={skill.enabled ? 'Enabled - click to disable' : 'Disabled - click to enable'}
+            label={busyToggle ? t('common.saving') : skill.enabled ? t('common.enabled') : t('common.disabled')}
+            title={
+              skill.enabled
+                ? locale === 'cs'
+                  ? 'Zapnuto – klikněte pro vypnutí'
+                  : 'Enabled - click to disable'
+                : locale === 'cs'
+                  ? 'Vypnuto – klikněte pro zapnutí'
+                  : 'Disabled - click to enable'
+            }
           />
           <SkillRunTag skill={skill} runs={runs} />
           <PrimaryButton
@@ -279,16 +326,16 @@ export function SkillDetail({
             disabled={busyRun}
             className="sm:ml-auto"
           >
-            {busyRun ? 'Starting...' : 'Run now'}
+            {busyRun ? t('skillDetail.running') : t('skillDetail.runNow')}
           </PrimaryButton>
         </div>
       </header>
 
       <Section
-        label="Schedule"
+        label={t('skillDetail.scheduleLabel')}
         action={
           <ActionButton onClick={() => setEditingSchedule(!editingSchedule)} aria-expanded={editingSchedule}>
-            {editingSchedule ? 'Cancel' : 'Change schedule'}
+            {editingSchedule ? t('common.cancel') : locale === 'cs' ? 'Změnit rozvrh' : 'Change schedule'}
           </ActionButton>
         }
       >
@@ -313,29 +360,43 @@ export function SkillDetail({
               {cronLabel(skill.schedule)}
             </span>
             <span className={cn(TAG, !skill.enabled ? TAG_MUTED : isManual ? TAG_MUTED : TAG_INK)}>
-              {!skill.enabled ? 'Disabled' : isManual ? 'Manual only' : 'Runs automatically'}
+              {!skill.enabled
+                ? t('common.disabled')
+                : isManual
+                  ? locale === 'cs'
+                    ? 'Pouze ručně'
+                    : 'Manual only'
+                  : locale === 'cs'
+                    ? 'Běží automaticky'
+                    : 'Runs automatically'}
             </span>
           </div>
         )}
       </Section>
 
       {requires.length > 0 && (
-        <Section label="API keys">
+        <Section label={locale === 'cs' ? 'API klíče' : 'API keys'}>
           <div className="space-y-5">
             {missingRequired.length > 0 && (
               <Callout
                 attention
                 role="status"
-                title={`Missing ${missingRequired.length} required key${missingRequired.length > 1 ? 's' : ''}`}
+                title={
+                  locale === 'cs'
+                    ? `Chybí ${missingRequired.length} povinný klíč`
+                    : `Missing ${missingRequired.length} required key${missingRequired.length > 1 ? 's' : ''}`
+                }
               >
-                This skill won&apos;t work until {missingRequired.length > 1 ? 'they are' : 'it is'} set:{' '}
+                {locale === 'cs'
+                  ? 'Tento skill nebude fungovat, dokud nenastavíte: '
+                  : 'This skill won’t work until set: '}
                 {missingRequired.map((r, i) => (
                   <span key={r.key}>
                     {i > 0 && ', '}
                     <button
                       type="button"
                       onClick={() => onGoToSecret(r.key)}
-                      title="Open in Keys to set this key"
+                      title={locale === 'cs' ? 'Otevřít v Klíčích' : 'Open in Keys to set this key'}
                       className={cn(LINK, 'font-mono text-[14px]')}
                     >
                       {r.key}
@@ -345,7 +406,7 @@ export function SkillDetail({
               </Callout>
             )}
             {requiredKeys.length > 0 && (
-              <ReqGroup title="Required to run">
+              <ReqGroup title={locale === 'cs' ? 'Povinné pro spuštění' : 'Required to run'}>
                 {requiredKeys.map(r => (
                   <KeyRow
                     key={r.key}
@@ -358,7 +419,7 @@ export function SkillDetail({
               </ReqGroup>
             )}
             {worksBetterKeys.length > 0 && (
-              <ReqGroup title="Works better with">
+              <ReqGroup title={locale === 'cs' ? 'Funguje lépe s' : 'Works better with'}>
                 {worksBetterKeys.map(r => (
                   <KeyRow
                     key={r.key}
@@ -375,34 +436,50 @@ export function SkillDetail({
       )}
 
       {mcp.length > 0 && (
-        <Section label="MCP servers">
+        <Section label={t('skillDetail.mcpHeading')}>
           <div className="space-y-5">
             {missingRequiredMcp.length > 0 && (
               <Callout
                 attention
                 role="status"
-                title={`Missing ${missingRequiredMcp.length} required MCP server${missingRequiredMcp.length > 1 ? 's' : ''}`}
+                title={
+                  locale === 'cs'
+                    ? `Chybí ${missingRequiredMcp.length} povinný MCP server`
+                    : `Missing ${missingRequiredMcp.length} required MCP server${missingRequiredMcp.length > 1 ? 's' : ''}`
+                }
               >
-                This skill won&apos;t work until {missingRequiredMcp.length > 1 ? 'they are' : 'it is'} installed from
-                the{' '}
-                <button type="button" onClick={onGoToMcp} className={LINK}>
-                  MCP page
-                </button>
-                :{' '}
+                {locale === 'cs' ? (
+                  <>
+                    Tento skill nebude fungovat, dokud jej nenainstalujete na{' '}
+                    <button type="button" onClick={onGoToMcp} className={LINK}>
+                      stránce MCP
+                    </button>
+                    :{' '}
+                  </>
+                ) : (
+                  <>
+                    This skill won&apos;t work until {missingRequiredMcp.length > 1 ? 'they are' : 'it is'} installed
+                    from the{' '}
+                    <button type="button" onClick={onGoToMcp} className={LINK}>
+                      MCP page
+                    </button>
+                    :{' '}
+                  </>
+                )}
                 <span className="font-medium text-foreground">
                   {missingRequiredMcp.map(m => MCP_BY_SLUG[m.slug]?.name || m.slug).join(', ')}
                 </span>
               </Callout>
             )}
             {requiredMcp.length > 0 && (
-              <ReqGroup title="Required to run">
+              <ReqGroup title={locale === 'cs' ? 'Povinné pro spuštění' : 'Required to run'}>
                 {requiredMcp.map(m => (
                   <McpRow key={m.slug} mref={m} installed={isMcpInstalled(m.slug)} onGoTo={onGoToMcp} />
                 ))}
               </ReqGroup>
             )}
             {worksBetterMcp.length > 0 && (
-              <ReqGroup title="Works better with">
+              <ReqGroup title={locale === 'cs' ? 'Funguje lépe s' : 'Works better with'}>
                 {worksBetterMcp.map(m => (
                   <McpRow key={m.slug} mref={m} installed={isMcpInstalled(m.slug)} onGoTo={onGoToMcp} />
                 ))}
@@ -412,7 +489,7 @@ export function SkillDetail({
         </Section>
       )}
 
-      <Section label="Skill settings">
+      <Section label={locale === 'cs' ? 'Nastavení skillu' : 'Skill settings'}>
         {skill.varHint && (
           <p className="mb-3 max-w-[78ch] text-[15px] leading-[1.55] text-muted-foreground">{skill.varHint}</p>
         )}
@@ -436,7 +513,7 @@ export function SkillDetail({
             />
             <div className="flex gap-2">
               <ActionButton onClick={() => setEditingVar(false)} className="h-12 px-5">
-                Cancel
+                {t('common.cancel')}
               </ActionButton>
               <PrimaryButton
                 onClick={() => {
@@ -445,7 +522,7 @@ export function SkillDetail({
                 }}
                 className="h-12 px-5"
               >
-                Save
+                {t('common.save')}
               </PrimaryButton>
             </div>
           </div>
@@ -466,7 +543,7 @@ export function SkillDetail({
               &ldquo;{skill.var}&rdquo;
             </span>
             <span className="g-chip inline-flex h-9 shrink-0 items-center rounded-full px-4 text-[13px] font-medium opacity-100 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
-              Edit
+              {t('common.edit')}
             </span>
           </button>
         ) : (
@@ -481,7 +558,9 @@ export function SkillDetail({
               FOCUS,
             )}
           >
-            <span className="text-[15px] text-muted-foreground">No custom settings</span>
+            <span className="text-[15px] text-muted-foreground">
+              {locale === 'cs' ? 'Žádné vlastní nastavení' : 'No custom settings'}
+            </span>
             <span className="g-chip ml-auto inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium whitespace-nowrap">
               <svg
                 aria-hidden
@@ -494,23 +573,25 @@ export function SkillDetail({
               >
                 <path d="M8 3v10M3 8h10" />
               </svg>
-              <span className="md:hidden">Set</span>
-              <span className="hidden md:inline">Set var</span>
+              <span className="md:hidden">{locale === 'cs' ? 'Nastavit' : 'Set'}</span>
+              <span className="hidden md:inline">{locale === 'cs' ? 'Nastavit var' : 'Set var'}</span>
             </span>
           </button>
         )}
         {skill.name === 'last30' && <Last30Settings />}
       </Section>
 
-      <Section label="Capability level">
+      <Section label={locale === 'cs' ? 'Úroveň modelu' : 'Capability level'}>
         <Select
-          label="Model for this skill"
+          label={t('skillDetail.modelOverride')}
           hideLabel
           value={skill.model}
           onChange={e => onUpdateModel(skill.name, e.target.value)}
           className="max-w-md"
         >
-          <option value="">Default ({modelOptions.find(m => m.id === model)?.label ?? model})</option>
+          <option value="">
+            {t('skillDetail.useDefault', { value: modelOptions.find(m => m.id === model)?.label ?? model })}
+          </option>
           {pickerOptions(modelOptions, skill.model).map(m => (
             <option key={m.id} value={m.id}>
               {m.label}
@@ -520,10 +601,12 @@ export function SkillDetail({
       </Section>
 
       <Section
-        label="Activity log"
+        label={locale === 'cs' ? 'Záznam aktivity' : 'Activity log'}
         action={
           skillRuns.length > 10 ? (
-            <span className="font-mono text-[12px] text-muted-foreground">Latest 10 of {skillRuns.length}</span>
+            <span className="font-mono text-[12px] text-muted-foreground">
+              {locale === 'cs' ? `Posledních 10 z ${skillRuns.length}` : `Latest 10 of ${skillRuns.length}`}
+            </span>
           ) : undefined
         }
       >
@@ -541,16 +624,24 @@ export function SkillDetail({
                     <RunStatus run={run} className="w-[7.5rem] shrink-0" />
                     <span className="min-w-0 flex-1 truncate text-[15px]">
                       {run.conclusion === 'success'
-                        ? 'Task completed'
+                        ? locale === 'cs'
+                          ? 'Úloha dokončena'
+                          : 'Task completed'
                         : run.conclusion === 'timed_out'
-                          ? 'Timed out'
+                          ? locale === 'cs'
+                            ? 'Vypršel čas'
+                            : 'Timed out'
                           : run.conclusion === 'cancelled'
-                            ? 'Cancelled'
+                            ? t('rightPanel.statusCancelled')
                             : run.conclusion
-                              ? 'Task failed'
+                              ? locale === 'cs'
+                                ? 'Úloha selhala'
+                                : 'Task failed'
                               : run.status === 'in_progress'
-                                ? 'Working...'
-                                : 'Queued'}
+                                ? locale === 'cs'
+                                  ? 'Pracuji…'
+                                  : 'Working...'
+                                : t('rightPanel.statusQueued')}
                     </span>
                     <time
                       dateTime={run.created_at}
@@ -582,20 +673,27 @@ export function SkillDetail({
               })}
             </ul>
           ) : (
-            <EmptyState title="No activity" />
+            <EmptyState title={locale === 'cs' ? 'Žádná aktivita' : 'No activity'} />
           )}
         </div>
       </Section>
 
       {/* Danger zone: the one action that cannot be undone from here, kept away from Run now. */}
-      <Section label="Danger zone">
+      <Section label={locale === 'cs' ? 'Nebezpečná zóna' : 'Danger zone'}>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[20px] px-5 py-4 shadow-[inset_0_0_0_1px_oklch(0.65_0.23_32/0.35)] max-sm:justify-center max-sm:text-center">
           <p className="min-w-0 flex-1 text-[15px] text-[var(--g-ink-soft)] max-sm:basis-full">
-            Delete {displayName(skill.name)} from this repo.
+            {locale === 'cs'
+              ? `Smazat ${displayName(skill.name)} z tohoto repozitáře.`
+              : `Delete ${displayName(skill.name)} from this repo.`}
           </p>
           <ActionButton
             onClick={() => {
-              if (confirm(`Delete ${displayName(skill.name)}?`)) onDelete(skill.name)
+              if (
+                confirm(
+                  locale === 'cs' ? `Opravdu smazat ${displayName(skill.name)}?` : `Delete ${displayName(skill.name)}?`,
+                )
+              )
+                onDelete(skill.name)
             }}
             className={ATTN}
           >
@@ -611,7 +709,7 @@ export function SkillDetail({
             >
               <path d="M2.75 4.25h10.5M6.25 4.25V2.75h3.5v1.5M4 4.25l.6 8.4a1 1 0 0 0 1 .93h4.8a1 1 0 0 0 1-.93l.6-8.4M6.75 7v4M9.25 7v4" />
             </svg>
-            Delete skill
+            {locale === 'cs' ? 'Smazat skill' : 'Delete skill'}
           </ActionButton>
         </div>
       </Section>

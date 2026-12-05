@@ -7,6 +7,7 @@ import { displayName, initials, getSkillStatus } from '../lib/utils'
 import { SkillGlyph, hasSkillGlyph } from './ui/SkillGlyph'
 import { cn } from '@/lib/cn'
 import { ACTION, CHIP, CHIP_OFF, CHIP_ON, FOCUS, IconButton, SearchIcon, SMALL_LABEL } from './glass/connect/ui'
+import { useI18n } from '@/lib/i18n'
 
 type View = DashboardView
 
@@ -83,7 +84,22 @@ function Icon({ d }: { d: string }) {
 
 // A skill's state as a mark plus a word: orange when it needs you (an error) or is working now.
 function SkillState({ label, color }: { label: string; color: string }) {
+  const { locale, t } = useI18n()
   const attention = color === 'red' || color === 'orange'
+  const translatedLabel =
+    locale === 'cs'
+      ? label === 'Off'
+        ? 'Vypnuto'
+        : label === 'Active'
+          ? 'Aktivní'
+          : label === 'Running'
+            ? 'Běží'
+            : label === 'Queued'
+              ? 'Ve frontě'
+              : label === 'Scheduled'
+                ? 'Naplánováno'
+                : label
+      : label
   return (
     <span
       className={cn(
@@ -114,7 +130,7 @@ function SkillState({ label, color }: { label: string; color: string }) {
           )}
         />
       )}
-      {color === 'red' ? 'Failed last run' : label}
+      {color === 'red' ? t('sidebar.failedLastRun') : translatedLabel}
     </span>
   )
 }
@@ -134,6 +150,7 @@ export function LeftSidebar({
   onClose,
   className,
 }: LeftSidebarProps) {
+  const { t, packName } = useI18n()
   const [skillSearch, setSkillSearch] = useState('')
   const visibleGroups = packGroups(skills)
   // The roster only ever holds skills from *enabled packs* (Core by default -
@@ -178,7 +195,7 @@ export function LeftSidebar({
       {/* Phones: the drawer closes from its own corner. The views live in the main panel's bar. */}
       {onClose && (
         <div className="relative z-[1] flex justify-end px-3 pt-3">
-          <IconButton onClick={onClose} aria-label="Close navigation">
+          <IconButton onClick={onClose} aria-label={t('nav.closeNav')}>
             <svg
               aria-hidden
               viewBox="0 0 16 16"
@@ -197,10 +214,11 @@ export function LeftSidebar({
       {/* Team roster: the header, search and chips stay put while the list scrolls under them. */}
       <div className="relative z-[1] shrink-0 px-2 pb-2">
         <div className="mt-4 flex items-center justify-between px-3">
-          <h2 className={SMALL_LABEL}>Skills</h2>
+          <h2 className={SMALL_LABEL}>{t('sidebar.skillsHeading')}</h2>
           <button
             type="button"
             onClick={onShowImport}
+            title={t('sidebar.importSkillTitle')}
             className={cn(
               '-mr-1 flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11.5px] font-medium tracking-[0.08em] text-muted-foreground uppercase transition-[background-color,color] duration-150 hover:bg-[var(--hover)] hover:text-foreground',
               FOCUS,
@@ -217,12 +235,12 @@ export function LeftSidebar({
             >
               <path d="M8 3v10M3 8h10" />
             </svg>
-            Add
+            {t('common.add')}
           </button>
         </div>
         <div className="mt-2 px-1">
           <label className="g-chip flex h-11 items-center gap-2.5 rounded-full px-4 focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--foreground)]">
-            <span className="sr-only">Search skills</span>
+            <span className="sr-only">{t('sidebar.searchPlaceholder')}</span>
             <span aria-hidden className="text-muted-foreground [&_svg]:size-4">
               <SearchIcon />
             </span>
@@ -236,14 +254,14 @@ export function LeftSidebar({
                   setSkillSearch('')
                 }
               }}
-              placeholder="Search skills"
+              placeholder={t('sidebar.searchPlaceholder')}
               className="c-field-input h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:appearance-none"
             />
             {skillSearch && (
               <button
                 type="button"
                 onClick={() => setSkillSearch('')}
-                aria-label="Clear search"
+                aria-label={t('sidebar.clearSearch')}
                 className={cn(
                   '-mr-2 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:bg-[var(--hover)] hover:text-foreground',
                   FOCUS,
@@ -276,7 +294,7 @@ export function LeftSidebar({
             }}
             className={cn(CHIP, 'h-9 px-3 text-[11px]', allOn ? CHIP_ON : CHIP_OFF)}
           >
-            All
+            {t('sidebar.filterAll')}
           </button>
           <button
             type="button"
@@ -285,13 +303,14 @@ export function LeftSidebar({
               setCategoryFilter(null)
               setEnabledOnly(!effectiveEnabledOnly)
             }}
-            title="Show only enabled skills"
+            title={t('sidebar.filterEnabled')}
             className={cn(CHIP, 'h-9 px-3 text-[11px]', effectiveEnabledOnly ? CHIP_ON : CHIP_OFF)}
           >
-            Enabled
+            {t('sidebar.filterEnabled')}
           </button>
           {visibleGroups.map(cat => {
             const active = categoryFilter === cat.key
+            const localizedPack = packName(cat.key, cat.short)
             return (
               <button
                 type="button"
@@ -301,10 +320,10 @@ export function LeftSidebar({
                   setEnabledOnly(false)
                   setCategoryFilter(active ? null : cat.key)
                 }}
-                title={`${cat.label} - show this pack's skills`}
+                title={packName(cat.key, cat.label)}
                 className={cn(CHIP, 'h-9 px-3 text-[11px]', active ? CHIP_ON : CHIP_OFF)}
               >
-                {cat.short}
+                {localizedPack}
               </button>
             )
           })}
@@ -329,9 +348,9 @@ export function LeftSidebar({
           return (
             <div key={cat.key} className="mt-3 first:mt-2">
               <div className="flex items-center justify-between px-3">
-                <h3 className={SMALL_LABEL}>{cat.label}</h3>
-                <span className="font-mono text-[11.5px] text-muted-foreground tabular-nums" title={`${en} enabled`}>
-                  {en} enabled
+                <h3 className={SMALL_LABEL}>{packName(cat.key, cat.label)}</h3>
+                <span className="font-mono text-[11.5px] text-muted-foreground tabular-nums">
+                  {t('hq.enabledBadge', { count: en })}
                 </span>
               </div>
               <ul className="mt-1.5 flex flex-col gap-0.5">
@@ -375,10 +394,7 @@ export function LeftSidebar({
                             <SkillState label={st.label} color={st.color} />
                           </span>
                           {keyGap && (
-                            <span
-                              title="Enabled, but a required API key is missing"
-                              className="shrink-0 text-[oklch(0.55_0.2_33)]"
-                            >
+                            <span title={t('sidebar.keyBlocked')} className="shrink-0 text-[oklch(0.55_0.2_33)]">
                               <svg
                                 className="size-4"
                                 viewBox="0 0 24 24"
@@ -393,7 +409,7 @@ export function LeftSidebar({
                                   d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"
                                 />
                               </svg>
-                              <span className="sr-only">Missing required API key</span>
+                              <span className="sr-only">{t('sidebar.keyBlocked')}</span>
                             </span>
                           )}
                         </button>
@@ -410,14 +426,14 @@ export function LeftSidebar({
             {/* Name the filter that hides everything: the search first, as it narrows the most. */}
             <p className={cn(SMALL_LABEL, '[overflow-wrap:anywhere]')}>
               {query
-                ? `No skills match "${query}"`
+                ? t('sidebar.noMatches', { query })
                 : effectiveEnabledOnly
-                  ? 'No skills enabled'
-                  : 'No skills in this pack'}
+                  ? t('sidebar.noEnabled')
+                  : t('common.no')}
             </p>
             {query ? (
               <button type="button" onClick={() => setSkillSearch('')} className={cn(ACTION, 'mt-3')}>
-                Clear search
+                {t('sidebar.clearSearch')}
               </button>
             ) : (
               (effectiveEnabledOnly || categoryFilter) && (
@@ -429,7 +445,7 @@ export function LeftSidebar({
                   }}
                   className={cn(ACTION, 'mt-3')}
                 >
-                  Show all skills
+                  {t('sidebar.filterAll')}
                 </button>
               )
             )}
@@ -451,8 +467,22 @@ export function ViewNav({
   selectedSkill: string | null
   setView: (v: View) => void
 }) {
+  const { t } = useI18n()
+  const labelFor = (id: View) =>
+    id === 'hq'
+      ? t('nav.hq')
+      : id === 'packs'
+        ? t('nav.packs')
+        : id === 'strategy'
+          ? t('nav.strategy')
+          : id === 'soul'
+            ? t('nav.soul')
+            : id === 'mcp'
+              ? t('nav.mcp')
+              : t('nav.keys')
+
   return (
-    <nav aria-label="Dashboard">
+    <nav aria-label={t('nav.viewsAria')}>
       <ul className="flex flex-wrap gap-1.5">
         {NAV.map(item => {
           const on = view === item.id && !selectedSkill
@@ -465,7 +495,7 @@ export function ViewNav({
                 className={cn(LINK, 'w-auto', on ? LINK_ON : LINK_OFF)}
               >
                 <Icon d={item.icon} />
-                <span className="truncate">{item.label}</span>
+                <span className="truncate">{labelFor(item.id)}</span>
               </button>
             </li>
           )

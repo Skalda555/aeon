@@ -61,6 +61,7 @@ import { AeonFrame } from '../components/AeonFrame'
 import { Opener } from '../components/glass/connect/opener'
 import { useFocusTrap } from '../components/glass/connect/use-focus-trap'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/lib/i18n'
 
 // The secret each notification channel's setup starts at: the first one of
 // its pair that is still missing (see ./notify's opt-in secrets).
@@ -72,6 +73,7 @@ const NOTIFY_FIRST_SECRET: Record<NotifyChannel, (isSet: (n: string) => boolean)
 }
 
 export default function Dashboard() {
+  const { t, locale } = useI18n()
   const [view, setView] = useState<DashboardView>('hq')
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
   const [secretFocus, setSecretFocus] = useState<string | null>(null)
@@ -341,9 +343,9 @@ export default function Dashboard() {
   // Keep the tab title in step with where you are: "Digest · Aeon", "Keys · Aeon"...
   useEffect(() => {
     const sel = selectedSkill ? skills.find(s => s.name === selectedSkill) || null : null
-    const label = sel || view !== 'hq' ? viewTitle(sel, view, repo) : 'HQ'
+    const label = sel || view !== 'hq' ? viewTitle(sel, view, repo, t) : t('nav.hq')
     document.title = [...new Set([label, repo ? repo.split('/').pop() : '', 'Aeon'].filter(Boolean))].join(' · ')
-  }, [view, selectedSkill, skills, repo])
+  }, [view, selectedSkill, skills, repo, t, locale])
 
   const toggleSkill = async (n: string, en: boolean) => {
     setBusy(b => ({ ...b, [n]: true }))
@@ -783,7 +785,7 @@ export default function Dashboard() {
       <Opener>
         <div className="mx-auto mt-[clamp(16px,2vw,24px)] max-w-[1400px] px-3 sm:px-6 md:hidden">
           <MobileBar
-            title={viewTitle(skill, view, repo)}
+            title={viewTitle(skill, view, repo, t)}
             onOpenNav={() => setNavOpen(true)}
             onOpenActivity={() => setActivityOpen(true)}
           />

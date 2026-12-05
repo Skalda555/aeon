@@ -27,6 +27,7 @@ import {
   TAG_MUTED,
 } from './glass/connect/ui'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/lib/i18n'
 
 interface PacksPanelProps {
   firstParty: Pack[]
@@ -65,6 +66,7 @@ export function PacksPanel({
   onSelectSkill,
   onInstallPack,
 }: PacksPanelProps) {
+  const { locale, t, packName, packDescription } = useI18n()
   const [expanded, setExpanded] = useState<string | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
   const [installing, setInstalling] = useState<string | null>(null)
@@ -109,13 +111,13 @@ export function PacksPanel({
   const packsOn = visiblePacks.filter(p => isPackOn(p.key)).length
 
   const stats = [
-    { label: 'Packs', value: visiblePacks.length },
-    { label: 'Packs enabled', value: packsOn },
-    { label: 'Skills', value: totalSkills },
-    { label: 'Skills enabled', value: onDuty },
+    { label: t('nav.packs'), value: visiblePacks.length },
+    { label: locale === 'cs' ? 'Zapnuté balíčky' : 'Packs enabled', value: packsOn },
+    { label: t('nav.skills'), value: totalSkills },
+    { label: locale === 'cs' ? 'Zapnuté skilly' : 'Skills enabled', value: onDuty },
   ]
 
-  const header = <PageHeader title="Packs" sub="Curated bundles of skills." />
+  const header = <PageHeader title={t('packs.title')} sub={t('packs.subtitle')} />
 
   if (loading) {
     // Skeleton mirrors the loaded layout (header + stat grid + card grid) so the
@@ -123,7 +125,7 @@ export function PacksPanel({
     // data-driven surfaces pulse.
     return (
       <div className="space-y-[clamp(36px,4vw,56px)]" aria-busy="true" aria-live="polite">
-        <span className="sr-only">Loading packs...</span>
+        <span className="sr-only">{t('common.loading')}…</span>
         {header}
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
@@ -133,7 +135,7 @@ export function PacksPanel({
             </div>
           ))}
         </div>
-        <Section label="Your packs">
+        <Section label={locale === 'cs' ? 'Vaše balíčky' : 'Your packs'}>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className={cn(CARD, 'flex flex-col gap-3 px-5 py-5')}>
@@ -158,10 +160,10 @@ export function PacksPanel({
   return (
     <div className="space-y-[clamp(36px,4vw,56px)]">
       {header}
-      <Stats items={stats} label="Pack numbers" />
+      <Stats items={stats} label={locale === 'cs' ? 'Statistiky balíčků' : 'Pack numbers'} />
 
       {/* First-party packs */}
-      <Section label="Your packs">
+      <Section label={locale === 'cs' ? 'Vaše balíčky' : 'Your packs'}>
         <ul className="grid grid-cols-1 items-start gap-2.5 sm:grid-cols-2">
           {visiblePacks.map(pack => {
             const isDefaultVisible = DEFAULT_VISIBLE_PACKS.has(pack.key)
@@ -175,20 +177,31 @@ export function PacksPanel({
                 <div className="flex flex-1 flex-col gap-3 px-5 py-5">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className={CARD_TITLE}>{pack.name}</h3>
-                      {isCommunity && <span className={cn(TAG, TAG_MUTED)}>Installed</span>}
+                      <h3 className={CARD_TITLE}>{packName(pack.key, pack.name)}</h3>
+                      {isCommunity && (
+                        <span className={cn(TAG, TAG_MUTED)}>{locale === 'cs' ? 'Nainstalováno' : 'Installed'}</span>
+                      )}
                     </div>
                     <p className="mt-1 font-mono text-[12px] tracking-[0.04em] text-muted-foreground tabular-nums">
-                      <CountUp to={pack.total} duration={1.2} /> skill{pack.total === 1 ? '' : 's'}
+                      <CountUp to={pack.total} duration={1.2} />{' '}
+                      {locale === 'cs'
+                        ? pack.total === 1
+                          ? 'skill'
+                          : pack.total >= 2 && pack.total <= 4
+                            ? 'skilly'
+                            : 'skillů'
+                        : `skill${pack.total === 1 ? '' : 's'}`}
                       {pack.enabled > 0 && (
                         <>
                           {' '}
-                          · <CountUp to={pack.enabled} duration={1.2} /> on
+                          · <CountUp to={pack.enabled} duration={1.2} /> {locale === 'cs' ? 'zapnuto' : 'on'}
                         </>
                       )}
                     </p>
                   </div>
-                  <p className="text-[15px] leading-[1.5] text-[var(--g-ink-soft)]">{pack.description}</p>
+                  <p className="text-[15px] leading-[1.5] text-[var(--g-ink-soft)]">
+                    {packDescription(pack.key, pack.description)}
+                  </p>
 
                   {/* Two even columns, so every card's buttons sit on one row at the same size. */}
                   <div className="mt-auto grid grid-cols-2 items-center gap-2 pt-2">
@@ -198,17 +211,33 @@ export function PacksPanel({
                       disabled={isLocked}
                       title={
                         isCommunity
-                          ? 'Skills you installed are always shown'
+                          ? locale === 'cs'
+                            ? 'Nainstalované skilly jsou vždy zobrazeny'
+                            : 'Skills you installed are always shown'
                           : isDefaultVisible
-                            ? 'Shown by default - always enabled'
+                            ? locale === 'cs'
+                              ? 'Zobrazeno ve výchozím nastavení – vždy zapnuto'
+                              : 'Shown by default - always enabled'
                             : on
-                              ? 'Hide this pack’s skills from the dashboard'
-                              : 'Reveal this pack’s skills across the sidebar and HQ'
+                              ? locale === 'cs'
+                                ? 'Skrýt skilly tohoto balíčku z dashboardu'
+                                : 'Hide this pack’s skills from the dashboard'
+                              : locale === 'cs'
+                                ? 'Zobrazit skilly tohoto balíčku v postranním panelu a přehledu'
+                                : 'Reveal this pack’s skills across the sidebar and HQ'
                       }
                       className="min-w-0 justify-center px-3 whitespace-nowrap disabled:cursor-default"
                     >
                       {on && <CheckLightIcon className="size-3.5 shrink-0" />}
-                      <span className="truncate">{isLocked ? 'Always on' : on ? 'Enabled' : 'Enable'}</span>
+                      <span className="truncate">
+                        {isLocked
+                          ? locale === 'cs'
+                            ? 'Vždy zapnuto'
+                            : 'Always on'
+                          : on
+                            ? t('packs.enabledPack')
+                            : t('common.enable')}
+                      </span>
                     </Chip>
                     <ActionButton
                       onClick={() => setExpanded(open ? null : pack.key)}
@@ -216,7 +245,13 @@ export function PacksPanel({
                       aria-controls={listId}
                       className="min-w-0 px-3"
                     >
-                      {open ? 'Hide skills' : 'View skills'}
+                      {open
+                        ? locale === 'cs'
+                          ? 'Skrýt skilly'
+                          : 'Hide skills'
+                        : locale === 'cs'
+                          ? 'Zobrazit skilly'
+                          : 'View skills'}
                       <Chevron open={open} />
                     </ActionButton>
                   </div>
@@ -240,8 +275,8 @@ export function PacksPanel({
                               onClick={() => onToggleSkill(s.slug, !s.enabled)}
                               disabled={sb}
                               aria-pressed={s.enabled}
-                              aria-label={`${displayName(s.slug)}: ${s.enabled ? 'on, turn off' : 'off, turn on'}`}
-                              title={s.enabled ? 'Disable skill' : 'Enable skill'}
+                              aria-label={`${displayName(s.slug)}: ${s.enabled ? t('common.enabled') : t('common.disabled')}`}
+                              title={s.enabled ? t('common.disable') : t('common.enable')}
                               className={cn(
                                 'h-8 min-w-12 shrink-0 cursor-pointer px-3 rounded-full font-mono text-[11px] font-medium tracking-[0.08em] uppercase transition-[background-color,color] duration-150 disabled:cursor-wait disabled:opacity-50',
                                 s.enabled
@@ -250,7 +285,7 @@ export function PacksPanel({
                                 FOCUS,
                               )}
                             >
-                              {sb ? '...' : s.enabled ? 'Enabled' : 'Disabled'}
+                              {sb ? '...' : s.enabled ? t('common.enabled') : t('common.disabled')}
                             </button>
                             <button
                               type="button"
@@ -306,11 +341,22 @@ export function PacksPanel({
       </Section>
 
       {/* Community packs */}
-      <Section label="Community packs">
+      <Section label={locale === 'cs' ? 'Komunitní balíčky' : 'Community packs'}>
         <p className="mb-4 max-w-[78ch] text-[15px] leading-[1.55] text-muted-foreground">
-          Maintained by the community in external repos. Press{' '}
-          <span className="font-medium text-foreground">Install pack</span> to run the security-scanned installer and
-          open a PR, or copy the command to run it yourself. Skills land off; turn them on here after merging.
+          {locale === 'cs' ? (
+            <>
+              Spravováno komunitou v externích repozitářích. Klikněte na{' '}
+              <span className="font-medium text-foreground">Nainstalovat balíček</span> pro spuštění bezpečnostně
+              prověřeného instalátoru a otevření PR, nebo zkopírujte příkaz. Skilly se přidají jako vypnuté; po mergi je
+              zde můžete zapnout.
+            </>
+          ) : (
+            <>
+              Maintained by the community in external repos. Press{' '}
+              <span className="font-medium text-foreground">Install pack</span> to run the security-scanned installer
+              and open a PR, or copy the command to run it yourself. Skills land off; turn them on here after merging.
+            </>
+          )}
         </p>
         {community.length ? (
           <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -366,15 +412,29 @@ export function PacksPanel({
                     <ActionButton
                       onClick={() => handleInstall(pack)}
                       disabled={installing === pack.repo}
-                      title={`Install into your fork - runs the install-skill skill (security-scanned) and opens a PR for review. Skills land off.`}
+                      title={
+                        locale === 'cs'
+                          ? 'Nainstalovat do forku – spustí install-skill a otevře PR ke schválení. Skilly jsou po instalaci vypnuté.'
+                          : 'Install into your fork - runs the install-skill skill (security-scanned) and opens a PR for review. Skills land off.'
+                      }
                       className="flex-1"
                     >
-                      {installing === pack.repo ? 'Installing...' : installed ? 'Reinstall' : 'Install pack'}
+                      {installing === pack.repo
+                        ? locale === 'cs'
+                          ? 'Instaluji…'
+                          : 'Installing...'
+                        : installed
+                          ? locale === 'cs'
+                            ? 'Přeinstalovat'
+                            : 'Reinstall'
+                          : locale === 'cs'
+                            ? 'Nainstalovat balíček'
+                            : 'Install pack'}
                     </ActionButton>
                     <IconButton
                       onClick={() => handleCopy(pack)}
-                      title={`Copy: bin/install-skill-pack ${installArg(pack)}`}
-                      aria-label={copied === pack.repo ? 'Copied the install command' : 'Copy the install command'}
+                      title={`${t('common.copy')}: bin/install-skill-pack ${installArg(pack)}`}
+                      aria-label={copied === pack.repo ? t('common.copied') : t('common.copy')}
                     >
                       {copied === pack.repo ? (
                         <CheckLightIcon className="size-4" />
@@ -389,7 +449,7 @@ export function PacksPanel({
                         rel="noopener noreferrer"
                         className={cn(ACTION, 'shrink-0 px-3.5')}
                       >
-                        Site
+                        {locale === 'cs' ? 'Web' : 'Site'}
                         <ArrowUpRightLightIcon className="size-3.5" />
                         <NewTab />
                       </a>
@@ -401,7 +461,14 @@ export function PacksPanel({
           </ul>
         ) : (
           <div className={CARD}>
-            <EmptyState title="No community packs yet" hint="The registry has no community packs right now." />
+            <EmptyState
+              title={locale === 'cs' ? 'Zatím žádné komunitní balíčky' : 'No community packs yet'}
+              hint={
+                locale === 'cs'
+                  ? 'V registru momentálně nejsou žádné komunitní balíčky.'
+                  : 'The registry has no community packs right now.'
+              }
+            />
           </div>
         )}
       </Section>

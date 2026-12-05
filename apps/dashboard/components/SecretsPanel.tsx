@@ -18,6 +18,7 @@ import { CountUp } from './glass/count-up'
 import { ActionButton, Chevron, Field, LABEL, PageHeader, PrimaryButton, SMALL_LABEL, TAG } from './glass/connect/ui'
 import { BODY, ExternalLink, HINT, INLINE_CODE, QUIET_TAG, StatusNote } from './glass/connect/forms'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/lib/i18n'
 
 // Logo shown next to each credential group's header. Brand groups use their
 // favicon; non-brand groups use a glyph.
@@ -80,6 +81,7 @@ export function SecretsPanel({
   onConnectGithub,
   githubConnecting,
 }: SecretsPanelProps) {
+  const { locale, t } = useI18n()
   // The one open row; an unset key shows its value field when open.
   const [editingSecret, setEditingSecret] = useState<string | null>(null)
   const [secretValue, setSecretValue] = useState('')
@@ -138,12 +140,31 @@ export function SecretsPanel({
 
   const setCount = secrets.filter(s => s.isSet).length
 
+  const groupTitle = (g: string) => {
+    if (locale === 'cs') {
+      if (g === 'Core') return 'Model a GitHub'
+      if (g === 'Skill Keys') return 'Klíče skillů'
+      if (g === 'MCP') return 'MCP servery'
+      if (g === 'Email') return 'E-mail'
+      if (g === 'Observability') return 'Observabilita'
+      return g
+    }
+    return GROUP_TITLE[g] ?? g
+  }
+
   return (
     <div className="space-y-[clamp(36px,4vw,56px)] pb-4">
       <PageHeader
-        title="Keys"
+        title={t('nav.keys')}
         sub={
-          <>Set a secret, the channel turns on. Values are saved as encrypted GitHub secrets and never shown again.</>
+          locale === 'cs' ? (
+            <>
+              Nastavte tajemství a kanál se aktivuje. Hodnoty se ukládají jako šifrované GitHub secrets a už se nikdy
+              znovu nezobrazí.
+            </>
+          ) : (
+            <>Set a secret, the channel turns on. Values are saved as encrypted GitHub secrets and never shown again.</>
+          )
         }
       />
 
@@ -157,18 +178,26 @@ export function SecretsPanel({
             <div className="flex min-h-10 items-center gap-3">
               <ServiceIcon domain={GROUP_ICON[group]?.domain} glyph={GROUP_ICON[group]?.glyph} />
               <h2 id={headId} className={LABEL}>
-                {GROUP_TITLE[group] ?? group}
+                {groupTitle(group)}
               </h2>
               <span className="ml-auto shrink-0 font-mono text-[12px] text-muted-foreground tabular-nums">
                 {/* MCP rows only exist once a server is connected, so "n of n set"
                     would always read 100%. Count them instead. */}
                 {group === 'MCP' ? (
                   <>
-                    <CountUp to={gs.length} duration={1.2} /> credential{gs.length === 1 ? '' : 's'}
+                    <CountUp to={gs.length} duration={1.2} />{' '}
+                    {locale === 'cs'
+                      ? gs.length === 1
+                        ? 'klíč'
+                        : gs.length >= 2 && gs.length <= 4
+                          ? 'klíče'
+                          : 'klíčů'
+                      : `credential${gs.length === 1 ? '' : 's'}`}
                   </>
                 ) : (
                   <>
-                    <CountUp to={set} duration={1.2} /> of {gs.length} set
+                    <CountUp to={set} duration={1.2} />{' '}
+                    {locale === 'cs' ? `z ${gs.length} nastaveno` : `of ${gs.length} set`}
                   </>
                 )}
               </span>
@@ -293,13 +322,13 @@ export function SecretsPanel({
       {/* Any other secret, by name */}
       <section aria-labelledby="keys-add">
         <h2 id="keys-add" className="sr-only">
-          Add a key
+          {locale === 'cs' ? 'Přidat klíč' : 'Add a key'}
         </h2>
         {addingSecret ? (
           <div className="g-chip space-y-4 rounded-[22px] px-4 py-5 sm:px-6">
-            <p className={LABEL}>Add a key</p>
+            <p className={LABEL}>{locale === 'cs' ? 'Přidat klíč' : 'Add a key'}</p>
             <Field
-              label="Secret name"
+              label={locale === 'cs' ? 'Název tajemství' : 'Secret name'}
               value={newSecretName}
               onChange={e => setNewSecretName(e.target.value.toUpperCase().replace(/[^A-Z0-9_]/g, ''))}
               placeholder="SECRET_NAME"
@@ -310,12 +339,12 @@ export function SecretsPanel({
             />
             {newSecretName && (
               <Field
-                label="Value"
+                label={locale === 'cs' ? 'Hodnota' : 'Value'}
                 type="password"
                 value={secretValue}
                 onChange={e => setSecretValue(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleSave(newSecretName)}
-                placeholder="Paste the value"
+                placeholder={locale === 'cs' ? 'Vložte hodnotu' : 'Paste the value'}
                 autoComplete="off"
               />
             )}
@@ -327,11 +356,11 @@ export function SecretsPanel({
                   setSecretValue('')
                 }}
               >
-                Cancel
+                {t('common.cancel')}
               </ActionButton>
               {newSecretName && (
                 <PrimaryButton onClick={() => handleSave(newSecretName)} disabled={!secretValue.trim()}>
-                  Save
+                  {t('common.save')}
                 </PrimaryButton>
               )}
             </div>
@@ -359,10 +388,10 @@ export function SecretsPanel({
             </span>
             <span className="min-w-0">
               <span className="block font-display text-[1.1875rem] leading-[1.3] font-light tracking-[-0.012em]">
-                Add a key
+                {locale === 'cs' ? 'Přidat klíč' : 'Add a key'}
               </span>
               <span className="mt-0.5 block text-[14px] text-muted-foreground">
-                Any other secret a skill reads, by name
+                {locale === 'cs' ? 'Libovolné další tajemství podle názvu' : 'Any other secret a skill reads, by name'}
               </span>
             </span>
           </button>
@@ -406,6 +435,7 @@ function SecretRow({
   canPaste: boolean
   extra: React.ReactNode
 }) {
+  const { locale, t } = useI18n()
   const id = useId()
   const field = useRef<HTMLDivElement>(null)
   // Opening an unset key by click or keyboard puts the cursor in its value field.
@@ -453,7 +483,7 @@ function SecretRow({
               : QUIET_TAG,
           )}
         >
-          {secret.isSet ? 'Set' : 'Not set'}
+          {secret.isSet ? t('secrets.setBadge') : t('secrets.unsetBadge')}
         </span>
         <Chevron open={open} className="transition-[rotate,color] group-hover/row:text-foreground" />
       </button>
@@ -476,19 +506,33 @@ function SecretRow({
             {extra}
             {sorted.length > 0 && (
               <div>
-                <p className={SMALL_LABEL}>Used by</p>
+                <p className={SMALL_LABEL}>{t('secrets.usedBy')}</p>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {sorted.map(u => (
                     <li key={u.name}>
                       <button
                         type="button"
                         onClick={() => onSelectSkill(u.name)}
-                        title={u.optional ? 'Works better with this key' : 'Required for this skill'}
+                        title={
+                          u.optional
+                            ? locale === 'cs'
+                              ? 'Funguje lépe s tímto klíčem'
+                              : 'Works better with this key'
+                            : locale === 'cs'
+                              ? 'Vyžadováno tímto skillem'
+                              : 'Required for this skill'
+                        }
                         className="g-chip flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-[14px] transition-[background-color] duration-150 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--foreground)]"
                       >
                         {displayName(u.name)}
                         <span className="font-mono text-[10.5px] tracking-[0.08em] text-muted-foreground uppercase">
-                          {u.optional ? 'optional' : 'needs it'}
+                          {u.optional
+                            ? locale === 'cs'
+                              ? 'volitelné'
+                              : 'optional'
+                            : locale === 'cs'
+                              ? 'vyžaduje'
+                              : 'needs it'}
                         </span>
                       </button>
                     </li>
@@ -506,15 +550,15 @@ function SecretRow({
                   value={value}
                   onChange={e => onValue(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && onSave()}
-                  placeholder="Paste the value"
+                  placeholder={t('secrets.enterValue')}
                   autoComplete="off"
                 />
                 <div className="flex gap-2">
                   <ActionButton onClick={onCancel} className="h-12">
-                    Cancel
+                    {t('common.cancel')}
                   </ActionButton>
                   <PrimaryButton onClick={onSave} disabled={!value.trim()} className="h-12 flex-1 sm:flex-none">
-                    Save
+                    {t('common.save')}
                   </PrimaryButton>
                 </div>
               </div>
@@ -530,7 +574,11 @@ function SecretRow({
                   <ActionButton
                     onClick={onDelete}
                     disabled={removing}
-                    title={`Delete ${secret.name} from the repo's GitHub secrets`}
+                    title={
+                      locale === 'cs'
+                        ? `Smazat ${secret.name} z GitHub secrets repozitáře`
+                        : `Delete ${secret.name} from the repo's GitHub secrets`
+                    }
                     className="ml-auto"
                   >
                     <svg
@@ -545,7 +593,7 @@ function SecretRow({
                     >
                       <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
                     </svg>
-                    {removing ? 'Removing' : 'Remove'}
+                    {removing ? (locale === 'cs' ? 'Odebírám…' : 'Removing') : t('common.remove')}
                   </ActionButton>
                 )}
               </div>

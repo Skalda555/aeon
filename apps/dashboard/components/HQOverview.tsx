@@ -7,6 +7,7 @@ import { CountUp } from './glass/count-up'
 import { RunRow, runState } from './glass/connect/run-status'
 import { EmptyState, FIGURE, FOCUS, PageHeader, PanelHeader, Stats } from './glass/connect/ui'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/lib/i18n'
 
 interface HQOverviewProps {
   // Setup checklist card, rendered above everything until setup is complete.
@@ -41,6 +42,7 @@ export function HQOverview({
   checklist,
   onConnect,
 }: HQOverviewProps) {
+  const { locale, t, packName } = useI18n()
   // The title carries the connected repo's name, not a generic brand.
   const name = repo?.split('/').pop()
   const repoName = name ? name.charAt(0).toUpperCase() + name.slice(1) : 'Aeon'
@@ -51,22 +53,36 @@ export function HQOverview({
 
   const failed = runs.filter(r => runState(r) === 'failed').length
   const stats: { label: string; value: number; attention?: boolean }[] = [
-    { label: 'Skills', value: skills.length },
-    { label: 'Enabled', value: enabledCount },
-    { label: 'Working now', value: workingCount, attention: workingCount > 0 },
-    { label: 'Packs', value: cats.length },
+    { label: t('nav.skills'), value: skills.length },
+    { label: t('common.enabled'), value: enabledCount },
+    { label: locale === 'cs' ? 'Právě běží' : 'Working now', value: workingCount, attention: workingCount > 0 },
+    { label: t('nav.packs'), value: cats.length },
   ]
+
+  const csSkillWord = (n: number) => (n === 1 ? 'skill' : n >= 2 && n <= 4 ? 'skilly' : 'skillů')
+  const csPackWord = (n: number) => (n === 1 ? 'balíčku' : 'balíčcích')
+  const csFailWord = (n: number) =>
+    n === 1 ? 'nedávný běh selhal' : n >= 2 && n <= 4 ? 'nedávné běhy selhaly' : 'nedávných běhů selhalo'
 
   return (
     <div className="space-y-[clamp(36px,4vw,56px)]">
       <PageHeader
         title={`${repoName} HQ`}
         sub={
-          <>
-            {enabledCount} skill{enabledCount === 1 ? '' : 's'} enabled across {cats.length} pack
-            {cats.length === 1 ? '' : 's'}.{workingCount > 0 ? ` ${workingCount} working now.` : ''}
-            {failed > 0 ? ` ${failed} recent run${failed === 1 ? '' : 's'} failed.` : ''}
-          </>
+          locale === 'cs' ? (
+            <>
+              {enabledCount} {csSkillWord(enabledCount)}{' '}
+              {enabledCount === 1 ? 'zapnutý' : enabledCount >= 2 && enabledCount <= 4 ? 'zapnuté' : 'zapnutých'} v{' '}
+              {cats.length} {csPackWord(cats.length)}.{workingCount > 0 ? ` ${workingCount} právě běží.` : ''}
+              {failed > 0 ? ` ${failed} ${csFailWord(failed)}.` : ''}
+            </>
+          ) : (
+            <>
+              {enabledCount} skill{enabledCount === 1 ? '' : 's'} enabled across {cats.length} pack
+              {cats.length === 1 ? '' : 's'}.{workingCount > 0 ? ` ${workingCount} working now.` : ''}
+              {failed > 0 ? ` ${failed} recent run${failed === 1 ? '' : 's'} failed.` : ''}
+            </>
+          )
         }
       />
 
@@ -75,24 +91,33 @@ export function HQOverview({
       {/* The numbers */}
       <section aria-labelledby="hq-numbers">
         <h2 id="hq-numbers" className="sr-only">
-          Numbers
+          {locale === 'cs' ? 'Přehled' : 'Numbers'}
         </h2>
-        <Stats items={stats} label="Numbers" />
+        <Stats items={stats} label={locale === 'cs' ? 'Přehled' : 'Numbers'} />
       </section>
 
       {/* Packs: each one filters the sidebar to its skills */}
       <section aria-labelledby="hq-packs">
-        <PanelHeader title={<span id="hq-packs">Packs</span>} />
+        <PanelHeader title={<span id="hq-packs">{t('nav.packs')}</span>} />
         <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {cats.map(cat => {
             const en = cat.skills.filter(s => s.enabled).length
             const active = categoryFilter === cat.key
+            const label = packName(cat.key, cat.label)
             return (
               <li key={cat.key} className="flex">
                 <button
                   type="button"
                   onClick={() => onCategoryClick(cat.key)}
-                  title={active ? 'Clear the skills filter' : `Show only ${cat.label} skills in the sidebar`}
+                  title={
+                    active
+                      ? locale === 'cs'
+                        ? 'Zrušit filtr skillů'
+                        : 'Clear the skills filter'
+                      : locale === 'cs'
+                        ? `Zobrazit v postranním panelu jen skilly z balíčku ${label}`
+                        : `Show only ${label} skills in the sidebar`
+                  }
                   aria-pressed={active}
                   className={cn(
                     'group flex w-full cursor-pointer items-center gap-5 rounded-[22px] px-5 py-4 text-left transition-[background-color,color,box-shadow] duration-150',
@@ -107,7 +132,7 @@ export function HQOverview({
                   </span>
                   <span className="min-w-0">
                     <span className="block font-display text-[1.1875rem] leading-[1.3] font-light tracking-[-0.012em]">
-                      {cat.label}
+                      {label}
                     </span>
                     <span
                       className={cn(
@@ -115,7 +140,9 @@ export function HQOverview({
                         active ? 'opacity-75' : 'text-muted-foreground',
                       )}
                     >
-                      {en} enabled · {cat.skills.length - en} disabled
+                      {locale === 'cs'
+                        ? `${en} zapnuto · ${cat.skills.length - en} vypnuto`
+                        : `${en} enabled · ${cat.skills.length - en} disabled`}
                     </span>
                   </span>
                   <span
@@ -126,7 +153,7 @@ export function HQOverview({
                         : 'text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100',
                     )}
                   >
-                    {active ? 'Showing' : 'Show'}
+                    {active ? (locale === 'cs' ? 'Zobrazeno' : 'Showing') : locale === 'cs' ? 'Zobrazit' : 'Show'}
                   </span>
                 </button>
               </li>
@@ -136,7 +163,7 @@ export function HQOverview({
             <button
               type="button"
               onClick={onOpenPacks}
-              title="Browse all packs and turn on more skills"
+              title={t('hq.browsePacksHint')}
               className={cn(
                 'group g-chip flex w-full cursor-pointer items-center gap-5 rounded-[22px] px-5 py-4 text-left',
                 FOCUS,
@@ -159,10 +186,10 @@ export function HQOverview({
               </span>
               <span className="min-w-0">
                 <span className="block font-display text-[1.1875rem] leading-[1.3] font-light tracking-[-0.012em]">
-                  Add more
+                  {locale === 'cs' ? 'Přidat další' : 'Add more'}
                 </span>
                 <span className="mt-0.5 block font-mono text-[12px] tracking-[0.04em] text-muted-foreground">
-                  Browse all packs
+                  {t('hq.browsePacks')}
                 </span>
               </span>
               <svg
@@ -185,10 +212,12 @@ export function HQOverview({
       {/* Latest runs */}
       <section aria-labelledby="hq-runs">
         <PanelHeader
-          title={<span id="hq-runs">Recent runs</span>}
+          title={<span id="hq-runs">{t('skillDetail.recentRuns')}</span>}
           action={
             runs.length > 8 ? (
-              <span className="font-mono text-[12px] text-muted-foreground">Latest 8 of {runs.length}</span>
+              <span className="font-mono text-[12px] text-muted-foreground">
+                {locale === 'cs' ? `Posledních 8 z ${runs.length}` : `Latest 8 of ${runs.length}`}
+              </span>
             ) : undefined
           }
         />
@@ -208,7 +237,14 @@ export function HQOverview({
               ))}
             </ul>
           ) : (
-            <EmptyState title="No runs yet" hint="Open any skill and press Run, or use Run now in the setup list." />
+            <EmptyState
+              title={t('rightPanel.noRuns')}
+              hint={
+                locale === 'cs'
+                  ? 'Otevřete libovolný skill a klikněte na Spustit, nebo použijte Spustit teď v seznamu nastavení.'
+                  : 'Open any skill and press Run, or use Run now in the setup list.'
+              }
+            />
           )}
         </div>
       </section>

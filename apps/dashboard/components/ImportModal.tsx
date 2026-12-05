@@ -8,6 +8,7 @@ import { CATEGORIES } from '../lib/constants'
 import { GlassModal } from './glass/connect/modal'
 import { ActionButton, Field, PrimaryButton, Select } from './glass/connect/ui'
 import { HINT } from './glass/connect/forms'
+import { useI18n } from '@/lib/i18n'
 
 interface ImportModalProps {
   onClose: () => void
@@ -21,6 +22,7 @@ const CURATED_PACKS = new Set(['core', 'evolution', 'basics'])
 const PACK_CATEGORIES = CATEGORIES.filter(c => !CURATED_PACKS.has(c.key))
 
 export function ImportModal({ onClose, onImport }: ImportModalProps) {
+  const { locale, packName } = useI18n()
   const [uploadFiles, setUploadFiles] = useState<UploadFile[]>([])
   const [uploadDragOver, setUploadDragOver] = useState(false)
   const [uploadName, setUploadName] = useState('')
@@ -63,7 +65,7 @@ export function ImportModal({ onClose, onImport }: ImportModalProps) {
   }
 
   return (
-    <GlassModal title="Add a skill" onClose={onClose} width="max-w-md">
+    <GlassModal title={locale === 'cs' ? 'Přidat skill' : 'Add a skill'} onClose={onClose} width="max-w-md">
       <input
         ref={fileInputRef}
         type="file"
@@ -101,18 +103,24 @@ export function ImportModal({ onClose, onImport }: ImportModalProps) {
         {!uploadFiles.length ? (
           <>
             <p className="font-display text-[1.25rem] leading-[1.25] font-light tracking-[-0.015em]">
-              Drop a skill folder here
+              {locale === 'cs' ? 'Přetáhněte sem složku se skillem' : 'Drop a skill folder here'}
             </p>
             <div className="mt-4 flex justify-center gap-2">
-              <ActionButton onClick={() => fileInputRef.current?.click()}>Files</ActionButton>
-              <ActionButton onClick={() => document.getElementById('folder-input')?.click()}>Folder</ActionButton>
+              <ActionButton onClick={() => fileInputRef.current?.click()}>
+                {locale === 'cs' ? 'Soubory' : 'Files'}
+              </ActionButton>
+              <ActionButton onClick={() => document.getElementById('folder-input')?.click()}>
+                {locale === 'cs' ? 'Složka' : 'Folder'}
+              </ActionButton>
             </div>
-            <p className={cn(HINT, 'mt-3')}>Must include SKILL.md</p>
+            <p className={cn(HINT, 'mt-3')}>{locale === 'cs' ? 'Musí obsahovat SKILL.md' : 'Must include SKILL.md'}</p>
           </>
         ) : (
           <>
             <p className="font-display text-[1.25rem] leading-[1.25] font-light tracking-[-0.015em]">
-              {uploadFiles.length} file{uploadFiles.length !== 1 ? 's' : ''} ready
+              {locale === 'cs'
+                ? `${uploadFiles.length} ${uploadFiles.length === 1 ? 'soubor připraven' : uploadFiles.length >= 2 && uploadFiles.length <= 4 ? 'soubory připraveny' : 'souborů připraveno'}`
+                : `${uploadFiles.length} file${uploadFiles.length !== 1 ? 's' : ''} ready`}
             </p>
             <ActionButton
               onClick={() => {
@@ -121,7 +129,7 @@ export function ImportModal({ onClose, onImport }: ImportModalProps) {
               }}
               className="mt-3"
             >
-              Clear
+              {locale === 'cs' ? 'Vymazat' : 'Clear'}
             </ActionButton>
           </>
         )}
@@ -129,7 +137,7 @@ export function ImportModal({ onClose, onImport }: ImportModalProps) {
       {uploadFiles.length > 0 && (
         <div className="mt-6 space-y-4">
           <Field
-            label="Skill name"
+            label={locale === 'cs' ? 'Název skillu' : 'Skill name'}
             value={uploadName}
             onChange={e => setUploadName(e.target.value)}
             placeholder="skill-name"
@@ -138,20 +146,28 @@ export function ImportModal({ onClose, onImport }: ImportModalProps) {
             inputClassName="font-mono"
           />
           <Select
-            label="Pack"
+            label={locale === 'cs' ? 'Balíček' : 'Pack'}
             value={uploadCategory}
             onChange={e => setUploadCategory(e.target.value)}
-            title="Pack the skill joins"
+            title={locale === 'cs' ? 'Balíček, do kterého se skill zařadí' : 'Pack the skill joins'}
           >
-            <option value="">Automatic (Lab until sorted)</option>
+            <option value="">
+              {locale === 'cs' ? 'Automaticky (Laboratoř do roztřídění)' : 'Automatic (Lab until sorted)'}
+            </option>
             {PACK_CATEGORIES.map(c => (
               <option key={c.key} value={c.key}>
-                {c.label}
+                {packName(c.key, c.label)}
               </option>
             ))}
           </Select>
           <PrimaryButton onClick={handleUpload} disabled={importLoading} className="w-full">
-            {importLoading ? 'Adding' : 'Add skill'}
+            {importLoading
+              ? locale === 'cs'
+                ? 'Přidávám…'
+                : 'Adding'
+              : locale === 'cs'
+                ? 'Přidat skill'
+                : 'Add skill'}
           </PrimaryButton>
         </div>
       )}

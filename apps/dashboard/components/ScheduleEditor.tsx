@@ -6,8 +6,10 @@ import { parseCron, buildCron } from '../lib/utils'
 import { Chip, CHIP_ROW, NumberField, PrimaryButton, SMALL_LABEL } from './glass/connect/ui'
 import { SegmentedChoice } from './glass/connect/forms'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/lib/i18n'
 
 export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: string) => void }) {
+  const { locale, t } = useI18n()
   const parsed = parseCron(cron)
   const [mode, setMode] = useState<'interval' | 'time' | 'manual'>(
     cron === 'workflow_dispatch' ? 'manual' : parsed.mode,
@@ -47,10 +49,10 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
             onChange={() => setMode('interval')}
             className={radio}
           />
-          <span className="text-[15px] font-medium">Every</span>
+          <span className="text-[15px] font-medium">{locale === 'cs' ? 'Každých' : 'Every'}</span>
         </label>
         <NumberField
-          aria-label="Interval"
+          aria-label={locale === 'cs' ? 'Interval' : 'Interval'}
           min={1}
           max={iu === 'm' ? 59 : 24}
           value={iv}
@@ -62,11 +64,11 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
         />
         <SegmentedChoice
           variant="group"
-          label="Interval unit"
+          label={locale === 'cs' ? 'Jednotka intervalu' : 'Interval unit'}
           value={iu}
           options={[
             { id: 'm', label: 'min' },
-            { id: 'h', label: 'hours' },
+            { id: 'h', label: locale === 'cs' ? 'hod' : 'hours' },
           ]}
           onChange={u => {
             setIu(u)
@@ -84,11 +86,11 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
             onChange={() => setMode('time')}
             className={radio}
           />
-          <span className="text-[15px] font-medium">At</span>
+          <span className="text-[15px] font-medium">{locale === 'cs' ? 'V' : 'At'}</span>
         </label>
         <span className="flex items-center gap-1.5">
           <NumberField
-            aria-label="Hour"
+            aria-label={locale === 'cs' ? 'Hodina' : 'Hour'}
             min={1}
             max={12}
             value={h12}
@@ -102,7 +104,7 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
             :
           </span>
           <NumberField
-            aria-label="Minute"
+            aria-label={locale === 'cs' ? 'Minuta' : 'Minute'}
             min={0}
             max={59}
             value={String(min).padStart(2, '0')}
@@ -115,7 +117,7 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
         </span>
         <SegmentedChoice
           variant="group"
-          label="Morning or afternoon"
+          label={locale === 'cs' ? 'Dopoledne nebo odpoledne' : 'Morning or afternoon'}
           value={ap}
           options={[
             { id: 'AM', label: 'AM' },
@@ -137,24 +139,36 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
             onChange={() => setMode('manual')}
             className={radio}
           />
-          <span className="text-[15px] font-medium">On demand</span>
+          <span className="text-[15px] font-medium">{locale === 'cs' ? 'Na vyžádání' : 'On demand'}</span>
         </label>
       </div>
 
       {mode === 'time' && (
         <div>
-          <p className={cn(SMALL_LABEL, 'mb-2 px-1')}>Days</p>
-          <div className={CHIP_ROW} role="group" aria-label="Days">
-            {DAYS.map(d => (
-              <Chip
-                key={d.value}
-                on={d.value === -1 ? days.includes(-1) : days.includes(d.value)}
-                onClick={() => toggleDay(d.value)}
-                className="px-3.5"
-              >
-                {d.label}
-              </Chip>
-            ))}
+          <p className={cn(SMALL_LABEL, 'mb-2 px-1')}>{locale === 'cs' ? 'Dny' : 'Days'}</p>
+          <div className={CHIP_ROW} role="group" aria-label={locale === 'cs' ? 'Dny' : 'Days'}>
+            {DAYS.map(d => {
+              const csDays: Record<number, string> = {
+                [-1]: 'Každý den',
+                0: 'Ne',
+                1: 'Po',
+                2: 'Út',
+                3: 'St',
+                4: 'Čt',
+                5: 'Pá',
+                6: 'So',
+              }
+              return (
+                <Chip
+                  key={d.value}
+                  on={d.value === -1 ? days.includes(-1) : days.includes(d.value)}
+                  onClick={() => toggleDay(d.value)}
+                  className="px-3.5"
+                >
+                  {locale === 'cs' ? (csDays[d.value] ?? d.label) : d.label}
+                </Chip>
+              )
+            })}
           </div>
         </div>
       )}
@@ -163,7 +177,7 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
         <PrimaryButton
           onClick={() => onSave(mode === 'manual' ? 'workflow_dispatch' : buildCron(mode, iv, iu, h12, min, ap, days))}
         >
-          Save
+          {t('common.save')}
         </PrimaryButton>
       </div>
     </div>
