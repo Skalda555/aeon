@@ -9,7 +9,9 @@ import { cn } from '@/lib/cn'
 
 export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: string) => void }) {
   const parsed = parseCron(cron)
-  const [mode, setMode] = useState<'interval' | 'time' | 'manual'>(cron === 'workflow_dispatch' ? 'manual' : parsed.mode)
+  const [mode, setMode] = useState<'interval' | 'time' | 'manual'>(
+    cron === 'workflow_dispatch' ? 'manual' : parsed.mode,
+  )
   const [iv, setIv] = useState(parsed.mode === 'interval' ? parsed.value : 3)
   const [iu, setIu] = useState<'m' | 'h'>(parsed.mode === 'interval' ? parsed.unit : 'h')
   const [h12, setH12] = useState(parsed.mode === 'time' ? parsed.hour12 : 7)
@@ -158,7 +160,11 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
       )}
 
       <div className="flex justify-end pt-1">
-        <PrimaryButton onClick={() => onSave(mode === 'manual' ? 'workflow_dispatch' : buildCron(mode, iv, iu, h12, min, ap, days))}>Save</PrimaryButton>
+        <PrimaryButton
+          onClick={() => onSave(mode === 'manual' ? 'workflow_dispatch' : buildCron(mode, iv, iu, h12, min, ap, days))}
+        >
+          Save
+        </PrimaryButton>
       </div>
     </div>
   )
