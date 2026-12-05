@@ -33,8 +33,10 @@ try {
     if ($compose -notmatch '(?m)^\s*image:\s*["'']?aeon-dashboard:synology["'']?\s*$' -or $compose -notmatch '(?m)^\s*dashboard_state:\s*$') { throw 'Neznama konfigurace Compose.' }
     $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot([IO.Path]::GetFullPath($target)))
     if ($drive.AvailableFreeSpace -lt (Get-Item -LiteralPath $tar).Length) { throw 'Na cili neni dost volneho mista.' }
-    $sshTarget = if ($env:AEON_SSH_TARGET) { $env:AEON_SSH_TARGET } else { Read-Host 'SSH prihlaseni na NAS (uzivatel@192.168.3.40)' }
-    if ($sshTarget -notmatch '^[A-Za-z0-9_][A-Za-z0-9_.-]*@[A-Za-z0-9][A-Za-z0-9.-]*$') { throw 'Neplatne SSH prihlaseni.' }
+    $sshTarget = if ($env:AEON_SSH_TARGET) { $env:AEON_SSH_TARGET } else { Read-Host 'Uzivatelske jmeno na NAS (nebo uzivatel@adresa)' }
+    $sshTarget = ([string]$sshTarget).Trim()
+    if ($sshTarget -match '^[A-Za-z0-9_][A-Za-z0-9_.-]*$') { $sshTarget += '@192.168.3.40' }
+    if ($sshTarget -notmatch '^[A-Za-z0-9_][A-Za-z0-9_.-]*@[A-Za-z0-9][A-Za-z0-9.-]*$') { throw 'Zadejte uzivatelske jmeno nebo uzivatel@adresa.' }
     $remoteDir = if ($env:AEON_NAS_DIR) { $env:AEON_NAS_DIR } else { '/volume1/docker/aeon' }
     if ($remoteDir -notmatch '^/[A-Za-z0-9_./-]+$' -or $remoteDir -match '(^|/)\.\.?(/|$)') { throw 'Neplatna cesta na NAS.' }
     $remoteDir = $remoteDir.TrimEnd('/')
