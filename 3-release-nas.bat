@@ -31,8 +31,6 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $target 'docker-compose.yml') -PathType Leaf) -or -not (Test-Path -LiteralPath (Join-Path $target 'github-token') -PathType Leaf)) { throw 'Cil neni pripraveny projekt Aeon.' }
     $compose = [IO.File]::ReadAllText((Join-Path $target 'docker-compose.yml'))
     if ($compose -notmatch '(?m)^\s*image:\s*["'']?aeon-dashboard:synology["'']?\s*$' -or $compose -notmatch '(?m)^\s*dashboard_state:\s*$') { throw 'Neznama konfigurace Compose.' }
-    $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot([IO.Path]::GetFullPath($target)))
-    if ($drive.AvailableFreeSpace -lt (Get-Item -LiteralPath $tar).Length) { throw 'Na cili neni dost volneho mista.' }
     $sshTarget = if ($env:AEON_SSH_TARGET) { $env:AEON_SSH_TARGET } else { Read-Host 'Uzivatelske jmeno na NAS (nebo uzivatel@adresa)' }
     $sshTarget = ([string]$sshTarget).Trim()
     if ($sshTarget -match '^[A-Za-z0-9_][A-Za-z0-9_.-]*$') { $sshTarget += '@192.168.3.40' }
@@ -41,21 +39,39 @@ try {
     if ($remoteDir -notmatch '^/[A-Za-z0-9_./-]+$' -or $remoteDir -match '(^|/)\.\.?(/|$)') { throw 'Neplatna cesta na NAS.' }
     $remoteDir = $remoteDir.TrimEnd('/')
     if (-not (Get-Command ssh.exe -ErrorAction SilentlyContinue)) { throw 'Chybi OpenSSH klient.' }
-    $name = 'aeon-image-' + $meta.commit + '-' + [guid]::NewGuid().ToString('N') + '.tar'
+    $sshPort = 2222
+    $sshHost = ($sshTarget -split '@', 2)[1]
+    $client = [Net.Sockets.TcpClient]::new()
+    try {
+        $pending = $client.BeginConnect($sshHost, $sshPort, $null, $null)
+        if (-not $pending.AsyncWaitHandle.WaitOne(5000)) { throw 'Vyprsel cas pripojeni.' }
+        $client.EndConnect($pending)
+    } catch { throw "SSH na ${sshHost}:$sshPort neni dostupne. Archiv nebyl prenesen." }
+    finally { $client.Dispose() }
+    $existing = Get-ChildItem -LiteralPath $target -Filter "aeon-image-$($meta.commit)-*.tar" -File | Where-Object {
+        $_.Name -match '^aeon-image-[0-9a-f]{40}-[0-9a-f]{32}\.tar$' -and $_.Length -eq (Get-Item -LiteralPath $tar).Length -and (HashFile $_.FullName) -ceq $meta.sha256
+    } | Select-Object -First 1
+    $name = if ($existing) { $existing.Name } else { 'aeon-image-' + $meta.commit + '-' + [guid]::NewGuid().ToString('N') + '.tar' }
     $destination = Join-Path $target $name
-    $partial = "$destination.partial"
     Write-Host "Commit: $($meta.commit)"
     Write-Host "Cil: $destination"
-    Write-Host "SSH: $sshTarget, projekt aeon, adresar $remoteDir"
+    Write-Host "SSH: ${sshTarget}:$sshPort, projekt aeon, adresar $remoteDir"
     Write-Host 'Obraz bude importovan a dashboard znovu vytvoren bez buildu. Compose, token a data zustanou zachovany.'
     if ((Read-Host 'Nasadit tento obraz? Napiste ANO') -cne 'ANO') { Write-Host 'Zruseno.'; exit 0 }
-    $inputStream = [IO.File]::OpenRead($tar)
-    try { $outputStream = [IO.File]::Open($partial, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None); try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose() } } finally { $inputStream.Dispose() }
-    if ((HashFile $partial) -cne $meta.sha256) { throw 'Kontrola preneseneho archivu selhala.' }
-    [IO.File]::Move($partial, $destination)
-    $partial = $null
-    [IO.File]::Copy($metaPath, "$destination.json", $false)
-    Write-Host "Preneseno a overeno: $destination"
+    if ($existing) {
+        Write-Host "Pouzivam jiz preneseny a overeny archiv: $destination"
+    } else {
+        $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot([IO.Path]::GetFullPath($target)))
+        if ($drive.AvailableFreeSpace -lt (Get-Item -LiteralPath $tar).Length) { throw 'Na cili neni dost volneho mista.' }
+        $partial = "$destination.partial"
+        $inputStream = [IO.File]::OpenRead($tar)
+        try { $outputStream = [IO.File]::Open($partial, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None); try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose() } } finally { $inputStream.Dispose() }
+        if ((HashFile $partial) -cne $meta.sha256) { throw 'Kontrola preneseneho archivu selhala.' }
+        [IO.File]::Move($partial, $destination)
+        $partial = $null
+        [IO.File]::Copy($metaPath, "$destination.json", $false)
+        Write-Host "Preneseno a overeno: $destination"
+    }
     $composeHash = HashFile (Join-Path $target 'docker-compose.yml')
     $remoteScript = @'
 set -eu
@@ -110,7 +126,7 @@ echo "Nasazeno a healthy. Predchozi obraz: $backup"
 '@
     $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($remoteScript.Replace("`r", '')))
     $command = "printf %s $encoded | base64 -d | sh -s -- '$remoteDir' '$remoteDir/$name' '$($meta.sha256)' '$($meta.commit)' '$composeHash'"
-    & ssh.exe -- $sshTarget $command
+    & ssh.exe -p $sshPort -o ConnectTimeout=10 -- $sshTarget $command
     if ($LASTEXITCODE -ne 0) { throw 'SSH nasazeni selhalo. Zkontrolujte vystup a stav NAS; archiv zustava na sdileni.' }
     exit 0
 } catch { Write-Host "CHYBA: $($_.Exception.Message)" -ForegroundColor Red; exit 1 }
