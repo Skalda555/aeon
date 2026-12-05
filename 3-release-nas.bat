@@ -15,7 +15,13 @@ function HashFile([string]$path) {
 $partial = $null
 try {
     $target = if ($env:AEON_TARGET) { $env:AEON_TARGET } else { 'Y:\aeon' }
-    $metaPath = if ($env:AEON_ARTIFACT) { $env:AEON_ARTIFACT } else { Read-Host 'Cesta k JSON souboru z 1-build' }
+    $images = Join-Path $env:LOCALAPPDATA 'AeonDeploy\images'
+    $metaPath = if ($env:AEON_ARTIFACT) { $env:AEON_ARTIFACT } else {
+        if (-not (Test-Path -LiteralPath $images -PathType Container)) { throw 'Nenalezen zadny build. Nejprve spustte 1-build.bat.' }
+        $latest = Get-ChildItem -LiteralPath $images -Filter 'aeon-*.tar.json' -File | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+        if (-not $latest) { throw 'Nenalezen zadny dokonceny build. Nejprve spustte 1-build.bat.' }
+        $latest.FullName
+    }
     $metaPath = [IO.Path]::GetFullPath($metaPath.Trim('"'))
     if (-not $metaPath.EndsWith('.tar.json', [StringComparison]::OrdinalIgnoreCase)) { throw 'Vyberte metadata .tar.json z 1-build.' }
     $tar = $metaPath.Substring(0, $metaPath.Length - 5)
