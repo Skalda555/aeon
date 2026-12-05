@@ -26,6 +26,7 @@ import {
 } from './glass/connect/ui'
 import { SegmentedChoice } from './glass/connect/forms'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/lib/i18n'
 
 // One-click starters - public HTTP MCP servers that install with no token.
 const FEATURED = MCP_CATALOG
@@ -76,6 +77,7 @@ export function McpPanel({
   onDeleteSecret,
   onGoToSecret,
 }: McpPanelProps) {
+  const { locale, t } = useI18n()
   const [draft, setDraft] = useState<McpServers>(servers)
   useEffect(() => {
     setDraft(servers)
@@ -218,7 +220,9 @@ export function McpPanel({
     if (
       orphans.length &&
       !confirm(
-        `Remove server "${n}" and delete its credential${orphans.length === 1 ? '' : 's'} (${orphans.join(', ')}) from GitHub?`,
+        locale === 'cs'
+          ? `Odebrat server „${n}“ a smazat jeho přihlašovací klíče (${orphans.join(', ')}) z GitHubu?`
+          : `Remove server "${n}" and delete its credential${orphans.length === 1 ? '' : 's'} (${orphans.join(', ')}) from GitHub?`,
       )
     )
       return
@@ -228,9 +232,20 @@ export function McpPanel({
 
   return (
     <div className="space-y-[clamp(36px,4vw,56px)]">
-      <PageHeader title="MCP servers" sub="Servers your skills can call during a run: GitHub, a database, a paid API.">
+      <PageHeader
+        title={t('mcp.title')}
+        sub={
+          locale === 'cs'
+            ? 'Servery, které mohou skilly volat během běhu: GitHub, databáze nebo placená API.'
+            : 'Servers your skills can call during a run: GitHub, a database, a paid API.'
+        }
+      >
         <p className="mt-2 max-w-[78ch] text-[15px] leading-[1.55] text-muted-foreground">
-          Want the other direction? Drive this agent from ChatGPT, Claude or Cursor with the hosted MCP server:{' '}
+          {locale === 'cs' ? (
+            <>Chcete opačný směr? Ovládejte tohoto agenta z ChatGPT, Claude nebo Cursoru přes hostovaný MCP server: </>
+          ) : (
+            <>Want the other direction? Drive this agent from ChatGPT, Claude or Cursor with the hosted MCP server: </>
+          )}
           <a href="https://www.aeon.fun/connect/mcp" target="_blank" rel="noopener noreferrer" className={LINK}>
             www.aeon.fun/connect/mcp
             <NewTab />
@@ -239,8 +254,12 @@ export function McpPanel({
       </PageHeader>
 
       <Section
-        label="Featured"
-        action={<span className="font-mono text-[12px] text-muted-foreground">One-click install</span>}
+        label={locale === 'cs' ? 'Doporučené' : 'Featured'}
+        action={
+          <span className="font-mono text-[12px] text-muted-foreground">
+            {locale === 'cs' ? 'Instalace na jedno kliknutí' : 'One-click install'}
+          </span>
+        }
       >
         <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {FEATURED.map(f => {
@@ -255,16 +274,30 @@ export function McpPanel({
                 {installed ? (
                   <span className={cn(TAG, TAG_INK, 'shrink-0 gap-1')}>
                     <CheckLightIcon className="size-3" />
-                    Installed
+                    {locale === 'cs' ? 'Nainstalováno' : 'Installed'}
                   </span>
                 ) : (
                   <ActionButton
                     onClick={() => installFeatured(f)}
                     disabled={saving || oauthBusy === f.slug}
                     className="shrink-0"
-                    title={f.oauth ? 'Opens your browser to authorize, then stores the tokens' : undefined}
+                    title={
+                      f.oauth
+                        ? locale === 'cs'
+                          ? 'Otevře prohlížeč pro autorizaci a uloží tokeny'
+                          : 'Opens your browser to authorize, then stores the tokens'
+                        : undefined
+                    }
                   >
-                    {oauthBusy === f.slug ? 'Connecting' : f.oauth ? 'Connect' : 'Install'}
+                    {oauthBusy === f.slug
+                      ? locale === 'cs'
+                        ? 'Připojuji…'
+                        : 'Connecting'
+                      : f.oauth
+                        ? t('common.connect')
+                        : locale === 'cs'
+                          ? 'Instalovat'
+                          : 'Install'}
                   </ActionButton>
                 )}
               </li>
@@ -336,7 +369,7 @@ export function McpPanel({
         }
       >
         {loading ? (
-          <Loading label="Loading servers" />
+          <Loading label={locale === 'cs' ? 'Načítám servery' : 'Loading servers'} />
         ) : (
           <>
             {names.length > 0 ? (
@@ -376,22 +409,30 @@ export function McpPanel({
                                   {ok ? (
                                     <span className="inline-flex items-center gap-1 font-mono text-[12px] text-muted-foreground">
                                       <CheckLightIcon className="size-3.5" />
-                                      Set
+                                      {t('secrets.setBadge')}
                                     </span>
                                   ) : pending ? (
-                                    <span className="font-mono text-[12px] text-muted-foreground">Setting</span>
+                                    <span className="font-mono text-[12px] text-muted-foreground">
+                                      {locale === 'cs' ? 'Nastavuji…' : 'Setting'}
+                                    </span>
                                   ) : (
                                     <>
-                                      <span className={cn('font-mono text-[12px]', ATTN)}>Not set</span>
+                                      <span className={cn('font-mono text-[12px]', ATTN)}>
+                                        {t('secrets.unsetBadge')}
+                                      </span>
                                       <div className="flex w-full items-center gap-2">
                                         <Field
-                                          label={`Token for ${r}`}
+                                          label={`Token (${r})`}
                                           hideLabel
                                           type="password"
                                           value={secretDraft[r] ?? ''}
                                           onChange={e => setSecretDraft(d => ({ ...d, [r]: e.target.value }))}
                                           onKeyDown={e => e.key === 'Enter' && saveRowSecret(r)}
-                                          placeholder="Paste the bearer token: saved to GitHub and wired in"
+                                          placeholder={
+                                            locale === 'cs'
+                                              ? 'Vložte bearer token: uloží se na GitHub a propojí'
+                                              : 'Paste the bearer token: saved to GitHub and wired in'
+                                          }
                                           className="min-w-0 flex-1"
                                         />
                                         <ActionButton
@@ -399,7 +440,7 @@ export function McpPanel({
                                           disabled={!(secretDraft[r] ?? '').trim()}
                                           className="h-12 shrink-0 px-5"
                                         >
-                                          Set
+                                          {locale === 'cs' ? 'Nastavit' : 'Set'}
                                         </ActionButton>
                                       </div>
                                     </>
@@ -411,7 +452,7 @@ export function McpPanel({
                         )}
                       </div>
                       <ActionButton onClick={() => removeServer(n)} className={cn('shrink-0', ATTN)}>
-                        Remove
+                        {t('common.remove')}
                       </ActionButton>
                     </li>
                   )
@@ -419,7 +460,14 @@ export function McpPanel({
               </ul>
             ) : (
               <div className={CARD}>
-                <EmptyState title="No servers yet" hint="Install a featured one above, or add your own below." />
+                <EmptyState
+                  title={locale === 'cs' ? 'Zatím žádné servery' : 'No servers yet'}
+                  hint={
+                    locale === 'cs'
+                      ? 'Nainstalujte některý z doporučených výše nebo přidejte vlastní níže.'
+                      : 'Install a featured one above, or add your own below.'
+                  }
+                />
               </div>
             )}
 
@@ -429,10 +477,10 @@ export function McpPanel({
                 <div className={cn(CARD, 'space-y-4 p-4 sm:p-5')}>
                   <div className="flex flex-wrap items-end gap-3">
                     <Field
-                      label="Server name"
+                      label={locale === 'cs' ? 'Název serveru' : 'Server name'}
                       value={name}
                       onChange={e => setName(e.target.value)}
-                      placeholder="e.g. github"
+                      placeholder={locale === 'cs' ? 'např. github' : 'e.g. github'}
                       autoFocus
                       className="min-w-0 flex-1 basis-[14rem]"
                     />
@@ -458,29 +506,44 @@ export function McpPanel({
                         inputMode="url"
                       />
                       <Field
-                        label="Bearer token (optional)"
+                        label={locale === 'cs' ? 'Bearer token (volitelné)' : 'Bearer token (optional)'}
                         type="password"
                         value={bearerToken}
                         onChange={e => setBearerToken(e.target.value)}
-                        placeholder="Paste it: saved to GitHub and wired in"
+                        placeholder={
+                          locale === 'cs'
+                            ? 'Vložte token: uloží se na GitHub a propojí'
+                            : 'Paste it: saved to GitHub and wired in'
+                        }
                       />
                       {bearerToken.trim() && slugify(name) && (
                         <p className="px-1 text-[14px] leading-[1.5] text-muted-foreground">
-                          Stored as secret <span className="font-mono text-foreground">{tokenVar(slugify(name))}</span>,
-                          referenced from this server in <span className="font-mono text-foreground">.mcp.json</span>
+                          {locale === 'cs' ? (
+                            <>
+                              Uloží se jako tajemství{' '}
+                              <span className="font-mono text-foreground">{tokenVar(slugify(name))}</span> a propojí v{' '}
+                              <span className="font-mono text-foreground">.mcp.json</span>
+                            </>
+                          ) : (
+                            <>
+                              Stored as secret{' '}
+                              <span className="font-mono text-foreground">{tokenVar(slugify(name))}</span>, referenced
+                              from this server in <span className="font-mono text-foreground">.mcp.json</span>
+                            </>
+                          )}
                         </p>
                       )}
                     </>
                   ) : (
                     <>
                       <Field
-                        label="Command"
+                        label={locale === 'cs' ? 'Příkaz' : 'Command'}
                         value={command}
                         onChange={e => setCommand(e.target.value)}
                         placeholder="e.g. npx"
                       />
                       <Field
-                        label="Args, space-separated"
+                        label={locale === 'cs' ? 'Argumenty oddělené mezerou' : 'Args, space-separated'}
                         value={args}
                         onChange={e => setArgs(e.target.value)}
                         placeholder="e.g. -y @modelcontextprotocol/server-sequential-thinking"
@@ -488,8 +551,8 @@ export function McpPanel({
                     </>
                   )}
                   <div className="flex flex-wrap justify-end gap-2">
-                    <ActionButton onClick={resetForm}>Cancel</ActionButton>
-                    <PrimaryButton onClick={addServer}>Add server</PrimaryButton>
+                    <ActionButton onClick={resetForm}>{t('common.cancel')}</ActionButton>
+                    <PrimaryButton onClick={addServer}>{t('mcp.addServer')}</PrimaryButton>
                   </div>
                 </div>
               ) : (
@@ -505,7 +568,7 @@ export function McpPanel({
                   >
                     <path d="M8 3v10M3 8h10" />
                   </svg>
-                  Add server
+                  {t('mcp.addServer')}
                 </ActionButton>
               )}
             </div>
@@ -513,15 +576,20 @@ export function McpPanel({
             {/* Footer: secrets reminder + save */}
             {allRefs.some(r => !isSecretSet(r)) && (
               <p className="mt-5 max-w-[78ch] text-[14px] leading-[1.55] text-muted-foreground">
-                <span className="font-medium text-foreground">Secrets:</span> paste each unset token in the box on its
-                server above. It saves straight to GitHub and the runner wires it into every run automatically. Until
-                set, runs skip MCP rather than fail.
+                <span className="font-medium text-foreground">{locale === 'cs' ? 'Tajemství:' : 'Secrets:'}</span>{' '}
+                {locale === 'cs'
+                  ? 'vložte každý nenastavený token do pole u příslušného serveru výše. Uloží se přímo na GitHub a runner jej automaticky připojí ke každému běhu.'
+                  : 'paste each unset token in the box on its server above. It saves straight to GitHub and the runner wires it into every run automatically. Until set, runs skip MCP rather than fail.'}
               </p>
             )}
             <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
-              {dirty && <ActionButton onClick={() => setDraft(servers)}>Revert</ActionButton>}
+              {dirty && (
+                <ActionButton onClick={() => setDraft(servers)}>
+                  {locale === 'cs' ? 'Vrátit změny' : 'Revert'}
+                </ActionButton>
+              )}
               <PrimaryButton onClick={() => onSave(draft)} disabled={!dirty || saving}>
-                {saving ? 'Saving' : 'Save'}
+                {saving ? t('common.saving') : t('common.save')}
               </PrimaryButton>
             </div>
           </>

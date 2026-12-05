@@ -19,6 +19,7 @@ import {
 import { EDITOR, ExternalLink, HINT, INLINE_CODE, SegmentedChoice, TemplateCard } from './glass/connect/forms'
 import type { SoulSources, SoulExample, SoulExamplesResponse } from '../lib/types'
 import { withBase } from '@/lib/base-path'
+import { useI18n } from '@/lib/i18n'
 
 export type SoulFile = 'soul' | 'style'
 export type { SoulSources }
@@ -65,6 +66,7 @@ export function SoulPanel({
   onBuild,
   onInstallExample,
 }: SoulPanelProps) {
+  const { locale, t } = useI18n()
   const [active, setActive] = useState<SoulFile>('soul')
   const [soulDraft, setSoulDraft] = useState(soul)
   const [styleDraft, setStyleDraft] = useState(style)
@@ -90,7 +92,13 @@ export function SoulPanel({
 
   const installExample = (ex: SoulExample) => {
     if (installing) return
-    if (!window.confirm(`Install ${ex.label}'s soul? This overwrites soul/SOUL.md and soul/STYLE.md on your repo.`))
+    if (
+      !window.confirm(
+        locale === 'cs'
+          ? `Nainstalovat osobnost ${ex.label}? Přepíše soubory soul/SOUL.md a soul/STYLE.md v repozitáři.`
+          : `Install ${ex.label}'s soul? This overwrites soul/SOUL.md and soul/STYLE.md on your repo.`,
+      )
+    )
       return
     onInstallExample(ex.key)
   }
@@ -104,7 +112,15 @@ export function SoulPanel({
   const blank = isBlank(draft)
 
   const applyTemplate = (next: string) => {
-    if (!blank && !window.confirm('Replace the current editor content with this template?')) return
+    if (
+      !blank &&
+      !window.confirm(
+        locale === 'cs'
+          ? 'Nahradit aktuální obsah editoru touto šablonou?'
+          : 'Replace the current editor content with this template?',
+      )
+    )
+      return
     setDraft(next)
     setShowTemplates(false)
   }
@@ -127,22 +143,29 @@ export function SoulPanel({
   return (
     <div className="space-y-[clamp(36px,4vw,56px)] pb-4">
       <PageHeader
-        title="Soul"
+        title={t('nav.soul')}
         sub={
-          <>
-            Who Aeon speaks as. Every content skill reads <code className={INLINE_CODE}>soul/SOUL.md</code> and{' '}
-            <code className={INLINE_CODE}>soul/STYLE.md</code> to match your voice.
-          </>
+          locale === 'cs' ? (
+            <>
+              Kým Aeon je a jak mluví. Každý obsahový skill čte <code className={INLINE_CODE}>soul/SOUL.md</code> a{' '}
+              <code className={INLINE_CODE}>soul/STYLE.md</code>, aby odpovídal vašemu hlasu.
+            </>
+          ) : (
+            <>
+              Who Aeon speaks as. Every content skill reads <code className={INLINE_CODE}>soul/SOUL.md</code> and{' '}
+              <code className={INLINE_CODE}>soul/STYLE.md</code> to match your voice.
+            </>
+          )
         }
       />
 
       {/* Build my soul */}
       <section aria-labelledby="soul-build">
-        <PanelHeader title={<span id="soul-build">Build my soul</span>} />
+        <PanelHeader title={<span id="soul-build">{locale === 'cs' ? 'Vytvořit osobnost' : 'Build my soul'}</span>} />
         <div className={cn(CARD, 'mt-3 px-4 py-5 sm:px-7 sm:py-7')}>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field
-              label="X handle"
+              label={locale === 'cs' ? 'Účet na X' : 'X handle'}
               icon={<span className="font-mono text-[15px] leading-none">@</span>}
               value={handle}
               onChange={e => setHandle(e.target.value)}
@@ -154,7 +177,7 @@ export function SoulPanel({
               autoComplete="off"
             />
             <Field
-              label="Full name"
+              label={locale === 'cs' ? 'Celé jméno' : 'Full name'}
               value={name}
               onChange={e => setName(e.target.value)}
               onKeyDown={e => {
@@ -164,7 +187,7 @@ export function SoulPanel({
               spellCheck={false}
             />
             <Field
-              label="Links, comma separated"
+              label={locale === 'cs' ? 'Odkazy, oddělené čárkou' : 'Links, comma separated'}
               className="sm:col-span-2"
               value={links}
               onChange={e => setLinks(e.target.value)}
@@ -174,12 +197,16 @@ export function SoulPanel({
               placeholder="linkedin.com/in/jane, janedoe.com, jane.substack.com"
               spellCheck={false}
             />
-            <p className={cn(HINT, '-mt-2 sm:col-span-2')}>LinkedIn, website, blog, Substack, GitHub.</p>
+            <p className={cn(HINT, '-mt-2 sm:col-span-2')}>
+              {locale === 'cs'
+                ? 'LinkedIn, web, blog, Substack, GitHub.'
+                : 'LinkedIn, website, blog, Substack, GitHub.'}
+            </p>
           </div>
 
           <div className="mt-6 flex justify-end">
             <PrimaryButton onClick={build} disabled={!canBuild}>
-              {building ? 'Starting' : 'Build'}
+              {building ? (locale === 'cs' ? 'Spouštím' : 'Starting') : locale === 'cs' ? 'Vytvořit' : 'Build'}
             </PrimaryButton>
           </div>
         </div>
@@ -188,12 +215,12 @@ export function SoulPanel({
       {/* Editor */}
       <section aria-labelledby="soul-file">
         <h2 id="soul-file" className="sr-only">
-          Soul files
+          {t('soul.filesHeading')}
         </h2>
         <div className="flex min-h-10 flex-wrap items-center gap-3">
           {/* File switcher */}
           <SegmentedChoice
-            label="File"
+            label={locale === 'cs' ? 'Soubor' : 'File'}
             value={active}
             options={
               [
@@ -205,14 +232,24 @@ export function SoulPanel({
             className="flex-nowrap"
             chipClassName="normal-case tracking-normal text-[13px]"
           />
-          {blank ? <span className={cn(TAG, TAG_ATTN)}>Empty</span> : <span className={cn(TAG, TAG_INK)}>Written</span>}
+          {blank ? (
+            <span className={cn(TAG, TAG_ATTN)}>{locale === 'cs' ? 'Prázdné' : 'Empty'}</span>
+          ) : (
+            <span className={cn(TAG, TAG_INK)}>{locale === 'cs' ? 'Vyplněno' : 'Written'}</span>
+          )}
           <ActionButton
             onClick={() => setShowTemplates(v => !v)}
             aria-expanded={showTemplates}
             aria-controls="soul-templates"
             className="ml-auto"
           >
-            {showTemplates ? 'Close templates' : 'Templates'}
+            {showTemplates
+              ? locale === 'cs'
+                ? 'Zavřít šablony'
+                : 'Close templates'
+              : locale === 'cs'
+                ? 'Šablony'
+                : 'Templates'}
           </ActionButton>
         </div>
 
@@ -224,18 +261,19 @@ export function SoulPanel({
           >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <p className={cn(HINT, 'max-w-[78ch]')}>
-                Start from a scaffold, or an archetype that shows the shape of a good{' '}
-                {active === 'soul' ? 'SOUL.md' : 'STYLE.md'}. It replaces what is in the editor.
+                {locale === 'cs'
+                  ? `Začněte ze základní osnovy nebo archetypu pro ${active === 'soul' ? 'SOUL.md' : 'STYLE.md'}. Nahradí obsah editoru.`
+                  : `Start from a scaffold, or an archetype that shows the shape of a good ${active === 'soul' ? 'SOUL.md' : 'STYLE.md'}. It replaces what is in the editor.`}
               </p>
               <span className={cn(HINT, 'shrink-0')}>
-                <ExternalLink href={EXAMPLES_URL}>Real examples</ExternalLink>
+                <ExternalLink href={EXAMPLES_URL}>{locale === 'cs' ? 'Reálné ukázky' : 'Real examples'}</ExternalLink>
               </span>
             </div>
             <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
               <li className="flex">
                 <TemplateCard
-                  title="Blank scaffold"
-                  blurb="Guided headings, no content"
+                  title={locale === 'cs' ? 'Prázdná osnova' : 'Blank scaffold'}
+                  blurb={locale === 'cs' ? 'Vodicí nadpisy bez obsahu' : 'Guided headings, no content'}
                   onPick={() => applyTemplate(scaffold)}
                 />
               </li>
@@ -249,7 +287,9 @@ export function SoulPanel({
             {/* Install a ready-made real soul straight into the repo */}
             {examples.length > 0 && (
               <div className="mt-5 border-t border-[var(--line)] pt-5">
-                <p className={SMALL_LABEL}>Install a real soul</p>
+                <p className={SMALL_LABEL}>
+                  {locale === 'cs' ? 'Nainstalovat hotovou osobnost' : 'Install a real soul'}
+                </p>
                 <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {examples.map(ex => {
                     const avatar = avatarFor(ex)
@@ -282,7 +322,13 @@ export function SoulPanel({
                           aria-label={`Install ${ex.label}'s soul`}
                           className="shrink-0"
                         >
-                          {installing === ex.key ? 'Installing' : 'Install'}
+                          {installing === ex.key
+                            ? locale === 'cs'
+                              ? 'Instaluji'
+                              : 'Installing'
+                            : locale === 'cs'
+                              ? 'Instalovat'
+                              : 'Install'}
                         </ActionButton>
                       </li>
                     )
@@ -310,9 +356,13 @@ export function SoulPanel({
               className={cn(EDITOR, 'mt-3')}
             />
             <div className="mt-4 flex items-center justify-end gap-2">
-              {dirty && <ActionButton onClick={() => setDraft(content)}>Revert</ActionButton>}
+              {dirty && (
+                <ActionButton onClick={() => setDraft(content)}>
+                  {locale === 'cs' ? 'Vrátit změny' : 'Revert'}
+                </ActionButton>
+              )}
               <PrimaryButton onClick={() => onSave(active, draft)} disabled={!dirty || saving}>
-                {saving ? 'Saving' : 'Save'}
+                {saving ? t('common.saving') : t('common.save')}
               </PrimaryButton>
             </div>
           </>

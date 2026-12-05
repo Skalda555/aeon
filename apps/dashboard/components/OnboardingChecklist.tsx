@@ -6,6 +6,7 @@ import { CountUp } from './glass/count-up'
 import { ArrowUpRightLightIcon, CheckLightIcon } from './glass/d/icons'
 import { ACTION, ActionButton, CARD, CHIP, CHIP_OFF, CHIP_ROW, LABEL, NewTab } from './glass/connect/ui'
 import { cn } from '@/lib/cn'
+import { useI18n } from '@/lib/i18n'
 
 // Setup checklist on HQ, shown until every row is done. Each row has one
 // action that opens the flow that completes it. "Model" is done once a
@@ -81,59 +82,112 @@ export function checklistComplete(s: ChecklistState): boolean {
 }
 
 export function OnboardingChecklist(props: OnboardingChecklistProps) {
+  const { locale, t } = useI18n()
   const { repo, actionsEnabled, harness, hasModelKey, skillsPicked, notificationsSet, firstRunDone } = props
   // Notifications row: "Set up" swaps the action for a pick-a-channel row.
   const [choosing, setChoosing] = useState(false)
   if (checklistComplete(props)) return null
 
+  const stateWord: Record<RowState, string> =
+    locale === 'cs' ? { done: 'Hotovo', todo: 'Zbývá', unknown: 'Nezkontrolováno' } : STATE_WORD
+
   const rows: {
+    id: string
     label: string
     state: RowState
     detail: string
     action?: { label: string; onClick?: () => void; href?: string }
   }[] = [
     {
-      label: 'Repo connected',
+      id: 'repo',
+      label: locale === 'cs' ? 'Repozitář připojen' : 'Repo connected',
       state: repo ? 'done' : 'todo',
-      detail: repo || 'The dashboard could not find your repo. Run gh auth login, then reload.',
+      detail:
+        repo ||
+        (locale === 'cs'
+          ? 'Dashboard nemohl najít váš repozitář. Spusťte gh auth login a obnovte stránku.'
+          : 'The dashboard could not find your repo. Run gh auth login, then reload.'),
     },
     {
-      label: 'GitHub Actions enabled',
+      id: 'actions',
+      label: locale === 'cs' ? 'GitHub Actions povoleny' : 'GitHub Actions enabled',
       state: actionsEnabled === true ? 'done' : actionsEnabled === false ? 'todo' : 'unknown',
       detail:
         actionsEnabled === true
-          ? 'Skills can run.'
+          ? locale === 'cs'
+            ? 'Skilly mohou běžet.'
+            : 'Skills can run.'
           : actionsEnabled === false
-            ? 'Actions are off, so no skill can run.'
-            : 'Could not check. Forks start with Actions off.',
+            ? locale === 'cs'
+              ? 'Actions jsou vypnuté, takže žádný skill nemůže běžet.'
+              : 'Actions are off, so no skill can run.'
+            : locale === 'cs'
+              ? 'Nepodařilo se ověřit. Forky začínají s vypnutými Actions.'
+              : 'Could not check. Forks start with Actions off.',
       action:
         actionsEnabled === true || !repo
           ? undefined
-          : { label: 'Open Actions', href: `https://github.com/${repo}/actions` },
+          : {
+              label: locale === 'cs' ? 'Otevřít Actions' : 'Open Actions',
+              href: `https://github.com/${repo}/actions`,
+            },
     },
     {
-      label: 'Model connected',
+      id: 'model',
+      label: locale === 'cs' ? 'Model připojen' : 'Model connected',
       state: hasModelKey ? 'done' : 'todo',
-      detail: hasModelKey ? 'Key saved. The next run uses it.' : `No model connected for ${harnessName(harness)} yet.`,
-      action: hasModelKey ? undefined : { label: 'Connect a model', onClick: props.onConnect },
+      detail: hasModelKey
+        ? locale === 'cs'
+          ? 'Klíč je uložený. Další běh jej použije.'
+          : 'Key saved. The next run uses it.'
+        : locale === 'cs'
+          ? `Pro ${harnessName(harness)} zatím není připojený žádný model.`
+          : `No model connected for ${harnessName(harness)} yet.`,
+      action: hasModelKey ? undefined : { label: t('topBar.connectModel'), onClick: props.onConnect },
     },
     {
-      label: 'Skills picked',
+      id: 'skills',
+      label: locale === 'cs' ? 'Vybrané skilly' : 'Skills picked',
       state: skillsPicked ? 'done' : 'todo',
-      detail: skillsPicked ? 'Your agent has work to do.' : 'Turn on the skills you want from the packs.',
-      action: skillsPicked ? undefined : { label: 'Pick skills', onClick: props.onPickSkills },
+      detail: skillsPicked
+        ? locale === 'cs'
+          ? 'Váš agent má na čem pracovat.'
+          : 'Your agent has work to do.'
+        : locale === 'cs'
+          ? 'Zapněte si v balíčcích skilly, které chcete používat.'
+          : 'Turn on the skills you want from the packs.',
+      action: skillsPicked
+        ? undefined
+        : { label: locale === 'cs' ? 'Vybrat skilly' : 'Pick skills', onClick: props.onPickSkills },
     },
     {
-      label: 'Notifications set up',
+      id: 'notify',
+      label: locale === 'cs' ? 'Notifikace nastaveny' : 'Notifications set up',
       state: notificationsSet ? 'done' : 'todo',
-      detail: notificationsSet ? 'Results reach you.' : 'Telegram, Discord, Slack, or email.',
-      action: notificationsSet || choosing ? undefined : { label: 'Set up', onClick: () => setChoosing(true) },
+      detail: notificationsSet
+        ? locale === 'cs'
+          ? 'Výsledky vám chodí.'
+          : 'Results reach you.'
+        : locale === 'cs'
+          ? 'Telegram, Discord, Slack nebo e-mail.'
+          : 'Telegram, Discord, Slack, or email.',
+      action:
+        notificationsSet || choosing
+          ? undefined
+          : { label: locale === 'cs' ? 'Nastavit' : 'Set up', onClick: () => setChoosing(true) },
     },
     {
-      label: 'First skill run',
+      id: 'firstRun',
+      label: locale === 'cs' ? 'První běh skillu' : 'First skill run',
       state: firstRunDone ? 'done' : 'todo',
-      detail: firstRunDone ? 'A skill finished successfully.' : 'Run any skill once to see it work end to end.',
-      action: firstRunDone ? undefined : { label: 'Run now', onClick: props.onFirstRun },
+      detail: firstRunDone
+        ? locale === 'cs'
+          ? 'Skill úspěšně doběhl.'
+          : 'A skill finished successfully.'
+        : locale === 'cs'
+          ? 'Spusťte jednou libovolný skill, abyste ověřili celý tok.'
+          : 'Run any skill once to see it work end to end.',
+      action: firstRunDone ? undefined : { label: t('skillDetail.runNow'), onClick: props.onFirstRun },
     },
   ]
   const doneCount = rows.filter(r => r.state === 'done').length
@@ -142,10 +196,11 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
     <section aria-labelledby="setup-title" className={cn(CARD, 'px-4 py-5 sm:px-6 sm:py-6')}>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h2 id="setup-title" className={LABEL}>
-          Setup
+          {locale === 'cs' ? 'Nastavení' : 'Setup'}
         </h2>
         <span className="font-mono text-[12px] text-muted-foreground tabular-nums">
-          <CountUp to={doneCount} duration={1.2} /> of {rows.length} done
+          <CountUp to={doneCount} duration={1.2} />{' '}
+          {locale === 'cs' ? `z ${rows.length} hotovo` : `of ${rows.length} done`}
         </span>
       </div>
       <div aria-hidden className="mt-3 h-1 overflow-hidden rounded-full bg-[var(--muted)]">
@@ -173,7 +228,7 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
                   )}
                 >
                   {r.label}
-                  <span className="sr-only">: {STATE_WORD[r.state]}</span>
+                  <span className="sr-only">: {stateWord[r.state]}</span>
                 </p>
                 <p className="mt-0.5 text-[14px] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]">
                   {r.detail}
@@ -191,8 +246,12 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
                     {r.action.label}
                   </ActionButton>
                 ))}
-              {r.label === 'Notifications set up' && !notificationsSet && choosing && (
-                <div className={cn(CHIP_ROW, 'w-full')} role="group" aria-label="Pick a channel">
+              {r.id === 'notify' && !notificationsSet && choosing && (
+                <div
+                  className={cn(CHIP_ROW, 'w-full')}
+                  role="group"
+                  aria-label={locale === 'cs' ? 'Vyberte kanál' : 'Pick a channel'}
+                >
                   {CHANNELS.map(c => (
                     <button
                       key={c.id}
@@ -200,7 +259,7 @@ export function OnboardingChecklist(props: OnboardingChecklistProps) {
                       onClick={() => props.onNotifications(c.id)}
                       className={cn(CHIP, CHIP_OFF)}
                     >
-                      {c.label}
+                      {c.id === 'email' && locale === 'cs' ? 'E-mail' : c.label}
                     </button>
                   ))}
                 </div>

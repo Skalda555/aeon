@@ -3,6 +3,7 @@ import { HARNESSES, modelsForHarness, pickerOptions } from '../lib/constants'
 import { ACTION, BEAD, FOCUS, PRIMARY, TAG, TAG_MUTED } from './glass/connect/recipes'
 import { cn } from '@/lib/cn'
 import { displayName } from '../lib/utils'
+import { useI18n, type I18nContextValue } from '@/lib/i18n'
 
 interface TopBarProps {
   repo: string
@@ -28,13 +29,13 @@ interface TopBarProps {
 }
 
 // The heading for the current screen: the phone-only MobileBar and the tab title use it.
-export function viewTitle(skill: Skill | null, view: DashboardView, repo: string): string {
+export function viewTitle(skill: Skill | null, view: DashboardView, repo: string, t?: I18nContextValue['t']): string {
   if (skill) return displayName(skill.name)
-  if (view === 'packs') return 'Packs'
-  if (view === 'secrets') return 'Keys'
-  if (view === 'strategy') return 'Strategy'
-  if (view === 'mcp') return 'MCP'
-  if (view === 'soul') return 'Soul'
+  if (view === 'packs') return t ? t('nav.packs') : 'Packs'
+  if (view === 'secrets') return t ? t('nav.keys') : 'Keys'
+  if (view === 'strategy') return t ? t('nav.strategy') : 'Strategy'
+  if (view === 'mcp') return t ? t('nav.mcp') : 'MCP'
+  if (view === 'soul') return t ? t('nav.soul') : 'Soul'
   return repo ? (repo.split('/').pop() ?? 'Aeon') : 'Aeon'
 }
 
@@ -97,10 +98,11 @@ function Select({
 // right, over a soft rule. Phones wrap it to two rows (selects, then actions). The panels below
 // render their own headings. Pull / Push / GitHub live in the nav on wide screens (RepoActions).
 export function TopBar({ actions, views, controls }: Pick<TopBarProps, 'actions' | 'views' | 'controls'>) {
+  const { t } = useI18n()
   return (
     <div
       role="group"
-      aria-label="Agent controls"
+      aria-label={t('nav.agentControlsAria')}
       className="flex flex-wrap items-center gap-x-3 gap-y-2.5 border-b border-[var(--line)] pb-4 sm:pb-5"
     >
       {views && <div className="w-full">{views}</div>}
@@ -139,6 +141,7 @@ export function RepoActions({
   onSync,
   tone = 'paper',
 }: RepoActionsProps) {
+  const { t } = useI18n()
   const nav = tone === 'nav'
   const btn = nav ? NAV_BEAD : cn(ACTION, 'relative flex-1 px-4')
   const bead = nav ? NAV_BEAD : BEAD
@@ -152,7 +155,7 @@ export function RepoActions({
         type="button"
         onClick={onPull}
         disabled={pulling}
-        title={pulling ? 'Pulling' : 'Pull from GitHub'}
+        title={pulling ? t('topBar.pulling') : t('topBar.pullTitle')}
         className={cn(btn, 'relative')}
       >
         <svg
@@ -167,14 +170,14 @@ export function RepoActions({
         >
           <path d="M8 2.5v8m0 0L4.5 7M8 10.5 11.5 7M3 13.5h10" />
         </svg>
-        {word(pulling ? 'Pulling' : 'Pull')}
+        {word(pulling ? t('topBar.pulling') : t('topBar.pull'))}
         {behind > 0 && (
           <>
             <span
               aria-hidden
               className="absolute -top-0.5 -right-0.5 size-2.5 animate-pulse rounded-full bg-[var(--primary)] ring-2 ring-white motion-reduce:animate-none"
             />
-            <span className="sr-only">: {behind} new on GitHub</span>
+            <span className="sr-only">: {t('topBar.newOnGitHub', { count: behind })}</span>
           </>
         )}
       </button>
@@ -182,7 +185,7 @@ export function RepoActions({
         type="button"
         onClick={onSync}
         disabled={syncing || !hasChanges}
-        title={syncing ? 'Pushing' : 'Push to GitHub'}
+        title={syncing ? t('topBar.pushing') : t('topBar.pushTitle')}
         className={cn(btn, 'relative')}
       >
         <svg
@@ -197,14 +200,14 @@ export function RepoActions({
         >
           <path d="M8 13.5v-8m0 0L4.5 9M8 5.5 11.5 9M3 2.5h10" />
         </svg>
-        {word(syncing ? 'Pushing' : 'Push')}
+        {word(syncing ? t('topBar.pushing') : t('topBar.push'))}
         {hasChanges && (
           <>
             <span
               aria-hidden
               className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-[var(--foreground)] ring-2 ring-white"
             />
-            <span className="sr-only">: changes to push</span>
+            <span className="sr-only">: {t('topBar.changesToPush')}</span>
           </>
         )}
       </button>
@@ -213,7 +216,7 @@ export function RepoActions({
           href={`https://github.com/${repo}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="GitHub repository (opens in a new tab)"
+          aria-label={`GitHub (${t('common.openInNewTab')})`}
           title="GitHub"
           className={bead}
         >
@@ -240,6 +243,7 @@ export function ModelControls({
   TopBarProps,
   'model' | 'harness' | 'gateway' | 'hasModelKey' | 'onSetupAuth' | 'onUpdateModel' | 'onUpdateHarness'
 > & { tone?: 'nav' | 'paper' }) {
+  const { t } = useI18n()
   const modelOptions = pickerOptions(modelsForHarness(harness), model)
   return (
     <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2">
@@ -247,20 +251,20 @@ export function ModelControls({
         <button
           type="button"
           onClick={onSetupAuth}
-          title="Connect a model so skills can run"
+          title={t('topBar.connectModelTitle')}
           className={cn(PRIMARY, tone === 'nav' ? 'h-11 px-5' : 'h-10 px-5')}
         >
-          Connect a model
+          {t('topBar.connectModel')}
         </button>
       )}
-      <Select tone={tone} label="Agent harness" value={harness} onChange={onUpdateHarness}>
+      <Select tone={tone} label={t('topBar.harnessLabel')} value={harness} onChange={onUpdateHarness}>
         {HARNESSES.map(h => (
           <option key={h.id} value={h.id}>
             {h.label}
           </option>
         ))}
       </Select>
-      <Select tone={tone} label="Default model" value={model} onChange={onUpdateModel}>
+      <Select tone={tone} label={t('topBar.modelLabel')} value={model} onChange={onUpdateModel}>
         {modelOptions.map(m => (
           <option key={m.id} value={m.id}>
             {m.label}
@@ -268,8 +272,8 @@ export function ModelControls({
         ))}
       </Select>
       {harness === 'claude' && gateway !== 'direct' && gateway !== 'auto' && (
-        <span title="Model gateway" className={cn(TAG, TAG_MUTED, 'h-7 px-2.5')}>
-          <span className="sr-only">Gateway: </span>
+        <span title={t('topBar.modelGatewayTitle')} className={cn(TAG, TAG_MUTED, 'h-7 px-2.5')}>
+          <span className="sr-only">{t('topBar.gatewayLabel')}: </span>
           {gateway}
         </span>
       )}

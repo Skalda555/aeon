@@ -1,6 +1,7 @@
 'use client'
 
 import { ActionButton, IconButton } from './glass/connect/ui'
+import { useI18n } from '@/lib/i18n'
 
 // Phone-only bar (hidden from `md` up, where the sidebar column, the nav and the
 // activity column carry the same controls): opens the sidebar drawer, shows the
@@ -14,10 +15,11 @@ export function MobileBar({
   onOpenNav: () => void
   onOpenActivity: () => void
 }) {
+  const { t } = useI18n()
   return (
     <div className="flex items-center justify-center gap-2 md:hidden">
       {/* A labeled pill with a list glyph, so it never reads as a second copy of the site menu. */}
-      <ActionButton onClick={onOpenNav} aria-label="Open skills list" className="h-11 shrink-0 gap-2 px-4">
+      <ActionButton onClick={onOpenNav} aria-label={t('nav.openSkillsList')} className="h-11 shrink-0 gap-2 px-4">
         <svg
           viewBox="0 0 16 16"
           className="size-4"
@@ -32,15 +34,15 @@ export function MobileBar({
           <circle cx="2.75" cy="8" r="0.9" fill="currentColor" stroke="none" />
           <circle cx="2.75" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
         </svg>
-        Skills
+        {t('nav.skills')}
       </ActionButton>
       <span className="g-chip inline-flex h-11 min-w-0 max-w-[60vw] items-center rounded-full px-4 font-display text-[15px] tracking-[-0.01em]">
         <span className="truncate">{title}</span>
       </span>
       <IconButton
         onClick={onOpenActivity}
-        aria-label="Open feed, runs and analytics"
-        title="Activity"
+        aria-label={t('nav.openActivity')}
+        title={t('nav.activity')}
         className="size-11"
       >
         <svg

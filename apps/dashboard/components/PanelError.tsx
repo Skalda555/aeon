@@ -2,21 +2,25 @@
 
 import { ActionButton } from './glass/connect/ui'
 import { RunIcon } from './glass/connect/run-status'
+import { useI18n } from '@/lib/i18n'
 
 // Shown when a panel's lazy data fetch fails, in place of an indefinite
 // spinner. Surfaces the failure and offers a retry instead of hiding it.
 // The failure is said in words with the failed icon, never by color alone.
 export function PanelError({ label, onRetry }: { label: string; onRetry: () => void }) {
+  const { locale, t } = useI18n()
   return (
     <div role="alert" className="flex flex-col items-center justify-center gap-3 px-4 py-16 text-center">
       <span className="g-chip grid size-12 place-items-center rounded-full">
         <RunIcon state="failed" className="size-5" />
       </span>
       <p className="mt-1 font-display text-[1.375rem] leading-[1.2] font-light tracking-[-0.02em]">
-        Couldn&apos;t load {label}
+        {locale === 'cs' ? `Nepodařilo se načíst ${label}` : `Couldn't load ${label}`}
       </p>
       <p className="max-w-[40ch] text-[15px] leading-[1.5] text-muted-foreground">
-        The request failed. Check your connection and retry.
+        {locale === 'cs'
+          ? 'Požadavek selhal. Zkontrolujte připojení a zkuste to znovu.'
+          : 'The request failed. Check your connection and retry.'}
       </p>
       <ActionButton onClick={onRetry} className="mt-2">
         <svg
@@ -32,7 +36,7 @@ export function PanelError({ label, onRetry }: { label: string; onRetry: () => v
           <path d="M13 8a5 5 0 1 1-1.46-3.54" />
           <path d="M13 2.5v3h-3" />
         </svg>
-        Retry
+        {t('common.retry')}
       </ActionButton>
     </div>
   )
