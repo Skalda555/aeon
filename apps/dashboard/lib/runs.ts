@@ -143,7 +143,12 @@ export function findRunReport(logs: string, id: string): RunLogs['report'] {
   const reports = logs.split('\n').flatMap(line => {
     const parts = line.split('\t')
     if (parts.length < 3 || parts[1] !== 'Commit results') return []
-    const match = parts.slice(2).join('\t').match(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s+AEON_REPORT (\d+) (\d+) ([0-9a-f]{40}) (output\/(?:articles|\.chains)\/[a-zA-Z0-9_./-]+\.md)\s*$/)
+    const match = parts
+      .slice(2)
+      .join('\t')
+      .match(
+        /^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s+AEON_REPORT (\d+) (\d+) ([0-9a-f]{40}) (output\/(?:articles|\.chains)\/[a-zA-Z0-9_./-]+\.md)\s*$/,
+      )
     if (!match || match[1] !== id || match[4].split('/').includes('..')) return []
     return [{ commit: match[3], path: match[4] }]
   })

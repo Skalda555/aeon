@@ -291,16 +291,19 @@ export function RightPanel({
                   <RunStatus run={selectedRun} />
                   <span className="font-mono text-[12px] text-muted-foreground">{timeAgo(selectedRun.created_at)}</span>
                   <span className="ml-auto flex gap-1.5">
-                    {runReport?.id === selectedRun.id && /^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/actions\/runs\/\d+$/.test(selectedRun.url) && (
-                      <a
-                        href={`${selectedRun.url.replace(/\/actions\/runs\/\d+$/, '')}/blob/${runReport.commit}/${runReport.path.split('/').map(encodeURIComponent).join('/')}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn(ACTION, 'h-9 px-3 text-[13px]')}
-                      >
-                        Open report<span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    )}
+                    {runReport?.id === selectedRun.id &&
+                      /^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/actions\/runs\/\d+$/.test(
+                        selectedRun.url,
+                      ) && (
+                        <a
+                          href={`${selectedRun.url.replace(/\/actions\/runs\/\d+$/, '')}/blob/${runReport.commit}/${runReport.path.split('/').map(encodeURIComponent).join('/')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn(ACTION, 'h-9 px-3 text-[13px]')}
+                        >
+                          Open report<span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      )}
                     <a
                       href={selectedRun.url}
                       target="_blank"
