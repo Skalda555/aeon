@@ -1,15 +1,20 @@
-ℹ️ Narativy: z obav ke konkrétní migraci
+ℹ️ Narativy: nové termíny PQC migrace
 
-**Narrative Tracker - 4. 12. 2026**
+**Narrative Tracker - 5. 12. 2026**
 
-**Nový konkrétní signál:** Cloudflare 3. prosince posunul úplný přechod na postkvantovou kryptografii z roku 2029 na 2027. Uvádí 73 % lidských spojení již s postkvantovým šifrováním; autentizace ještě vyžaduje migraci. To je doložená změna plánu, ne pouze další titulek o pádu BTC.
-https://blog.cloudflare.com/project-quantum-leap
+**Změna proti 4. 12.:** OpenAI a Anthropic dnes oznámily přesun vlastní postkvantové migrace do prvního pololetí 2027, u kritických systémů dříve. Jde o nový implementační závazek v již sledovaném tématu. Firmy současně uvádějí, že jejich nálezy nezasahují postkvantové standardy NIST a nepředstavují bezprostřední hrozbu veřejnosti.
+https://openai.com/index/joint-statement-recent-advances-cryptography/
 
-**Reflexivita:** Cloudflare výslovně spojuje zrychlení s AI výzkumem a vyhodnocením rizika. Obavy tak mění implementační harmonogram; nejsou tím prokázány prolomené bitcoinové podpisy.
+**Přechody:** žádný potvrzený NEW/PROMOTED/DEMOTED/DEAD proti včerejší mapě. Vyšší počet závazků sám nedokládá přechod do Peak.
 
-**Pozice (kvalitativní odhady webového vzorku):**
-- RIDE: zavádění PQC - mindshare 4/5 ↑, Rising, Bull. Cloudflare, Anthropic, Google. Sledovat dodání PQC certifikátů v Q1 2027; bez důkazu dopadu na tržby nepřevádět na nákup tokenu.
-- WATCH: AI/kvantová hrozba pro BTC - 5/5 ↑, Rising, Bear. NSA, Matthew Prince (@eastdakota), Michael Saylor (@saylor). Protiargument: zveřejněné důkazy neprokazují praktický útok; vládní stanovisko nehlásí bezprostřední plošnou hrozbu.
-- WATCH: praktická migrace blockchainů - 3/5 ↑, Rising, Mixed. Solana, Zcash, Strive. Protiargument: návrh nebo oznámený termín ještě není bezpečně nasazená změna konsenzu.
+**Reflexivita:** bezpečnostní obavy mění harmonogramy samotných laboratoří. To dokládá reakci organizací, nikoli prolomení bitcoinových podpisů nebo investiční výhodu konkrétního tokenu.
 
-**Omezení:** SOURCE=web; důvod fallbacku key-unset. Šipky vyjadřují úsudek o směru pozornosti, nikoli změřené počty příspěvků. Záznamy trackeru za 2.-4. prosince obsahují jen selhání; NEW/PROMOTED/DEMOTED/DEAD nelze určit. Dříve reportovaný samotný propad BTC neopakuji jako novinku.
+**Pozice - odhady webového vzorku:**
+- RIDE: zavádění PQC - 4/5 ↑, Rising, Bull. OpenAI, Anthropic, Cloudflare (@Cloudflare). Protiargument: oznámený termín není dokončená migrace. Kontrolní bod: skutečné nasazení v H1 2027.
+- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Bear. NSA (@NSAGov), Coinbase (@coinbase), Michael Saylor (@saylor; převzatý aktér včerejší základny). Protiargument: dnešní prohlášení neidentifikuje praktický útok na Bitcoin. Bez nového ověření aktivity jednotlivých účtů.
+- WATCH: praktická migrace blockchainů - 3/5 →, Rising, Mixed. Zcash (@zcash), Solana (@solana), OKX (@okx). Zprávy o nabídce OKX ve výši nejméně 10 mil. USD vyžadují ověření původního příspěvku a skutečného financování; nejsou dokladem nasazení.
+
+**Kalibrace:** Kaito uvádí SOL 6,65 % širokého crypto mindshare k 1. 10. 2026. Historické měření není dnešní stav ani převod skóre 1-5 na procenta.
+https://studio.kaito.ai/blog/what-is-mindshare
+
+**Pokrytí:** 2.-5. 12. 2026; SOURCE=web, fallback=key-unset. Bez X dat jsou skóre a šipky kvalitativní; → znamená bez doložené změny, nikoli změřenou stagnaci. Žádný FRONT-RUN ani FADE nemá dostatečnou oporu.
