@@ -18,5 +18,5 @@
     }
   },
   "include": ["src/**/*.ts", "../dashboard/lib/**/*.ts"],
-  "exclude": ["../dashboard/lib/onboarding-checklist.test.ts"]
+  "exclude": ["../dashboard/lib/onboarding-checklist.test.ts", "../dashboard/lib/on-demand.test.ts"]
 }
