@@ -1,9 +1,5 @@
-Pro filtr **AI** nebyla nalezena silná konvergence: **0 signálů nad prahem** z 12 kandidátů.
-
-Jediným aktuálním zdrojovým skillem je `last30`. Výstup `narrative-tracker` pochází z 24. listopadu a nespadá do 48hodinového okna. Opakované reporty nezvyšují počet nezávislých zdrojů. Notifikace nebyla odeslána.
-
 ## Summary
 
-- Vytvořeny [výsledky analýzy](memory/topics/convergence-signals.md) a [mapa kategorií](memory/topics/signal-categories.md).
-- Běh zaznamenán do dnešního logu.
-- Další vyhodnocení má smysl po příchodu aktuálních výstupů dalších kategorií.
+Kontrola z 5. prosince s filtrem **AI** dokončena. Žádný kandidát nedosáhl skóre 5: oba aktuální zdroje patří do kategorie social, obsah `last30` pokrývá delší období a nejbližší témata jsou v článcích z 4. prosince. Notifikaci jsem vynechal.
+
+Aktualizoval jsem [convergence-signals.md](/home/runner/work/aeon/aeon/memory/topics/convergence-signals.md) a vytvořil [2026-12-05.md](/home/runner/work/aeon/aeon/memory/logs/2026-12-05.md).

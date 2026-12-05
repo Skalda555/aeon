@@ -20,3 +20,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-04,last30,claude-opus-5-5,18,21354,501529,82907
 2026-12-04,last30,gpt-6.1-sol,61759,6066,263168,0
 2026-12-04,last30,gpt-6.1-sol,71515,7586,283264,0
+2026-12-05,narrative-convergence,gpt-6-luna,59768,2612,332288,0

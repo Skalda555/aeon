@@ -1,10 +1,13 @@
 {
   "skill": "narrative-convergence",
-  "last_analyzed": "2026-12-04T14:51:02Z",
-  "quality_score": 3,
-  "assessment": "Valid no-op: reports no qualifying convergence, applies the 48-hour window and independent-category requirement, but provides limited evidence for the 12 candidates assessed.",
-  "flags": [],
-  "avg_score": 3,
+  "last_analyzed": "2026-12-05T09:09:45Z",
+  "quality_score": 2,
+  "assessment": "The output describes a scan but gives no candidate themes or evidence of independent signals across 3+ skill categories within 48 hours, so the detector’s result is unverifiable.",
+  "flags": [
+    "low_quality",
+    "unverifiable_claim"
+  ],
+  "avg_score": 2.5,
   "history": [
     {
       "date": "2026-12-04",
@@ -12,6 +15,13 @@
       "ts": "2026-12-04T14:51:02Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 2,
+      "ts": "2026-12-05T09:09:45Z",
+      "harness": "codex",
+      "model": "gpt-6-luna"
     }
   ]
 }
