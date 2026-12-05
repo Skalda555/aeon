@@ -142,10 +142,26 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   )
 }
 
+const DEFAULT_I18N: I18nContextValue = {
+  locale: 'en',
+  setLocale: () => {},
+  toggleLocale: () => {},
+  t: (key, vars) => {
+    const [section, item] = key.split('.') as [Section, string]
+    const fallbackDict = en as Record<string, Record<string, string>>
+    return interpolate(fallbackDict[section]?.[item] ?? key, vars)
+  },
+  skillDescription: (_slug, fallback) => fallback,
+  packName: (_key, fallback) => fallback,
+  packDescription: (_key, fallback) => fallback,
+  categoryLabel: (category, fallback) => fallback ?? category,
+  formatDate: (input, options) => {
+    const date = input instanceof Date ? input : new Date(input)
+    if (Number.isNaN(date.getTime())) return String(input)
+    return new Intl.DateTimeFormat('en-US', options).format(date)
+  },
+}
+
 export function useI18n(): I18nContextValue {
-  const ctx = useContext(I18nContext)
-  if (!ctx) {
-    throw new Error('useI18n must be used inside <I18nProvider>')
-  }
-  return ctx
+  return useContext(I18nContext) ?? DEFAULT_I18N
 }
