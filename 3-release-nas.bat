@@ -125,13 +125,20 @@ try {
 
     Write-Host ''
     Write-Host '=== DOKONCENI V SYNOLOGY DSM (bez buildu) ===' -ForegroundColor Green
-    Write-Host '1. Container Manager -> Image -> Manage -> Import -> Add from file'
+    Write-Host '1. Import noveho obrazu:'
+    Write-Host '   Container Manager -> Image -> Manage -> Import -> Add from file'
     Write-Host '   Vyberte: /docker/aeon/aeon-dashboard-latest.tar'
-    Write-Host '   (aktualizuje obraz aeon-dashboard:synology)'
-    Write-Host '2. Container Manager -> Project -> aeon -> Action -> Stop, pak Start'
-    Write-Host '   (NEPOUZIVEJTE Build, Clean ani Delete!)'
+    Write-Host '   (aktualizuje tag aeon-dashboard:synology)'
+    Write-Host '2. Aktivace noveho obrazu (pouhe Stop + Start novy obraz NEAKTIVUJE!):'
+    Write-Host '   Container Manager -> Container -> vyberte kontejner dashboardu:'
+    Write-Host '   Action -> Stop -> Action -> Reset -> Action -> Start'
+    Write-Host '   (Reset znovu vytvori kontejner z noveho obrazu; nastaveni, github-token a svazek dashboard_state zustanou zachovany.)'
+    Write-Host '   Pokud je Reset v DSM u kontejneru projektu nedostupny, spustte na NAS (napr. Planovac uloh / terminal):'
+    Write-Host '   docker compose -p aeon -f /volume1/docker/aeon/docker-compose.yml up -d --no-build --force-recreate dashboard'
+    Write-Host '3. Pockejte na stav healthy.'
+    Write-Host '   (NEPOUZIVEJTE Project -> Build, Clean ani Delete!)'
     Write-Host ''
-    Read-Host 'Po importu obrazu a restartu projektu v DSM stisknete Enter pro overeni'
+    Read-Host 'Po importu obrazu a znovu vytvoreni kontejneru v DSM stisknete Enter pro overeni'
 
     $checkScript = Join-Path $root '2-check-nas.bat'
     if (Test-Path -LiteralPath $checkScript -PathType Leaf) {
