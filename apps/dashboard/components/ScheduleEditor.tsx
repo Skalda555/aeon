@@ -7,12 +7,9 @@ import { Chip, CHIP_ROW, NumberField, PrimaryButton, SMALL_LABEL } from './glass
 import { SegmentedChoice } from './glass/connect/forms'
 import { cn } from '@/lib/cn'
 
-// Two ways to schedule a skill, each a row you pick by its radio (or by touching its fields):
-// every N minutes or hours, or at a time of day on chosen days. Glass: the picked row sits on a
-// g-chip card, the other is plain; numbers in small 16px pills; units and days as chips.
 export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: string) => void }) {
   const parsed = parseCron(cron)
-  const [mode, setMode] = useState<'interval' | 'time'>(parsed.mode)
+  const [mode, setMode] = useState<'interval' | 'time' | 'manual'>(cron === 'workflow_dispatch' ? 'manual' : parsed.mode)
   const [iv, setIv] = useState(parsed.mode === 'interval' ? parsed.value : 3)
   const [iu, setIu] = useState<'m' | 'h'>(parsed.mode === 'interval' ? parsed.unit : 'h')
   const [h12, setH12] = useState(parsed.mode === 'time' ? parsed.hour12 : 7)
@@ -129,6 +126,19 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
         />
       </div>
 
+      <div className={row(mode === 'manual')}>
+        <label className="flex min-h-10 cursor-pointer items-center gap-2.5">
+          <input
+            type="radio"
+            name={name}
+            checked={mode === 'manual'}
+            onChange={() => setMode('manual')}
+            className={radio}
+          />
+          <span className="text-[15px] font-medium">On demand</span>
+        </label>
+      </div>
+
       {mode === 'time' && (
         <div>
           <p className={cn(SMALL_LABEL, 'mb-2 px-1')}>Days</p>
@@ -148,7 +158,7 @@ export function ScheduleEditor({ cron, onSave }: { cron: string; onSave: (c: str
       )}
 
       <div className="flex justify-end pt-1">
-        <PrimaryButton onClick={() => onSave(buildCron(mode, iv, iu, h12, min, ap, days))}>Save</PrimaryButton>
+        <PrimaryButton onClick={() => onSave(mode === 'manual' ? 'workflow_dispatch' : buildCron(mode, iv, iu, h12, min, ap, days))}>Save</PrimaryButton>
       </div>
     </div>
   )
