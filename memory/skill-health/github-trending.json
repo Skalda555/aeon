@@ -1,0 +1,17 @@
+{
+  "skill": "github-trending",
+  "last_analyzed": "2026-12-05T09:41:44Z",
+  "quality_score": 3,
+  "assessment": "Useful, linked GitHub curation with concrete explanations and disclosed limitations, but omits Hugging Face and uses age-based proxies rather than measured momentum.",
+  "flags": [],
+  "avg_score": 3,
+  "history": [
+    {
+      "date": "2026-12-05",
+      "score": 3,
+      "ts": "2026-12-05T09:41:44Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    }
+  ]
+}
