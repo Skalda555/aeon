@@ -21,6 +21,7 @@ export interface RunLogs {
   conclusion: string | null
   logs: string
   summary: string
+  report: { commit: string; path: string } | null
 }
 
 // Recent Aeon-launched runs, newest first. Shared by GET /api/runs and `aeon runs ls`.
@@ -133,5 +134,18 @@ export function getRunLogs(id: string): RunLogs {
     conclusion: info.conclusion,
     logs: trimmed,
     summary: summaryLines.length > 0 ? summaryLines.join('\n') : '',
+    report: findRunReport(logs, id),
   }
+}
+
+// Only the trusted commit step can assert a report; old logs contain no marker.
+export function findRunReport(logs: string, id: string): RunLogs['report'] {
+  const reports = logs.split('\n').flatMap(line => {
+    const parts = line.split('\t')
+    if (parts.length < 3 || parts[1] !== 'Commit results') return []
+    const match = parts.slice(2).join('\t').match(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s+AEON_REPORT (\d+) (\d+) ([0-9a-f]{40}) (output\/(?:articles|\.chains)\/[a-zA-Z0-9_./-]+\.md)\s*$/)
+    if (!match || match[1] !== id || match[4].split('/').includes('..')) return []
+    return [{ commit: match[3], path: match[4] }]
+  })
+  return reports.length === 1 ? reports[0] : null
 }
