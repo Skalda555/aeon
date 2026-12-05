@@ -186,7 +186,28 @@ main() {
     fi
     echo "No new changes, but found unpushed commits - pushing"
   else
-    git commit -m "chore($LABEL): auto-commit $(date +%Y-%m-%d)"
+    # Record only a single unambiguous report staged by this run. Keep its blob
+    # ID so a rebase conflict cannot silently turn the link into another output.
+    REPORT_PATH=""
+    REPORT_BLOB=""
+    if [[ "${GITHUB_RUN_ID:-}" =~ ^[0-9]+$ ]] && [[ "${GITHUB_RUN_ATTEMPT:-}" =~ ^[0-9]+$ ]]; then
+      mapfile -d '' -t ARTICLES < <(git diff --cached --name-only --diff-filter=AM -z -- 'output/articles/*.md')
+      if [ "${#ARTICLES[@]}" -eq 1 ]; then
+        REPORT_PATH="${ARTICLES[0]}"
+      elif [ "${#ARTICLES[@]}" -eq 0 ] && [[ "$LABEL" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+        candidate="output/.chains/${LABEL}.md"
+        if git diff --cached --name-only --diff-filter=AM -- "$candidate" | grep -Fxq -- "$candidate" \
+          && [ "$(git show ":$candidate" | sed -n '1p')" != "_No output captured._" ]; then
+          REPORT_PATH="$candidate"
+        fi
+      fi
+      if [ -n "$REPORT_PATH" ]; then REPORT_BLOB=$(git rev-parse ":$REPORT_PATH"); fi
+    fi
+    if [[ "${GITHUB_RUN_ID:-}" =~ ^[0-9]+$ ]] && [[ "${GITHUB_RUN_ATTEMPT:-}" =~ ^[0-9]+$ ]]; then
+      git commit -m "chore($LABEL): auto-commit $(date +%Y-%m-%d)" -m "Aeon-Run: ${GITHUB_RUN_ID}/${GITHUB_RUN_ATTEMPT}"
+    else
+      git commit -m "chore($LABEL): auto-commit $(date +%Y-%m-%d)"
+    fi
   fi
   PUSH_RC=0
   local HELPERS
@@ -203,6 +224,14 @@ main() {
     PUSH_RC=1
   fi
   rm -rf "$HELPERS"
+  if [ "$PUSH_RC" -eq 0 ] && [ -n "${REPORT_PATH:-}" ] && [ -n "${REPORT_BLOB:-}" ]; then
+    COMMIT=$(git rev-parse HEAD)
+    if [ "$(git rev-parse "$COMMIT:$REPORT_PATH" 2>/dev/null || true)" = "$REPORT_BLOB" ] \
+      && git log -1 --format=%B "$COMMIT" | grep -Fxq -- "Aeon-Run: ${GITHUB_RUN_ID}/${GITHUB_RUN_ATTEMPT}" \
+      && git diff-tree --no-commit-id --name-only -r "$COMMIT" -- "$REPORT_PATH" | grep -Fxq -- "$REPORT_PATH"; then
+      printf 'AEON_REPORT %s %s %s %s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$COMMIT" "$REPORT_PATH"
+    fi
+  fi
   finish "$PUSH_RC"
 }
 

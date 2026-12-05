@@ -47,6 +47,7 @@ export function RightPanel({
   const [selectedRun, setSelectedRun] = useState<Run | null>(null)
   const [runLogs, setRunLogs] = useState('')
   const [runSummary, setRunSummary] = useState('')
+  const [runReport, setRunReport] = useState<{ id: number; commit: string; path: string } | null>(null)
   const [logsLoading, setLogsLoading] = useState(false)
   const [showFullLogs, setShowFullLogs] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
@@ -72,6 +73,7 @@ export function RightPanel({
     setSelectedRun(run)
     setRunLogs('')
     setRunSummary('')
+    setRunReport(null)
     setShowFullLogs(false)
     setLogsLoading(true)
     setRightTab('runs')
@@ -79,6 +81,7 @@ export function RightPanel({
       const r = await fetch(`/api/runs/${run.id}/logs`)
       if (r.ok) {
         const d = (await r.json()) as RunLogs
+        setRunReport(d.report ? { id: run.id, ...d.report } : null)
         setRunSummary(d.summary || '')
         setRunLogs(d.logs || '')
       }
@@ -288,13 +291,26 @@ export function RightPanel({
                   <RunStatus run={selectedRun} />
                   <span className="font-mono text-[12px] text-muted-foreground">{timeAgo(selectedRun.created_at)}</span>
                   <span className="ml-auto flex gap-1.5">
+                    {runReport?.id === selectedRun.id &&
+                      /^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/actions\/runs\/\d+$/.test(
+                        selectedRun.url,
+                      ) && (
+                        <a
+                          href={`${selectedRun.url.replace(/\/actions\/runs\/\d+$/, '')}/blob/${runReport.commit}/${runReport.path.split('/').map(encodeURIComponent).join('/')}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn(ACTION, 'h-9 px-3 text-[13px]')}
+                        >
+                          Open report<span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      )}
                     <a
                       href={selectedRun.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(ACTION, 'h-9 px-3 text-[13px]')}
                     >
-                      GitHub<span className="sr-only"> (opens in a new tab)</span>
+                      Actions<span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </span>
                 </div>
