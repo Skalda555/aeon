@@ -1,12 +1,12 @@
 {
   "skill": "narrative-tracker",
-  "last_analyzed": "2026-12-05T21:33:00Z",
+  "last_analyzed": "2026-12-06T20:31:14Z",
   "quality_score": 2,
-  "assessment": "The central announcement is verifiable and positioning calls are cautious, but qualitative scores and arrows lack measured mindshare, velocity, or a reproducible methodology, leaving the skill's core quantitative tracking job incomplete.",
+  "assessment": "Useful sourced developments and explicit positioning calls, but the skill’s core quantitative mindshare and velocity signals are absent; subjective scores and unmeasured 'Rising' labels do not adequately fulfill that job.",
   "flags": [
     "low_quality"
   ],
-  "avg_score": 3.4,
+  "avg_score": 3.17,
   "history": [
     {
       "date": "2026-11-22",
@@ -37,6 +37,13 @@
       "date": "2026-12-05",
       "score": 2,
       "ts": "2026-12-05T21:33:00Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "score": 2,
+      "ts": "2026-12-06T20:31:14Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
     }

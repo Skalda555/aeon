@@ -1,20 +1,20 @@
-ℹ️ Narativy: nové termíny PQC migrace
+ℹ️ Narativy: treasury připouští prodej BTC
 
-**Narrative Tracker - 5. 12. 2026**
+**Narrative Tracker - 6. 12. 2026**
 
-**Změna proti 4. 12.:** OpenAI a Anthropic dnes oznámily přesun vlastní postkvantové migrace do prvního pololetí 2027, u kritických systémů dříve. Jde o nový implementační závazek v již sledovaném tématu. Firmy současně uvádějí, že jejich nálezy nezasahují postkvantové standardy NIST a nepředstavují bezprostřední hrozbu veřejnosti.
-https://openai.com/index/joint-statement-recent-advances-cryptography/
+**NEW v mapě: obrácení treasury akumulační smyčky.** Metaplanet 4. prosince připustil postupný prodej přibližně 15 % BTC, zrušil cíl 100 000 BTC do konce roku 2026 a termín dlouhodobého cíle. Prodej ani jeho datum nejsou potvrzené. Téma nebylo v posledních třech dnech reportováno.
+https://metaplanet.jp/disclosure-pdf/140120261204591921.pdf
 
-**Přechody:** žádný potvrzený NEW/PROMOTED/DEMOTED/DEAD proti včerejší mapě. Vyšší počet závazků sám nedokládá přechod do Peak.
+**Reflexivní mechanismus:** při mNAV pod 1 může firma použít výnos z prodeje BTC na odkup akcií. Sleva akcií vůči BTC NAV tak může ovlivnit nabídku BTC. Dokument potvrzuje pravidlo, nikoli spuštěnou prodejní spirálu nebo příčinu cenového pohybu.
 
-**Reflexivita:** bezpečnostní obavy mění harmonogramy samotných laboratoří. To dokládá reakci organizací, nikoli prolomení bitcoinových podpisů nebo investiční výhodu konkrétního tokenu.
+**Pozice - kvalitativní webový vzorek:**
+- WATCH: treasury smyčka - 2/5 →, Emerging, Bear. Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich), mediálně CoinDesk (@CoinDesk). Protiargument: oprávnění prodávat není provedený prodej; nelze zobecnit na celý sektor. → = chybí doložená změna pozornosti.
+- RIDE: zavádění PQC - 4/5 →, Rising, Bull. Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Termíny z minulých reportů trvají; oznámení není dodání ani investiční výhoda tokenu.
+- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Bear. NSA (@NSAGov), Matthew Prince (@eastdakota). Protiargument: zveřejněné prohlášení neidentifikuje praktický útok na Bitcoin.
+- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed. Solana (@solana), Anza (@anza_xyz). Ověřen plán ochrany aktiv do 31. 3. 2027; konsenzus až konec 2027. Protiargument: plán a testovací cluster nejsou aktivace na mainnetu.
+https://solana.com/uk/news/solana-is-going-post-quantum
 
-**Pozice - odhady webového vzorku:**
-- RIDE: zavádění PQC - 4/5 ↑, Rising, Bull. OpenAI, Anthropic, Cloudflare (@Cloudflare). Protiargument: oznámený termín není dokončená migrace. Kontrolní bod: skutečné nasazení v H1 2027.
-- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Bear. NSA (@NSAGov), Coinbase (@coinbase), Michael Saylor (@saylor; převzatý aktér včerejší základny). Protiargument: dnešní prohlášení neidentifikuje praktický útok na Bitcoin. Bez nového ověření aktivity jednotlivých účtů.
-- WATCH: praktická migrace blockchainů - 3/5 →, Rising, Mixed. Zcash (@zcash), Solana (@solana), OKX (@okx). Zprávy o nabídce OKX ve výši nejméně 10 mil. USD vyžadují ověření původního příspěvku a skutečného financování; nejsou dokladem nasazení.
+**Přechody:** pouze NEW vůči mapě z 5. 12.; vznik tématu právě dnes netvrdím. Žádný doložený PROMOTED/DEMOTED/DEAD. Žádný podložený FRONT-RUN/FADE.
 
-**Kalibrace:** Kaito uvádí SOL 6,65 % širokého crypto mindshare k 1. 10. 2026. Historické měření není dnešní stav ani převod skóre 1-5 na procenta.
+**Pokrytí:** 3.-6. 12. 2026; SOURCE=web; fallback=key-unset. Účty označují aktéry, jejich aktuální příspěvky na X nebyly ověřeny. Skóre nejsou procenta; rychlost pozornosti nebyla změřena. Kaito: SOL 6,65 % širokého mindshare k 1. 10. 2026; historická kalibrace, nikoli dnešní stav.
 https://studio.kaito.ai/blog/what-is-mindshare
-
-**Pokrytí:** 2.-5. 12. 2026; SOURCE=web, fallback=key-unset. Bez X dat jsou skóre a šipky kvalitativní; → znamená bez doložené změny, nikoli změřenou stagnaci. Žádný FRONT-RUN ani FADE nemá dostatečnou oporu.

@@ -26,3 +26,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-05,create-skill,gpt-6.1-sol,39624,1099,192896,0
 2026-12-05,token-pick,gpt-6.1-sol,48809,3748,328192,0
 2026-12-05,narrative-tracker,gpt-6.1-sol,45480,2810,247680,0
+2026-12-06,narrative-tracker,gpt-6.1-sol,58135,3512,393216,0
