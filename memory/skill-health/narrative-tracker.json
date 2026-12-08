@@ -1,12 +1,12 @@
 {
   "skill": "narrative-tracker",
-  "last_analyzed": "2026-12-08T00:50:07Z",
+  "last_analyzed": "2026-12-08T23:34:02Z",
   "quality_score": 2,
-  "assessment": "Useful qualitative narrative map with explicit positioning and caveats, but it lacks current quantitative mindshare and velocity signals central to the skill; subjective ratings and a historical SOL figure do not fill that gap.",
+  "assessment": "Provides sourced developments and explicit positioning calls, but substitutes qualitative ratings for the quantitative mindshare and velocity signals central to the skill’s job; most continuing narrative assessments lack supporting evidence.",
   "flags": [
     "low_quality"
   ],
-  "avg_score": 3,
+  "avg_score": 2.88,
   "history": [
     {
       "date": "2026-11-22",
@@ -51,6 +51,13 @@
       "date": "2026-12-08",
       "score": 2,
       "ts": "2026-12-08T00:50:07Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
+      "score": 2,
+      "ts": "2026-12-08T23:34:02Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
     }

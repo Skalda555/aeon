@@ -1,24 +1,23 @@
-ℹ️ Narativy: institucionální podpora PQC Bitcoinu
+ℹ️ Narativy: koordinace PQC a platby agentů
 
 **Narrative Tracker - 8. 12. 2026**
 
-**Nový signál v existujícím tématu:** devět členů Bitcoin Security Consortium 7. prosince přislíbilo financování, review a testování postkvantových návrhů a přípravu vlastních systémů. Mezi členy jsou BlackRock, Fidelity, Coinbase a Strategy. Zprávu shodně popisují Bitcoin Magazine a The Block; původní příspěvek X se nepodařilo načíst.
-https://bitcoinmagazine.com/news/blackrock-coinbase-strategy-back-quantum
+**NEW v mapě: infrastruktura plateb AI agentů - WATCH, 2/5 →, Emerging, Mixed.** Chainalysis 7. prosince potvrdil akvizici Gen Labs a příchod více než 30 specialistů. CTech popisuje zaměření na platby agentů; cenu kolem 100 mil. USD pouze odhaduje. Akvizice není důkaz poptávky ani tržeb. Aktéři: Chainalysis (@chainalysis), Gen Labs, a16z crypto (@a16zcrypto).
+https://www.chainalysis.com/blog/earning-trust-in-the-new-era-of-cyberthreats/
+https://www.calcalistech.com/ctechnews/article/rjul11eegxx
 
-**Přechody:** žádný potvrzený NEW/PROMOTED/DEMOTED/DEAD proti mapě z 6. prosince. Institucionální podpora posiluje implementační téma, ale nedokládá aktivaci ani změnu fáze. Ethereum má dnes naplánovanou PQ-CL pracovní schůzku; to nepotvrzuje spuštění pq-devnet-2.
-https://github.com/ethereum/pm/issues/2335
+**Nový implementační signál, bez změny fáze:** Tempo 7. prosince oznámilo Post-Quantum Readiness Group s 28 zakládajícími členy včetně Stripe, Coinbase a Uniswap. Cíl: společné standardy a migrace infrastruktury do Q1 2027 nebo co nejdříve, jakmile to bude bezpečné. Jde o závazek koordinace, nikoli dokončenou migraci.
+https://tempo.com/blog/post-quantum-readiness-group/
 
-**Reflexivita:** bezpečnostní obavy mobilizují technické zdroje institucí. Dopad samotného oznámení na cenu nelze oddělit od ostatních vlivů. Dříve reportované pravidlo Metaplanetu pro možné prodeje není nová událost ani potvrzený prodej.
+**Reflexivita:** Tempo výslovně váže vznik skupiny na urychlený postkvantový plán. Příběh mobilizuje organizace; samostatný cenový dopad není doložen. Dříve reportovanou podporu Bitcoin Security Consortium neopakuji jako novinku.
 
-**Pozice / mapa - kvalitativní webový vzorek:**
-- RIDE: zavádění PQC - 4/5 →, Rising, Bull. Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Nové stanovisko PKI Consortium z 6. prosince posouvá téma na agendu vedení. Protiargument: doporučení a harmonogram nejsou nasazení.
-- WATCH: praktická migrace blockchainů - 3/5 →, Rising, Mixed. Bitcoin Security Consortium (@BTCconsortium), Coinbase (@coinbase), Blockstream (@Blockstream). Nová institucionální podpora; protiargument: financování nezaručuje konsenzus ani bezpečnou aktivaci.
-- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Mixed (dříve Bear). Consortium a Coinbase. Protiargument: bezpečnostní obava sama nedokládá praktický útok; podpora migrace zase nedokládá vyřešené riziko.
-- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear. Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich). Protiargument: oprávnění prodávat není provedený prodej.
+**Zbytek mapy - kvalitativní odhady:**
+- RIDE: zavádění PQC - 4/5 →, Rising, Bull; Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Riziko: harmonogram není nasazení.
+- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed; Tempo (@tempo), Coinbase (@coinbase), Uniswap (@Uniswap). Riziko: koordinace nezaručuje bezpečnou aktivaci.
+- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Mixed; Bitcoin Security Consortium (@BTCconsortium), Coinbase. Riziko: obava není důkaz praktického útoku.
+- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear; Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich). Riziko: oprávnění prodávat není provedený prodej.
 
-Bez podloženého FRONT-RUN/FADE. → znamená bez doložené změny pozornosti, nikoli naměřenou stagnaci. RIDE označuje implementační téma, nikoli nákup tokenu.
+Žádný potvrzený PROMOTED/DEMOTED/DEAD; bez podloženého FRONT-RUN/FADE. NEW znamená nové zařazení proti dnešnímu předchozímu reportu. RIDE označuje implementační téma, nikoli nákup tokenu.
 
-Kalibrace Kaito: SOL 6,65 % širokého crypto mindshare k 1. 10. 2026; historické číslo, nikoli dnešní stav.
+Okno 5.-8. 12.; SOURCE=web; fallback=key-unset. Skóre nejsou měřený X mindshare; → = změna pozornosti nedoložena. Kaito: historický SOL mindshare 6,65 % k 1. 10. 2026, nikoli dnešní stav.
 https://studio.kaito.ai/blog/what-is-mindshare
-
-Okno 5.-8. 12. 2026. SOURCE=web; fallback=key-unset. XAI nebylo podle zadání voláno. Aktuální X mindshare ani objem zmínek nejsou změřené.
