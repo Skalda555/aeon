@@ -1,20 +1,24 @@
-ℹ️ Narativy: treasury připouští prodej BTC
+ℹ️ Narativy: institucionální podpora PQC Bitcoinu
 
-**Narrative Tracker - 6. 12. 2026**
+**Narrative Tracker - 8. 12. 2026**
 
-**NEW v mapě: obrácení treasury akumulační smyčky.** Metaplanet 4. prosince připustil postupný prodej přibližně 15 % BTC, zrušil cíl 100 000 BTC do konce roku 2026 a termín dlouhodobého cíle. Prodej ani jeho datum nejsou potvrzené. Téma nebylo v posledních třech dnech reportováno.
-https://metaplanet.jp/disclosure-pdf/140120261204591921.pdf
+**Nový signál v existujícím tématu:** devět členů Bitcoin Security Consortium 7. prosince přislíbilo financování, review a testování postkvantových návrhů a přípravu vlastních systémů. Mezi členy jsou BlackRock, Fidelity, Coinbase a Strategy. Zprávu shodně popisují Bitcoin Magazine a The Block; původní příspěvek X se nepodařilo načíst.
+https://bitcoinmagazine.com/news/blackrock-coinbase-strategy-back-quantum
 
-**Reflexivní mechanismus:** při mNAV pod 1 může firma použít výnos z prodeje BTC na odkup akcií. Sleva akcií vůči BTC NAV tak může ovlivnit nabídku BTC. Dokument potvrzuje pravidlo, nikoli spuštěnou prodejní spirálu nebo příčinu cenového pohybu.
+**Přechody:** žádný potvrzený NEW/PROMOTED/DEMOTED/DEAD proti mapě z 6. prosince. Institucionální podpora posiluje implementační téma, ale nedokládá aktivaci ani změnu fáze. Ethereum má dnes naplánovanou PQ-CL pracovní schůzku; to nepotvrzuje spuštění pq-devnet-2.
+https://github.com/ethereum/pm/issues/2335
 
-**Pozice - kvalitativní webový vzorek:**
-- WATCH: treasury smyčka - 2/5 →, Emerging, Bear. Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich), mediálně CoinDesk (@CoinDesk). Protiargument: oprávnění prodávat není provedený prodej; nelze zobecnit na celý sektor. → = chybí doložená změna pozornosti.
-- RIDE: zavádění PQC - 4/5 →, Rising, Bull. Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Termíny z minulých reportů trvají; oznámení není dodání ani investiční výhoda tokenu.
-- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Bear. NSA (@NSAGov), Matthew Prince (@eastdakota). Protiargument: zveřejněné prohlášení neidentifikuje praktický útok na Bitcoin.
-- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed. Solana (@solana), Anza (@anza_xyz). Ověřen plán ochrany aktiv do 31. 3. 2027; konsenzus až konec 2027. Protiargument: plán a testovací cluster nejsou aktivace na mainnetu.
-https://solana.com/uk/news/solana-is-going-post-quantum
+**Reflexivita:** bezpečnostní obavy mobilizují technické zdroje institucí. Dopad samotného oznámení na cenu nelze oddělit od ostatních vlivů. Dříve reportované pravidlo Metaplanetu pro možné prodeje není nová událost ani potvrzený prodej.
 
-**Přechody:** pouze NEW vůči mapě z 5. 12.; vznik tématu právě dnes netvrdím. Žádný doložený PROMOTED/DEMOTED/DEAD. Žádný podložený FRONT-RUN/FADE.
+**Pozice / mapa - kvalitativní webový vzorek:**
+- RIDE: zavádění PQC - 4/5 →, Rising, Bull. Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Nové stanovisko PKI Consortium z 6. prosince posouvá téma na agendu vedení. Protiargument: doporučení a harmonogram nejsou nasazení.
+- WATCH: praktická migrace blockchainů - 3/5 →, Rising, Mixed. Bitcoin Security Consortium (@BTCconsortium), Coinbase (@coinbase), Blockstream (@Blockstream). Nová institucionální podpora; protiargument: financování nezaručuje konsenzus ani bezpečnou aktivaci.
+- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Mixed (dříve Bear). Consortium a Coinbase. Protiargument: bezpečnostní obava sama nedokládá praktický útok; podpora migrace zase nedokládá vyřešené riziko.
+- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear. Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich). Protiargument: oprávnění prodávat není provedený prodej.
 
-**Pokrytí:** 3.-6. 12. 2026; SOURCE=web; fallback=key-unset. Účty označují aktéry, jejich aktuální příspěvky na X nebyly ověřeny. Skóre nejsou procenta; rychlost pozornosti nebyla změřena. Kaito: SOL 6,65 % širokého mindshare k 1. 10. 2026; historická kalibrace, nikoli dnešní stav.
+Bez podloženého FRONT-RUN/FADE. → znamená bez doložené změny pozornosti, nikoli naměřenou stagnaci. RIDE označuje implementační téma, nikoli nákup tokenu.
+
+Kalibrace Kaito: SOL 6,65 % širokého crypto mindshare k 1. 10. 2026; historické číslo, nikoli dnešní stav.
 https://studio.kaito.ai/blog/what-is-mindshare
+
+Okno 5.-8. 12. 2026. SOURCE=web; fallback=key-unset. XAI nebylo podle zadání voláno. Aktuální X mindshare ani objem zmínek nejsou změřené.
