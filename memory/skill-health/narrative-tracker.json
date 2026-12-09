@@ -1,12 +1,12 @@
 {
   "skill": "narrative-tracker",
-  "last_analyzed": "2026-12-08T23:34:02Z",
+  "last_analyzed": "2026-12-09T23:28:50Z",
   "quality_score": 2,
-  "assessment": "Provides sourced developments and explicit positioning calls, but substitutes qualitative ratings for the quantitative mindshare and velocity signals central to the skill’s job; most continuing narrative assessments lack supporting evidence.",
+  "assessment": "Provides a verifiable Canton update and explicit positioning calls, but lacks current quantitative mindshare and velocity measurements; carried-forward scores and historical calibration do not fulfill the skill's core tracking job.",
   "flags": [
     "low_quality"
   ],
-  "avg_score": 2.88,
+  "avg_score": 2.78,
   "history": [
     {
       "date": "2026-11-22",
@@ -58,6 +58,13 @@
       "date": "2026-12-08",
       "score": 2,
       "ts": "2026-12-08T23:34:02Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
+      "score": 2,
+      "ts": "2026-12-09T23:28:50Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
     }

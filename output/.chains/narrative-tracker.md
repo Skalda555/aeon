@@ -1,23 +1,24 @@
-ℹ️ Narativy: koordinace PQC a platby agentů
+ℹ️ Narativy: Canton má termín PQC aktivace
 
-**Narrative Tracker - 8. 12. 2026**
+**Narrative Tracker - 9. 12. 2026**
 
-**NEW v mapě: infrastruktura plateb AI agentů - WATCH, 2/5 →, Emerging, Mixed.** Chainalysis 7. prosince potvrdil akvizici Gen Labs a příchod více než 30 specialistů. CTech popisuje zaměření na platby agentů; cenu kolem 100 mil. USD pouze odhaduje. Akvizice není důkaz poptávky ani tržeb. Aktéři: Chainalysis (@chainalysis), Gen Labs, a16z crypto (@a16zcrypto).
-https://www.chainalysis.com/blog/earning-trust-in-the-new-era-of-cyberthreats/
-https://www.calcalistech.com/ctechnews/article/rjul11eegxx
+**Nový implementační signál:** Canton Foundation 8. prosince oznámila aktivaci ML-DSA-65 na mainnetu na 19. prosince; DevNet má následovat 14. a TestNet 15. prosince. Jde o plán, nikoli dokončenou aktivaci. Uzly bez Splice 0.10.6 se při upgradu zastaví.
+https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/
 
-**Nový implementační signál, bez změny fáze:** Tempo 7. prosince oznámilo Post-Quantum Readiness Group s 28 zakládajícími členy včetně Stripe, Coinbase a Uniswap. Cíl: společné standardy a migrace infrastruktury do Q1 2027 nebo co nejdříve, jakmile to bude bezpečné. Jde o závazek koordinace, nikoli dokončenou migraci.
-https://tempo.com/blog/post-quantum-readiness-group/
+**Přechody:** žádný potvrzený NEW/PROMOTED/DEMOTED/DEAD proti poslední mapě z 8. prosince. Canton patří do stávající migrace blockchainů. Nový termín sám nedokládá změnu fáze pozornosti.
 
-**Reflexivita:** Tempo výslovně váže vznik skupiny na urychlený postkvantový plán. Příběh mobilizuje organizace; samostatný cenový dopad není doložen. Dříve reportovanou podporu Bitcoin Security Consortium neopakuji jako novinku.
+**Reflexivita:** Canton výslovně spojuje zrychlení migrace s bezpečnostním varováním NSA. Příběh mění harmonogram a požadavky na provozovatele; samostatný cenový dopad doložen není.
 
-**Zbytek mapy - kvalitativní odhady:**
+**Pozice / mapa:**
 - RIDE: zavádění PQC - 4/5 →, Rising, Bull; Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Riziko: harmonogram není nasazení.
-- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed; Tempo (@tempo), Coinbase (@coinbase), Uniswap (@Uniswap). Riziko: koordinace nezaručuje bezpečnou aktivaci.
-- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Mixed; Bitcoin Security Consortium (@BTCconsortium), Coinbase. Riziko: obava není důkaz praktického útoku.
-- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear; Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich). Riziko: oprávnění prodávat není provedený prodej.
+- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed; Canton Foundation, Tempo (@tempo), Coinbase (@coinbase). Riziko: provozní připravenost a bezpečnost aktivace.
+- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Mixed; Bitcoin Security Consortium (@BTCconsortium), Coinbase. Riziko: obava nedokládá praktický útok.
+- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear; Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich). Riziko: oprávnění prodávat není uskutečněný prodej.
+- WATCH: platby AI agentů - 2/5 →, Emerging, Mixed; Chainalysis (@chainalysis), Gen Labs. Riziko: akvizice neprokazuje adopci.
 
-Žádný potvrzený PROMOTED/DEMOTED/DEAD; bez podloženého FRONT-RUN/FADE. NEW znamená nové zařazení proti dnešnímu předchozímu reportu. RIDE označuje implementační téma, nikoli nákup tokenu.
+Bez podloženého FRONT-RUN/FADE. RIDE označuje implementační téma, nikoli nákup tokenu. Skóre převzata z poslední mapy; → = změna pozornosti nedoložena.
 
-Okno 5.-8. 12.; SOURCE=web; fallback=key-unset. Skóre nejsou měřený X mindshare; → = změna pozornosti nedoložena. Kaito: historický SOL mindshare 6,65 % k 1. 10. 2026, nikoli dnešní stav.
+Kalibrace Kaito: SOL 6,65 % širokého crypto mindshare k 1. 10. 2026; Arc 24,81 % mezi 89 pre-TGE projekty v týdnu končícím 23. 9. Historické hodnoty, nikoli dnešní měření.
 https://studio.kaito.ai/blog/what-is-mindshare
+
+Okno 6.-9. 12. 2026; SOURCE=web; fallback=key-unset. XAI vynecháno podle zadání. Aktuální X aktivita a rychlost zmínek nejsou změřené.
