@@ -1,24 +1,27 @@
-ℹ️ Narativy: Canton má termín PQC aktivace
+ℹ️ Narativy: konkrétní plán Coinbase a 83 závazků PQC
 
-**Narrative Tracker - 9. 12. 2026**
+**Narrative Tracker - 11. 12. 2026**
 
-**Nový implementační signál:** Canton Foundation 8. prosince oznámila aktivaci ML-DSA-65 na mainnetu na 19. prosince; DevNet má následovat 14. a TestNet 15. prosince. Jde o plán, nikoli dokončenou aktivaci. Uzly bez Splice 0.10.6 se při upgradu zastaví.
-https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/
+**Přechody:** žádný potvrzený NEW/PROMOTED/DEMOTED/DEAD proti 9. prosinci. Přibyly dva implementační signály ve stávajícím tématu migrace blockchainů.
 
-**Přechody:** žádný potvrzený NEW/PROMOTED/DEMOTED/DEAD proti poslední mapě z 8. prosince. Canton patří do stávající migrace blockchainů. Nový termín sám nedokládá změnu fáze pozornosti.
+**Coinbase 10. prosince zveřejnila plán rotace BTC peněženek:** další vlna začne 16. prosince, dokončení plánuje kolem 19. ledna 2027. Jde o přechod na jednorázové klíče se skrytým veřejným klíčem; není to aktivace postkvantových podpisů v Bitcoinu. Oznámené termíny nejsou potvrzeným dokončením.
+https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates
 
-**Reflexivita:** Canton výslovně spojuje zrychlení migrace s bezpečnostním varováním NSA. Příběh mění harmonogram a požadavky na provozovatele; samostatný cenový dopad doložen není.
+**Blockchain Association 9. prosince oznámila dopis 83 organizací**, včetně Coinbase, PayPal a Ripple. Závazky: otevřený výzkum, relevantní standardy NIST a veřejné migrační plány. Oznámení neuvádí společný termín realizace.
+https://theblockchainassociation.org/posts/digital-asset-organizations-commit-to-post-quantum-security-in-joint-industry-letter
 
-**Pozice / mapa:**
-- RIDE: zavádění PQC - 4/5 →, Rising, Bull; Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Riziko: harmonogram není nasazení.
-- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed; Canton Foundation, Tempo (@tempo), Coinbase (@coinbase). Riziko: provozní připravenost a bezpečnost aktivace.
+**Reflexivita:** Coinbase výslovně spojuje urychlení harmonogramu s bezpečnostními oznámeními z 2. prosince. Příběh mění provozní kroky; samostatný cenový dopad doložen není. Burza upozorňuje na očekávané pohyby mezi peněženkami - samotný převod proto nedokládá prodej.
+
+**Mapa / pozice:** zachovaná základna, nikoli nové měření.
+- RIDE: zavádění PQC - 4/5 →, Rising, Bull; Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Riziko: plán není nasazení.
+- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed; Coinbase (@coinbase), Blockchain Association (@BlockchainAssn), PayPal (@PayPal). Riziko: ochrana custody a závazky firem neřeší konsenzus sítí.
 - WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Mixed; Bitcoin Security Consortium (@BTCconsortium), Coinbase. Riziko: obava nedokládá praktický útok.
-- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear; Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich). Riziko: oprávnění prodávat není uskutečněný prodej.
-- WATCH: platby AI agentů - 2/5 →, Emerging, Mixed; Chainalysis (@chainalysis), Gen Labs. Riziko: akvizice neprokazuje adopci.
+- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear; Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich). Riziko: oprávnění prodávat není nový prodej.
+- WATCH: platby AI agentů - 2/5 →, Emerging, Mixed; Chainalysis (@chainalysis), Gen Labs. Riziko: oznámení neprokazují objem plateb.
 
-Bez podloženého FRONT-RUN/FADE. RIDE označuje implementační téma, nikoli nákup tokenu. Skóre převzata z poslední mapy; → = změna pozornosti nedoložena.
+Bez podloženého FRONT-RUN/FADE. RIDE znamená sledovat implementační téma, nikoli nakoupit token. → = změna pozornosti nedoložena.
 
-Kalibrace Kaito: SOL 6,65 % širokého crypto mindshare k 1. 10. 2026; Arc 24,81 % mezi 89 pre-TGE projekty v týdnu končícím 23. 9. Historické hodnoty, nikoli dnešní měření.
+Kalibrace Kaito: historický ZEC mindshare 2,50 % (1.-11. září) → 3,74 % (12.-22. září 2026); nikoli dnešní stav.
 https://studio.kaito.ai/blog/what-is-mindshare
 
-Okno 6.-9. 12. 2026; SOURCE=web; fallback=key-unset. XAI vynecháno podle zadání. Aktuální X aktivita a rychlost zmínek nejsou změřené.
+Okno 8.-11. 12. 2026; SOURCE=web; fallback=key-unset. Aktuální X mindshare a rychlost zmínek nejsou změřené.
