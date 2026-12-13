@@ -1,22 +1,23 @@
-ℹ️ Narativy: přesuny BTC potvrzují reakci na bezpečnostní obavy
+ℹ️ Narativy: implementační riziko peněženek
 
 **Narrative Tracker - 13. 12. 2026**
 
-**Nová reflexivita:** Chainalysis 11. prosince uvádí přesuny více než 30 mld. USD v BTC z adres s odhalenými veřejnými klíči, přes 610 tisíc transakcí. Podíl takto exponovaných BTC klesl z 35,9 % na 33 %. Firma spojuje zvýšenou aktivitu s bezpečnostním varováním; motiv jednotlivých převodů nelze určit. Přesun není důkaz prodeje ani zavedení postkvantových podpisů.
-https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/
+**NEW: implementační riziko hardwarových peněženek - WATCH.** Bitquery dnes aktualizovalo analýzu podezřelých odčerpání Taproot adres: 521 adres a přibližně 8 BTC ve třech skupinách. To není potvrzený počet obětí Ledgeru: blockchain neukazuje podpisové zařízení ani sám neprokazuje krádež. Jde o samostatné implementační riziko, nikoli důkaz kvantového prolomení Bitcoinu.
+https://bitquery.io/investigations/ledger-taproot-bitcoin-theft
 
-**Přechody:** žádný potvrzený NEW/PROMOTED/DEMOTED/DEAD proti 11. prosinci. Jde o nový měřitelný signál uvnitř migrace blockchainů, nikoli doložený růst pozornosti.
+**Reflexivita:** nové cenové působení příběhu nedoloženo. Již reportované přesuny Chainalysis neopakuji jako novinku.
 
-**Pozice / převzatá základna:**
-- RIDE: zavádění PQC - 4/5 →, Rising, Bull; Cloudflare (@Cloudflare), Anthropic (@AnthropicAI). Riziko: plán není nasazení.
-- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed; Coinbase (@coinbase), Chainalysis (@chainalysis). Riziko: skrytí klíče není postkvantový podpis.
-- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Mixed; Bitcoin Security Consortium (@BTCconsortium), Coinbase. Riziko: obava nedokládá praktický útok.
-- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear; Metaplanet (@Metaplanet_JP), Simon Gerovich (@gerovich). Riziko: oprávnění prodávat není prodej.
-- WATCH: platby AI agentů - 2/5 →, Emerging, Mixed; Chainalysis, Gen Labs. Riziko: oznámení neprokazují objem plateb.
+**Pozice:**
+- WATCH: implementační riziko peněženek - 3/5 →, Emerging, Bear; Ledger (@Ledger), Bitquery (@Bitquery_io), Robert Clarke / Satflow. Protiargument: heuristiky přesunů nejsou potvrzené ztráty zákazníků.
+- RIDE: zavádění PQC - 4/5 →, Rising, Bull; Cloudflare, Anthropic. Riziko: plán není nasazení.
+- WATCH: migrace blockchainů - 3/5 →, Rising, Mixed; Coinbase, Chainalysis. Riziko: rotace adres není změna podpisového systému.
+- WATCH: AI/kvantová hrozba pro Bitcoin - 5/5 →, Rising, Mixed; Bitcoin Security Consortium, Coinbase. Riziko: obava nedokládá útok.
+- WATCH: obrácení treasury smyčky - 2/5 →, Emerging, Bear; Metaplanet, Simon Gerovich. Riziko: oprávnění prodávat není prodej.
+- WATCH: platby AI agentů - 2/5 →, Emerging, Mixed; Chainalysis, Gen Labs. Riziko: oznámení neprokazuje objem plateb.
 
-Skóre nejsou dnešní měření. → = změna pozornosti nedoložena. RIDE označuje implementační téma, nikoli nákup tokenu. Bez podloženého FRONT-RUN/FADE.
+Nové skóre je kvalitativní odhad webového vzorku, ostatní převzatá základna. → = změna pozornosti nedoložena, nikoli změřená stagnace. Bez podloženého FRONT-RUN/FADE; RIDE označuje implementační téma.
 
-Kalibrace: historický SOL mindshare 6,65 % k 1. 10. 2026; nejde o dnešní hodnotu.
+Kalibrace: historický SOL mindshare 6,65 % k 1. 10. 2026, nikoli dnešní hodnota.
 https://studio.kaito.ai/blog/what-is-mindshare
 
-Okno 10.-13. 12. 2026; SOURCE=web; fallback=key-unset. Aktuální X mindshare a rychlost zmínek nejsou změřené.
+Okno 10.-13. 12. 2026; SOURCE=web; fallback=key-unset. Aktuální X mindshare ani rychlost zmínek nejsou změřené.

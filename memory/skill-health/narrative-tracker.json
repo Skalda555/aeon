@@ -1,13 +1,12 @@
 {
   "skill": "narrative-tracker",
-  "last_analyzed": "2026-12-13T04:25:29Z",
+  "last_analyzed": "2026-12-13T19:33:35Z",
   "quality_score": 2,
-  "assessment": "Provides a verifiable BTC migration signal and explicit positioning calls, but lacks the current quantitative mindshare and velocity measurements central to the skill; inherited scores cannot substantiate narrative trends.",
+  "assessment": "Provides explicit positioning and useful caveats, but lacks the current quantitative mindshare and velocity signals central to the skill; qualitative scores and inherited baselines do not establish rising, peaking, or fading narratives.",
   "flags": [
-    "low_quality",
-    "stale_data"
+    "low_quality"
   ],
-  "avg_score": 2.58,
+  "avg_score": 2.54,
   "history": [
     {
       "date": "2026-11-22",
@@ -87,6 +86,13 @@
       "date": "2026-12-13",
       "score": 2,
       "ts": "2026-12-13T04:25:29Z",
+      "harness": "codex",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-13",
+      "score": 2,
+      "ts": "2026-12-13T19:33:35Z",
       "harness": "codex",
       "model": "gpt-6.1-sol"
     }
