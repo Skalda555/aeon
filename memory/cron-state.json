@@ -10,7 +10,7 @@
     "last_error": "claude: Failed to authenticate: OAuth token revoked. Please log in again or contact your administrator."
   },
   "narrative-tracker": {
-    "last_status": "failed",
+    "last_status": "dispatched",
     "last_success": "2026-12-13T19:33:37Z",
     "total_runs": 30,
     "total_successes": 13,
@@ -19,7 +19,7 @@
     "success_rate": 0.43,
     "last_error": "codex: codex exited 1: {\"type\":\"thread.started\",\"thread_id\":\"01a28f71-afac-7023-b2d5-08a22c246850\"} {\"type\":\"turn.started\"} {\"type\":\"error\",\"messag",
     "last_quality_score": 2,
-    "last_dispatch": "2026-12-19T17:54:56Z",
+    "last_dispatch": "2026-12-20T16:08:17Z",
     "last_failed": "2026-12-19T17:55:41Z"
   },
   "last30": {
