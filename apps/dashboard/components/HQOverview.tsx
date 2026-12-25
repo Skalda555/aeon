@@ -17,6 +17,7 @@ interface HQOverviewProps {
   // owner/name of the linked repo; the title shows its name when given.
   repo?: string
   enabledCount: number
+  hiddenEnabledSkills?: Skill[]
   workingCount: number
   categoryFilter: string | null
   onCategoryClick: (key: string) => void
@@ -34,6 +35,7 @@ export function HQOverview({
   runs,
   repo,
   enabledCount,
+  hiddenEnabledSkills = [],
   workingCount,
   categoryFilter,
   onCategoryClick,
@@ -73,13 +75,17 @@ export function HQOverview({
             <>
               {enabledCount} {csSkillWord(enabledCount)}{' '}
               {enabledCount === 1 ? 'zapnutý' : enabledCount >= 2 && enabledCount <= 4 ? 'zapnuté' : 'zapnutých'} v{' '}
-              {cats.length} {csPackWord(cats.length)}.{workingCount > 0 ? ` ${workingCount} právě běží.` : ''}
+              {cats.length} {csPackWord(cats.length)}
+              {hiddenEnabledSkills.length > 0 ? ` (z toho ${hiddenEnabledSkills.length} ve skrytých balíčcích)` : ''}.
+              {workingCount > 0 ? ` ${workingCount} právě běží.` : ''}
               {failed > 0 ? ` ${failed} ${csFailWord(failed)}.` : ''}
             </>
           ) : (
             <>
               {enabledCount} skill{enabledCount === 1 ? '' : 's'} enabled across {cats.length} pack
-              {cats.length === 1 ? '' : 's'}.{workingCount > 0 ? ` ${workingCount} working now.` : ''}
+              {cats.length === 1 ? '' : 's'}
+              {hiddenEnabledSkills.length > 0 ? ` (${hiddenEnabledSkills.length} in hidden packs)` : ''}.
+              {workingCount > 0 ? ` ${workingCount} working now.` : ''}
               {failed > 0 ? ` ${failed} recent run${failed === 1 ? '' : 's'} failed.` : ''}
             </>
           )
@@ -87,6 +93,48 @@ export function HQOverview({
       />
 
       {checklist}
+
+      {hiddenEnabledSkills.length > 0 && (
+        <div
+          role="alert"
+          className="flex flex-col gap-3 rounded-[20px] border border-[oklch(0.75_0.15_70/0.45)] bg-[oklch(0.96_0.04_80/0.7)] px-5 py-4 text-[14px] text-[var(--foreground)] sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p className="leading-[1.5]">
+            {locale === 'cs' ? (
+              <>
+                <strong>
+                  {hiddenEnabledSkills.length} {csSkillWord(hiddenEnabledSkills.length)} ve skrytých balíčcích je stále{' '}
+                  {hiddenEnabledSkills.length === 1
+                    ? 'zapnutý'
+                    : hiddenEnabledSkills.length >= 2 && hiddenEnabledSkills.length <= 4
+                      ? 'zapnuté'
+                      : 'zapnutých'}
+                  :
+                </strong>{' '}
+                {hiddenEnabledSkills.map(s => s.name).join(', ')}. Skrytí balíčku skilly nedeaktivuje.
+              </>
+            ) : (
+              <>
+                <strong>
+                  {hiddenEnabledSkills.length} skill{hiddenEnabledSkills.length === 1 ? '' : 's'} in hidden packs{' '}
+                  {hiddenEnabledSkills.length === 1 ? 'is' : 'are'} still enabled:
+                </strong>{' '}
+                {hiddenEnabledSkills.map(s => s.name).join(', ')}. Hiding a pack does not deactivate skills.
+              </>
+            )}
+          </p>
+          <button
+            type="button"
+            onClick={onOpenPacks}
+            className={cn(
+              'shrink-0 cursor-pointer rounded-full bg-[var(--foreground)] px-4 py-2 text-[13px] font-medium text-[var(--g-paper)] transition-opacity hover:opacity-90',
+              FOCUS,
+            )}
+          >
+            {locale === 'cs' ? 'Spravovat v Packs' : 'Manage in Packs'}
+          </button>
+        </div>
+      )}
 
       {/* The numbers */}
       <section aria-labelledby="hq-numbers">

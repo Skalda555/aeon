@@ -112,7 +112,7 @@ export function PacksPanel({
 
   const stats = [
     { label: t('nav.packs'), value: visiblePacks.length },
-    { label: locale === 'cs' ? 'Zapnuté balíčky' : 'Packs enabled', value: packsOn },
+    { label: locale === 'cs' ? 'Zobrazené balíčky' : 'Packs shown', value: packsOn },
     { label: t('nav.skills'), value: totalSkills },
     { label: locale === 'cs' ? 'Zapnuté skilly' : 'Skills enabled', value: onDuty },
   ]
@@ -160,6 +160,11 @@ export function PacksPanel({
   return (
     <div className="space-y-[clamp(36px,4vw,56px)]">
       {header}
+      <p className="-mt-4 text-[14px] leading-[1.5] text-muted-foreground">
+        {locale === 'cs'
+          ? 'Tlačítko u balíčku pouze zobrazuje nebo skrývá balíček v dashboardu (ukládá se v prohlížeči). Skilly zapínáte a vypínáte jednotlivě přes „Zobrazit skilly“ – změna se uloží do aeon.yml.'
+          : 'The pack button only shows or hides a pack in this dashboard (saved in your browser). Skills are enabled or disabled individually under “View skills” — that updates aeon.yml.'}
+      </p>
       <Stats items={stats} label={locale === 'cs' ? 'Statistiky balíčků' : 'Pack numbers'} />
 
       {/* First-party packs */}
@@ -180,6 +185,13 @@ export function PacksPanel({
                       <h3 className={CARD_TITLE}>{packName(pack.key, pack.name)}</h3>
                       {isCommunity && (
                         <span className={cn(TAG, TAG_MUTED)}>{locale === 'cs' ? 'Nainstalováno' : 'Installed'}</span>
+                      )}
+                      {!on && pack.enabled > 0 && (
+                        <span className={cn(TAG, 'border border-[oklch(0.75_0.15_70/0.5)] bg-[oklch(0.96_0.04_80/0.8)] text-[var(--foreground)]')}>
+                          {locale === 'cs'
+                            ? `Skryto · ${pack.enabled} stále zapnuto`
+                            : `Hidden · ${pack.enabled} still enabled`}
+                        </span>
                       )}
                     </div>
                     <p className="mt-1 font-mono text-[12px] tracking-[0.04em] text-muted-foreground tabular-nums">
@@ -216,15 +228,15 @@ export function PacksPanel({
                             : 'Skills you installed are always shown'
                           : isDefaultVisible
                             ? locale === 'cs'
-                              ? 'Zobrazeno ve výchozím nastavení – vždy zapnuto'
-                              : 'Shown by default - always enabled'
+                              ? 'Zobrazeno ve výchozím nastavení – nelze skrýt'
+                              : 'Shown by default — cannot be hidden'
                             : on
                               ? locale === 'cs'
-                                ? 'Skrýt skilly tohoto balíčku z dashboardu'
-                                : 'Hide this pack’s skills from the dashboard'
+                                ? 'Skrýt balíček z dashboardu – aktivní skilly zůstanou zapnuté'
+                                : 'Hide this pack from the dashboard — enabled skills stay active'
                               : locale === 'cs'
-                                ? 'Zobrazit skilly tohoto balíčku v postranním panelu a přehledu'
-                                : 'Reveal this pack’s skills across the sidebar and HQ'
+                                ? 'Zobrazit balíček v postranním panelu a přehledu – nemění stav skillů'
+                                : 'Show this pack in the sidebar and HQ — does not change skill state'
                       }
                       className="min-w-0 justify-center px-3 whitespace-nowrap disabled:cursor-default"
                     >
@@ -232,11 +244,15 @@ export function PacksPanel({
                       <span className="truncate">
                         {isLocked
                           ? locale === 'cs'
-                            ? 'Vždy zapnuto'
-                            : 'Always on'
+                            ? 'Vždy zobrazeno'
+                            : 'Always shown'
                           : on
-                            ? t('packs.enabledPack')
-                            : t('common.enable')}
+                            ? locale === 'cs'
+                              ? 'Zobrazeno'
+                              : 'Shown'
+                            : locale === 'cs'
+                              ? 'Zobrazit'
+                              : 'Show'}
                       </span>
                     </Chip>
                     <ActionButton

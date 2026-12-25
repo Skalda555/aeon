@@ -577,7 +577,9 @@ export default function Dashboard() {
             JSON.stringify(next.filter(k => !DEFAULT_VISIBLE_PACKS.has(k))),
           )
       } catch {}
-      flash(`${PACK_BY_KEY[key]?.label || key} ${has ? 'hidden' : 'revealed'}`)
+      flash(
+        `${PACK_BY_KEY[key]?.label || key} ${has ? 'hidden from view (skills stay unchanged)' : 'shown in view'}`,
+      )
       return next
     })
   }
@@ -722,7 +724,12 @@ export default function Dashboard() {
     const k = s.pack || 'lab'
     return FIRST_PARTY_KEYS.has(k) ? enabledPacks.includes(k) : true
   })
-  const enabledCount = visibleSkills.filter(s => s.enabled).length
+  const enabledCount = skills.filter(s => s.enabled).length
+  const hiddenEnabledSkills = skills.filter(s => {
+    const k = s.pack || 'lab'
+    const isHidden = FIRST_PARTY_KEYS.has(k) ? !enabledPacks.includes(k) : false
+    return isHidden && s.enabled
+  })
   // "Skills picked" on the setup checklist: a skill the operator turned on
   // beyond heartbeat, which a fresh aeon.yml ships enabled.
   const skillsPicked = skills.some(s => s.enabled && s.name !== 'heartbeat')
@@ -951,6 +958,7 @@ export default function Dashboard() {
                 skills={visibleSkills}
                 runs={runs}
                 enabledCount={enabledCount}
+                hiddenEnabledSkills={hiddenEnabledSkills}
                 workingCount={workingCount}
                 categoryFilter={categoryFilter}
                 onCategoryClick={key => setCategoryFilter(categoryFilter === key ? null : key)}
